@@ -163,29 +163,84 @@ Modalidade: Balcao | PIX (POS): R$81,15
 > 8 a 21 formas. Então dá para recuperar o iFood da BIGG'S 07 com segurança e
 > **mais nada**.
 
-> **E ELE VIRA O DIA À MEIA-NOITE — o Cloudfy não.** A venda das 00h17 de
-> 30/11 vem carimbada `Dt. Ven.: 30/11/2026`, com a `Ab. Comanda` em 29/11
-> 23:14. Isso é o oposto do Cloudfy, onde a madrugada fica no dia anterior e
-> o `--cupons` precisa separar.
->
-> **Consequência que pegou no primeiro uso:** o `Vendas-por-Tipo-de-Recebimento`
-> que ela puxou "de 27 a 29/11" trazia **R$ 9.853,99 vendidos entre 00h e 02h
-> de 30/11** nas três lojas boas, mais R$ 5.526,29 da BIGG'S 07 — e os dois
-> arquivos só batem ao centavo **incluindo** esse pedaço. Ou seja, o export de
-> tipo de recebimento leva a madrugada do dia seguinte junto, e ninguém vê,
-> porque ele não tem data.
->
-> Como cartão vendido hoje liquida amanhã, a previsão de 30/11 saiu
-> **R$ 3.373,02 líquidos alta** (o medido nas três lojas; com a BIGG'S 07
-> seria mais). É 0,7% do dia. **Conferir o período de todo export de tipo de
-> recebimento pelo relatório novo**, que é o único dos dois que diz as datas.
+> **ELE CARIMBA POR CALENDÁRIO (`Dt. Ven.`), e o de tipo de recebimento por
+> DIA DE OPERAÇÃO.** A venda das 00h17 de 30/11 vem como `Dt. Ven.:
+> 30/11/2026`, com a `Ab. Comanda` em 29/11 23:14. Os dois relatórios do
+> Teknisa **não contam o dia do mesmo jeito**, e é preciso converter antes de
+> comparar.
 
-**O que ele resolve, se a BIGG'S 07 for corrigida:** o pedido de *"um export
-por dia"* deixa de existir — um arquivo só já traz o dia a dia, e com hora,
-então a madrugada se separa como no Cloudfy. **É o relatório a usar.**
+> **CORREÇÃO (30/11, mesmo dia): eu disse que o export de tipo de recebimento
+> "leva a madrugada do dia seguinte junto, e ninguém vê". ESTÁ ERRADO.** Ele
+> usa **dia de operação com corte às 05h — exatamente a convenção do
+> Cloudfy**, e isso está provado: ela puxou a BIGG'S 07 em três arquivos, um
+> por dia, e eles batem **ao centavo** com o relatório novo depois de mover a
+> madrugada para a véspera:
+>
+> | Export | Calendário (`Dt. Ven.`) | **Operação (madrugada < 05h na véspera)** | O export diz |
+> |---|---:|---:|---:|
+> | 27/11 | 21.234,91 | **34.555,44** | **34.555,44** |
+> | 28/11 | 40.421,99 | **41.661,88** | **41.661,88** |
+> | 29/11 | 37.046,82 | **28.555,26** | **28.555,26** |
+>
+> Nenhum dos três bate pelo calendário e **os três batem pela operação**. Ou
+> seja, o export "27 a 29" trazendo venda carimbada 30/11 **não é anomalia** —
+> é o dia de operação 29/11 indo até as 05h de 30/11, igual ao Cloudfy sempre
+> fez. O bloco de 27 a 29/11 estava certo, e o período do export também.
+>
+> **A lição:** antes de acusar um export de trazer período errado, **testar a
+> outra convenção de dia**. Eu tinha as duas leituras na mão e só rodei uma.
+> É o mesmo erro do 19/11, quando acusei o export da BIGG'S 07 e era eu.
+>
+> **O que sobra é o furo já conhecido, não um novo:** sem hora no export de
+> tipo de recebimento, a madrugada dessas lojas **não se separa** para o dia
+> seguinte como o `--cupons` faz com o Cloudfy. Na previsão de 30/11 isso vale
+> **R$ 3.373,02 líquidos** medidos nas três lojas boas (R$ 9.853,99 brutos
+> entre 00h e 02h), mais o pedaço da BIGG'S 07. É 0,7% do dia, e **agora dá
+> para separar**, porque o relatório novo tem a hora.
 
-O parser está em `scratchpad/ler_vrp.py` enquanto a BIGG'S 07 não fecha; quando
-fechar, ele entra no `gerar_relatorio.py` como alternativa ao `ler_outro_sistema()`.
+### A ROTINA QUE FICOU (30/11): o geral para três lojas, o por dia só para a 7
+
+Decisão dela depois da validação: *"eu vou tirar por dia aquele outro geral
+entao, veja se funciona, so no 7"*. Ou seja:
+
+| Arquivo | Para quem | Como vem |
+|---|---|---|
+| `Vendas-Realizadas-no-Perodo` | **BIGG'S 05, 06 e 08** | um só, cobrindo o período |
+| `Vendas-por-Tipo-de-Recebimento` | **só a BIGG'S 07** | **um por dia** |
+
+**Funciona, e foi conferido FORMA A FORMA** (não só no total, que era a
+conferência fraca que eu tinha feito antes): nas três lojas boas o relatório
+novo bate com o de tipo de recebimento em **59 formas, zero divergências** —
+23 na BIGG'S 05, 19 na BIGG'S 06, 17 na BIGG'S 08, do `IFOOD` de R$ 33.482,67
+ao `FUNCIONARIO DIURNO` de R$ 0,21.
+
+**Como montar o dia a dia das quatro lojas:**
+
+1. do relatório novo, agregar as três lojas boas por **dia de operação**
+   (`Dt. Ven.` com hora < 05h indo para a véspera) e por forma;
+2. da BIGG'S 07, pegar cada export de tipo de recebimento, que **já vem no dia
+   de operação**;
+3. juntar num xlsx por dia no layout do tipo de recebimento e passar
+   `--outro-sistema "dd/mm/aaaa=arquivo"`.
+
+Feito em 27 a 29/11, fecha exatamente: R$ 84.821,89 + R$ 93.801,02 +
+R$ 68.208,17 = **R$ 246.831,08**, o mesmo total do arquivo único.
+
+**E o caderno daqueles três dias foi reprocessado**, então o voucher D+15 de
+12, 13 e 14/12 está limpo:
+
+| Dia | Antes (tudo em 29/11) | Depois |
+|---|---:|---:|
+| 27/11 | 229.779,77 | **314.184,30** |
+| 28/11 | 228.262,68 | **321.756,19** |
+| 29/11 | 399.921,80 | **222.023,76** |
+
+A previsão de 30/11 **não mudou** (R$ 470.129,43), porque o bloco inteiro
+liquida no mesmo dia — repartir por dia só conserta o caderno.
+
+O parser está em `ler_vrp.py`, na raiz. Quando a rotina estabilizar, ele entra
+no `gerar_relatorio.py` como alternativa ao `ler_outro_sistema()`, junto com a
+separação da madrugada dessas lojas, que agora é possível.
 
 ### O export do PDV novo (`Vendas-por-Tipo-de-Recebimento_*.xlsx`)
 

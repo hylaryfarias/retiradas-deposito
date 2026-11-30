@@ -75,6 +75,17 @@ anterior** (ex.: 04-07/09 + 04-07/08). O segundo serve só para o voucher D+30.
 > fim de semana sem venda nessa loja, não uma segunda migração. **Não perguntar
 > de novo.**
 >
+> **CONFIRMADO POR ELA EM 30/11, e vira regra de calendário: *"mapoli nao abre
+> fim de semana e feriado"*.** Não é loja sem venda por acaso — ela **não
+> abre**. Então o dia normal tem 13 filiais no Cloudfy e **sábado, domingo e
+> feriado têm 12**, e isso não é alarme nenhum. Foi exatamente o que apareceu
+> no bloco 27 a 29/11: sexta 13, sábado e domingo 12.
+>
+> **E isso muda a leitura do `conferir_lojas.py` no fim de semana:** a MAPOLI
+> vai sair como `FALTA` todo sábado e domingo, com um valor estimado pela
+> mediana de dias em que ela **abriu**. É ruído esperado — **ignorar a MAPOLI
+> em dia não útil**, e não somar o valor dela no "quanto o dia está perdendo".
+>
 > A conferência que vale daqui para a frente: **enquanto a BIGG'S 07 estiver no
 > export à parte, o dia normal tem 16 filiais no Cloudfy**, e a venda bruta só
 > fecha depois de somar o PDV novo.
@@ -132,12 +143,29 @@ liquida** antes de mapear.
 > contra um risco nenhum. **Avisei a ela no chat e pedi correção se liquidarem
 > diferente.**
 
+> **MAIS TRÊS EM 30/11, pela mesma regra: `VR ALIMENTACAO` → `TEF - VOUCHER`,
+> `DEBITO TEF` → `TEF - DEBITO` e `CREDITO TEF` → `TEF - CREDITO`.** A VR
+> ALIMENTACAO é a mesma operadora da `VR REFEICAO` que já estava, igual ao par
+> ALELO. As outras duas são o caso novo descrito abaixo.
+
 > **O SUFIXO DE CANAL É `(POS)` OU `(TEF)`, e os dois caem no mesmo lugar.** Em
 > 24/11 apareceu `MASTER CREDITO (TEF)` (R$ 67,00) ao lado do
 > `MASTER CREDITO (POS)`. Por isso as chaves do `FORMAS_OUTRO_SISTEMA` **não
 > levam sufixo** e o `CANAL_OUTRO_SISTEMA` tira `(POS)`/`(TEF)` antes de
 > procurar — se fosse mapa com sufixo, o `(TEF)` teria caído calado na lista de
 > desconhecidas.
+
+> **MAS O CANAL TAMBÉM VEM SEM PARÊNTESES, e aí a regex não pega.** Em 30/11
+> apareceram `DEBITO TEF` (R$ 196,20) e `CREDITO TEF` (R$ 68,50), ao lado dos
+> `VISA DEBITO (TEF)` e `ALELO REFEICAO (TEF)` de sempre. O
+> `CANAL_OUTRO_SISTEMA` só tira `(POS)`/`(TEF)` **entre parênteses**, então
+> esses dois caíram na lista de desconhecidas.
+>
+> **A correção foi mapear as duas chaves inteiras**, não alargar a regex: sem
+> a bandeira na frente, `DEBITO TEF` virando `DEBITO` precisaria de uma chave
+> `DEBITO` solta no mapa, que é mais fácil de colidir com um rótulo futuro.
+> São débito e crédito no TEF sem bandeira informada — mesma família do que o
+> mapa já traduz, então entraram sem perguntar.
 
 Como usar:
 
@@ -382,6 +410,16 @@ filiais vier diferente do esperado**, que hoje é 16 no Cloudfy.
 > **Dias no caderno com estimativa, para reprocessar:** 23/11 (BIGG'S 07, pelas
 > duas últimas segundas) e 25/11 (BIGG'S 05, 06 e 08). Eles alimentam o voucher
 > de **08/12** e **10/12**.
+
+> **27 A 29/11: O EXPORT VEIO NUM ARQUIVO SÓ PARA OS TRÊS DIAS, e o caderno
+> pagou.** Sem `DATA=`, os R$ 246.831,08 das quatro lojas entraram inteiros em
+> **29/11** — então o caderno tem 27 e 28/11 **curtos** (só as 12 ou 13 lojas
+> do Cloudfy) e 29/11 **inflado** com três dias de uma vez. A previsão de
+> 30/11 fecha certa, porque o bloco inteiro liquida no mesmo dia; quem sai
+> errado é o **voucher D+15 de 12, 13 e 14/12**.
+>
+> **Reprocessar quando vier o export por dia.** É o segundo caso do mesmo
+> problema, e o pedido de *"um export por dia"* é o que o resolve de vez.
 
 > **O EXPORT DO PDV NOVO TRAZ VÁRIAS LOJAS NUM ARQUIVO SÓ.** Ainda em 26/11 ela
 > mandou o `Vendas-por-Tipo-de-Recebimento.xlsx` com a coluna `Unidade`

@@ -126,7 +126,11 @@ def main():
                    help='abaixo desta fracao da mediana a loja e apontada (padrao 0,6)')
     p.add_argument('--janela', type=int, default=60, metavar='D',
                    help='quantos dias para tras procurar referencia (padrao 60)')
-    args = p.parse_args()
+    # parse_args() quebra os positionais em grupos quando ha uma flag no meio:
+    # "conferir_lojas.py arq --dia X pasta1 pasta2" dava "unrecognized arguments",
+    # porque o `acervo` (nargs="*") ja tinha sido fechado antes da flag.
+    # parse_intermixed_args() junta os pedacos, entao a flag pode vir onde quiser.
+    args = p.parse_intermixed_args()
 
     dias, nomes = acervo([args.arquivo] + args.acervo)
     hoje_valores, n_hoje, _ = ler_cupons(args.arquivo)

@@ -791,8 +791,23 @@ Flags úteis:
    > A madrugada vinha agrupada de `ler_cupons()` e o total do dia não — então
    > o `DIURNO` de 07/10 saiu R$ 17.059,08 contra um total de R$ 18.835,53, e a
    > fatia ficou 9,77% em vez de 10,95%. Corrigido.
-3. **Deixar separados:** `VOUCHER`, `TEF - VOUCHER` e `TEF - TICKET`. Ela
-   desfez esse agrupamento de propósito — não juntar de novo.
+3. **`TEF - TICKET` ENTRA NO `TEF - VOUCHER`** — decisão dela em 30/11, depois
+   de perguntar *"o que é tef ticket?"* e eu responder que era a bandeira
+   Ticket, mantida à parte por escolha dela: *"o tef ticket é voucher. Soma
+   junto no card"*.
+
+   **Isso desfaz a separação que valia desde o começo**, e que estava escrita
+   aqui como "ela desfez esse agrupamento de propósito — não juntar de novo".
+   A TICKET é vale no TEF, mesma família da ALELO, VR e PLUXEE que já caíam
+   nessa linha.
+
+   **O `VOUCHER` continua em linha própria**: é o vale lançado direto no
+   caixa, outro canal. Ela falou da TEF - TICKET, não dos dois. Se quiser os
+   três numa linha só, é uma linha no `GRUPOS`.
+
+   **Não muda número nenhum da previsão** — o `FORMAS_VOUCHER` já somava as
+   três com a mesma taxa de 6,90%. Muda só o card, que passa de 10 para 9
+   linhas.
 4. Ordenar o quadrinho **do maior para o menor percentual**, com linha `Total`
    no pé.
 5. Valores em **padrão brasileiro** (`R$ 1.089.716,13`).

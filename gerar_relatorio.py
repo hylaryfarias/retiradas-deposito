@@ -40,6 +40,12 @@ GRUPOS = OrderedDict([
     # Sao dois rotulos para a mesma coisa: o Cloudfy nomeia conforme a loja.
     ('PIX MAQUININHA',           ['PIX MAQUININHA', 'PIX - TEF', 'TEF - PIX']),
     ('VOUCHER IFOOD (DESCONTO)', ['VOUCHER IFOOD (DESCONTO)', 'IFOOD']),
+    # DECISAO DELA, 30/11: *"o tef ticket e voucher. Soma junto no card"*.
+    # Desfaz a separacao que ela mesma tinha pedido -- a TICKET e vale no TEF,
+    # mesma familia da ALELO, VR e PLUXEE que ja caem aqui. O VOUCHER (vale
+    # lancado direto no caixa) continua em linha propria: e outro canal.
+    # Nao muda previsao nenhuma, porque FORMAS_VOUCHER ja somava as tres.
+    ('TEF - VOUCHER',            ['TEF - VOUCHER', 'TEF - TICKET']),
 ])
 
 # Toda forma que o Cloudfy ja mandou. Serve so para o script GRITAR quando

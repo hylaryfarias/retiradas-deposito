@@ -154,8 +154,13 @@ Modalidade: Balcao | PIX (POS): R$81,15
 > faltam, e nas vendas que têm forma `soma dos itens == soma dos pagamentos`
 > ao centavo. É só o rótulo da forma que falta, em **75% da loja**.
 >
-> Nas outras três lojas **não falta nenhuma**. Perguntado a ela se é filtro do
-> relatório ou configuração de caixa daquela loja.
+> Nas outras três lojas **não falta nenhuma**. **Ela abriu chamado no sistema
+> em 30/11** (*"ja solicitei a correção pro sistema"*) — então isso é
+> pendência do Teknisa, não pergunta para repetir a ela. Enquanto não voltar
+> corrigido, a BIGG'S 07 vai no export de tipo de recebimento **por dia**, e a
+> rotina está completa assim. **Quando o relatório geral passar a trazer a
+> forma dessa loja, o export por dia deixa de ser necessário** — conferir
+> forma a forma antes de parar de pedir.
 >
 > **A modalidade salva uma parte:** `Delivery IFood` → `IFOOD` em **99,9%**
 > (R$ 68.953,48 de R$ 69.009,29). As outras modalidades não preveem forma

@@ -203,6 +203,46 @@ Modalidade: Balcao | PIX (POS): R$81,15
 > entre 00h e 02h), mais o pedaço da BIGG'S 07. É 0,7% do dia, e **agora dá
 > para separar**, porque o relatório novo tem a hora.
 
+### PRATO DE FUNCIONÁRIO ACIMA DE R$ 0,01 TEM DE SER AVISADO
+
+**Pedido dela em 30/11:** *"guarda na memoria que se tiver prato de
+funcionario com valor maior de 0,01 me avisar"*.
+
+**O consumo de funcionário é lançado a UM CENTAVO por item.** Os produtos têm
+cadastro próprio — `FUNC HOT DOG FRANGO DUPLO`, `FUNC PF GRELHADO DE FRANGO`,
+`FUNC PF TOSCANA`, `FUNC HOT DOG DUPLO BG` —, todos a R$ 0,01. Então **o valor
+em reais não mede nada**: o que conta é a quantidade de itens. Em 27 a 29/11
+foram 355 refeições nas quatro lojas, 87% delas no noturno, e isso vale
+R$ 43,44 no card.
+
+| Loja | Diurno | Noturno | Itens |
+|---|---:|---:|---:|
+| BIGG'S 05 | R$ 0,21 | R$ 0,86 | 107 |
+| BIGG'S 06 | R$ 0,15 | R$ 40,16 | 42 |
+| BIGG'S 07 | R$ 0,39 | R$ 1,47 | 186 |
+| BIGG'S 08 | — | R$ 0,20 | 20 |
+
+**O que motivou a regra:** a BIGG'S 06 tinha um `CBO CHEDDAR BURGUER` de
+**R$ 39,90** às 19h10 de 28/11, pago como `FUNCIONARIO NOTURNO`. Produto de
+venda normal, a preço cheio, numa forma que só deveria ter item de um centavo
+— os outros 26 da loja naquele dia estavam todos a R$ 0,01. Tem cara de erro
+de caixa.
+
+**O `ler_vrp.py` agora grita sozinho** (`avisar_funcionario()`), listando loja,
+data, hora, produto e valor de cada lançamento acima de R$ 0,01, com a soma.
+**Ele não muda número nenhum** — quem decide o que fazer com o lançamento é
+ela. `FORMAS_FUNCIONARIO` e `VALOR_FUNCIONARIO` ficam no topo do arquivo.
+
+> **Só funciona com o `Vendas-Realizadas-no-Perodo`**, que é item a item. O
+> `Vendas-por-Tipo-de-Recebimento` só traz o total da forma, e ali R$ 40,16
+> passa como se fosse normal. Mais uma razão para o relatório geral ser o
+> caminho principal.
+>
+> **E na BIGG'S 07 o aviso é cego** enquanto o chamado não voltar: 75% das
+> vendas dela vêm sem a forma de pagamento, então um prato caro lançado como
+> funcionário ali não aparece. Dos R$ 1,86 dela, só R$ 0,63 passam pelo
+> relatório geral.
+
 ### A ROTINA QUE FICOU (30/11): o geral para três lojas, o por dia só para a 7
 
 Decisão dela depois da validação: *"eu vou tirar por dia aquele outro geral

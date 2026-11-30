@@ -1,8 +1,21 @@
 """Le o Vendas-Realizadas-no-Periodo do Teknisa (por ITEM) e devolve
    os PAGAMENTOS, deduplicados por venda."""
-import re, collections, openpyxl
+import re, sys, collections, openpyxl
 
 RE_PG = re.compile(r'^(.+?):\s*R\$\s*([\d.]+,\d{2})$')
+
+# Consumo de funcionario e lancado a UM CENTAVO por item -- os produtos sao
+# cadastrados como FUNC HOT DOG FRANGO DUPLO, FUNC PF TOSCANA etc., todos a
+# R$ 0,01. O valor em reais nao mede nada; o que conta e a quantidade.
+#
+# PEDIDO DELA, 30/11: *"guarda na memoria que se tiver prato de funcionario
+# com valor maior de 0,01 me avisar"*. Veio depois de aparecer um
+# CBO CHEDDAR BURGUER de R$ 39,90 pago como FUNCIONARIO NOTURNO na BIGGS 06,
+# as 19h10 de 28/11 -- produto de venda normal, a preco cheio, numa forma que
+# deveria ter so item de um centavo. Tem cara de erro de caixa, e sem este
+# aviso ele passa calado: R$ 39,90 somem no meio de um card de R$ 857 mil.
+FORMAS_FUNCIONARIO = ('FUNCIONARIO DIURNO', 'FUNCIONARIO NOTURNO')
+VALOR_FUNCIONARIO = 0.01
 
 def brl(t):
     return float(t.replace('.', '').replace(',', '.'))
@@ -18,6 +31,7 @@ def ler(caminho):
     vendas = {}          # chave -> dict
     itens = collections.defaultdict(float)
     sem_pagamento = {}
+    funcionario_caro = []
     for r in it:
         if r is None or not r[I['Venda']]:
             continue
@@ -30,8 +44,15 @@ def ler(caminho):
         modal = campos[7].split(':', 1)[1].strip()
         unid  = str(r[I['Unidade']]).strip()
         chave = (unid, caixa, nrven, dtven)
-        try: itens[chave] += float(r[I['Vr. Total']] or 0)
-        except (TypeError, ValueError): pass
+        try: valor_item = float(r[I['Vr. Total']] or 0)
+        except (TypeError, ValueError): valor_item = 0.0
+        itens[chave] += valor_item
+        # prato de funcionario fora do centavo: guarda para gritar no fim
+        bruto = str(r[I['Venda']]).upper()
+        if (any(f in bruto for f in FORMAS_FUNCIONARIO)
+                and valor_item > VALOR_FUNCIONARIO + 1e-9):
+            funcionario_caro.append(
+                (unid, dtven, str(r[I['Produto']] or '').strip(), valor_item))
         if chave in vendas or chave in sem_pagamento:
             continue
         pagos = []
@@ -43,4 +64,30 @@ def ler(caminho):
                'modalidade': modal, 'pagamentos': pagos}
         (vendas if pagos else sem_pagamento)[chave] = reg
     livro.close()
+    avisar_funcionario(funcionario_caro)
     return vendas, sem_pagamento, itens
+
+
+def avisar_funcionario(caros):
+    """Grita quando um prato de funcionario sai acima de R$ 0,01.
+
+    Pedido dela em 30/11. O lancamento normal e de um centavo por item; valor
+    cheio nessa forma e produto de venda lancado como consumo de funcionario,
+    que e erro de caixa ate prova em contrario. NAO muda numero nenhum --
+    so avisa, porque quem decide o que fazer com o lancamento e ela.
+    """
+    if not caros:
+        return
+    total = sum(v for _, _, _, v in caros)
+    print('', file=sys.stderr)
+    print(f'ATENCAO: {len(caros)} PRATO(S) DE FUNCIONARIO ACIMA DE '
+          f'R$ {VALOR_FUNCIONARIO:.2f} -- somam R$ {total:,.2f}'
+          .replace(',', 'X').replace('.', ',').replace('X', '.'),
+          file=sys.stderr)
+    for unid, quando, produto, valor in sorted(caros, key=lambda x: -x[3]):
+        reais = f'{valor:,.2f}'.replace(',', 'X').replace('.', ',').replace('X', '.')
+        print(f'   {unid[:28]:28s} {quando}  {produto[:34]:34s} R$ {reais}',
+              file=sys.stderr)
+    print('   O normal e UM CENTAVO por item. Valor cheio nessa forma tem cara '
+          'de erro de caixa -- LEVAR PARA ELA.', file=sys.stderr)
+    print('', file=sys.stderr)

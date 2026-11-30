@@ -77,18 +77,35 @@ anterior** (ex.: 04-07/09 + 04-07/08). O segundo serve só para o voucher D+30.
 >
 > **CONFIRMADO POR ELA EM 30/11, e vira regra de calendário: *"mapoli nao abre
 > fim de semana e feriado"*.** Não é loja sem venda por acaso — ela **não
-> abre**. Então o dia normal tem 13 filiais no Cloudfy e **sábado, domingo e
-> feriado têm 12**, e isso não é alarme nenhum. Foi exatamente o que apareceu
-> no bloco 27 a 29/11: sexta 13, sábado e domingo 12.
+> abre**.
+>
+> **A REDE TEM 17 LOJAS, e é com as 17 que o dia fecha** — correção dela no
+> mesmo dia, *"nao sao 13 filiais, sao 17 no total"*, depois de eu escrever
+> "13 filiais" sem dizer de qual arquivo. **13 e 12 são quantas aparecem no
+> CLOUDFY**, não quantas existem:
+>
+> | | Lojas |
+> |---|---:|
+> | Rede | **17** |
+> | − em migração (BIGG'S 05, 06, 07, 08), que vão no export do PDV novo | 4 |
+> | = no Cloudfy em dia útil | **13** |
+> | − MAPOLI, que não abre fim de semana nem feriado | 1 |
+> | = no Cloudfy em sábado, domingo e feriado | **12** |
+>
+> Foi exatamente o que apareceu no bloco 27 a 29/11: sexta 13, sábado e
+> domingo 12, mais as 4 do PDV novo nos três dias. **Ao falar de contagem no
+> chat, dizer sempre "no Cloudfy"** — sem isso o número lê como tamanho da
+> rede, que é o que aconteceu aqui.
 >
 > **E isso muda a leitura do `conferir_lojas.py` no fim de semana:** a MAPOLI
 > vai sair como `FALTA` todo sábado e domingo, com um valor estimado pela
 > mediana de dias em que ela **abriu**. É ruído esperado — **ignorar a MAPOLI
 > em dia não útil**, e não somar o valor dela no "quanto o dia está perdendo".
 >
-> A conferência que vale daqui para a frente: **enquanto a BIGG'S 07 estiver no
-> export à parte, o dia normal tem 16 filiais no Cloudfy**, e a venda bruta só
-> fecha depois de somar o PDV novo.
+> A conferência que vale daqui para a frente: **o dia normal tem 16 filiais no
+> Cloudfy enquanto só a BIGG'S 07 estiver no export à parte** — e **13** desde
+> que 05, 06 e 08 migraram junto —, e a venda bruta só fecha depois de somar o
+> PDV novo. O total da rede não mudou: são **17 lojas**.
 
 ### O export do PDV novo (`Vendas-por-Tipo-de-Recebimento_*.xlsx`)
 

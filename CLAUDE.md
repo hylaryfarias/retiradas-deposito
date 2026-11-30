@@ -107,6 +107,86 @@ anterior** (ex.: 04-07/09 + 04-07/08). O segundo serve só para o voucher D+30.
 > que 05, 06 e 08 migraram junto —, e a venda bruta só fecha depois de somar o
 > PDV novo. O total da rede não mudou: são **17 lojas**.
 
+### O OUTRO relatório do Teknisa (`Vendas-Realizadas-no-Perodo.xlsx`)
+
+Ela mandou em 30/11 para validar: *"vou ter que mandar outro tipo de relatório
+do teknisa entao, valida por favor se funciona. É o mais proximo que eu achei
+do cloudfy"*. **Funciona, e é muito melhor que o de tipo de recebimento** —
+tem tudo o que falta nele: **data, hora, loja, modalidade e cupom fiscal**.
+
+| | |
+|---|---|
+| Aba | `sheet1` |
+| Cabeçalho | linha 1: `Unidade · Venda · Código · Produto · Qtde. · Un. · Pr. Unit. · Desc. · Acrés. · Vr. Bruto · Vr. Total · Ab. Comanda` |
+| Granularidade | **uma linha por ITEM**, não por venda |
+
+A coluna `Venda` é uma string com tudo dentro, separada por `|`: **8 campos
+fixos** e depois **uma entrada por forma de pagamento**:
+
+```
+Caixa : 001 | Nr. Ven.: 0000000057 | Dt. Ven.: 27/11/2026 19:26:23 |
+Cup./N. Fiscal: 000000044 | Cli./Cons.:  | Vend.: ... | Valor Repique: 0 |
+Modalidade: Balcao | PIX (POS): R$81,15
+```
+
+> **ARMADILHA PRINCIPAL: ele é por ITEM, e a forma se REPETE em cada item.**
+> Uma venda de 3 itens traz as mesmas `PIX (POS): R$81,15` três vezes. Somar
+> as linhas conta o pagamento 3 vezes. **Deduplicar por venda**, com a chave
+> `(Unidade, Caixa, Nr. Ven., Dt. Ven.)`.
+>
+> Venda dividida em várias formas aparece com vários campos no fim (já vistos
+> até 5: `DINHEIRO | VISA DEBITO | MASTER CREDITO | ELO DEBITO | PLUXEE`). Não
+> dá para ler só o último campo — é do 9º em diante, cada um casando
+> `^(.+?):\s*R\$\s*([\d.]+,\d{2})$`.
+
+**A validação, contra o `Vendas-por-Tipo-de-Recebimento` do mesmo período:**
+
+| Loja | Relatório novo | Tipo de recebimento | |
+|---|---:|---:|---|
+| BIGG'S 05 | 89.824,69 | 89.824,69 | **exato** |
+| BIGG'S 06 | 28.496,18 | 28.496,18 | **exato** |
+| BIGG'S 08 | 23.737,63 | 23.737,63 | **exato** |
+| **BIGG'S 07** | **26.011,38** | **104.772,58** | **falta R$ 78.761,20** |
+
+> **O FURO É SÓ DA BIGG'S 07: 1.501 vendas vêm SEM A FORMA DE PAGAMENTO.** A
+> string acaba no `Modalidade:` e não traz forma nenhuma. **O valor não se
+> perde** — os itens dessas vendas somam exatamente os R$ 78.761,20 que
+> faltam, e nas vendas que têm forma `soma dos itens == soma dos pagamentos`
+> ao centavo. É só o rótulo da forma que falta, em **75% da loja**.
+>
+> Nas outras três lojas **não falta nenhuma**. Perguntado a ela se é filtro do
+> relatório ou configuração de caixa daquela loja.
+>
+> **A modalidade salva uma parte:** `Delivery IFood` → `IFOOD` em **99,9%**
+> (R$ 68.953,48 de R$ 69.009,29). As outras modalidades não preveem forma
+> nenhuma — `Comanda`, `Mesa`, `Balcao` e `Delivery Call Center` espalham por
+> 8 a 21 formas. Então dá para recuperar o iFood da BIGG'S 07 com segurança e
+> **mais nada**.
+
+> **E ELE VIRA O DIA À MEIA-NOITE — o Cloudfy não.** A venda das 00h17 de
+> 30/11 vem carimbada `Dt. Ven.: 30/11/2026`, com a `Ab. Comanda` em 29/11
+> 23:14. Isso é o oposto do Cloudfy, onde a madrugada fica no dia anterior e
+> o `--cupons` precisa separar.
+>
+> **Consequência que pegou no primeiro uso:** o `Vendas-por-Tipo-de-Recebimento`
+> que ela puxou "de 27 a 29/11" trazia **R$ 9.853,99 vendidos entre 00h e 02h
+> de 30/11** nas três lojas boas, mais R$ 5.526,29 da BIGG'S 07 — e os dois
+> arquivos só batem ao centavo **incluindo** esse pedaço. Ou seja, o export de
+> tipo de recebimento leva a madrugada do dia seguinte junto, e ninguém vê,
+> porque ele não tem data.
+>
+> Como cartão vendido hoje liquida amanhã, a previsão de 30/11 saiu
+> **R$ 3.373,02 líquidos alta** (o medido nas três lojas; com a BIGG'S 07
+> seria mais). É 0,7% do dia. **Conferir o período de todo export de tipo de
+> recebimento pelo relatório novo**, que é o único dos dois que diz as datas.
+
+**O que ele resolve, se a BIGG'S 07 for corrigida:** o pedido de *"um export
+por dia"* deixa de existir — um arquivo só já traz o dia a dia, e com hora,
+então a madrugada se separa como no Cloudfy. **É o relatório a usar.**
+
+O parser está em `scratchpad/ler_vrp.py` enquanto a BIGG'S 07 não fecha; quando
+fechar, ele entra no `gerar_relatorio.py` como alternativa ao `ler_outro_sistema()`.
+
 ### O export do PDV novo (`Vendas-por-Tipo-de-Recebimento_*.xlsx`)
 
 A venda da BIGG'S 07 chega num arquivo à parte, com layout próprio:

@@ -1632,7 +1632,7 @@ def montar_texto(dias_usados, total, entrada, dia_previsto, notas=()):
                 rotulo, valor = linha[0], linha[1]
                 # valor com ~ no comando sai com ~ no texto: e estimativa
                 til = '~' if len(linha) > 2 and linha[2] else ''
-                partes.append(f'· {rotulo}: −R$ {til}{brl(valor)}')
+                partes.append(f'· {rotulo}: −{til}R$ {brl(valor)}')
         # na quarta o numero ja e o liquido que sobra; na segunda ainda e previa
         rotulo_sobra = ('Líquido de recebimento' if ja_no_total
                         else 'Previsão de recebimento')
@@ -1650,7 +1650,8 @@ def montar_texto(dias_usados, total, entrada, dia_previsto, notas=()):
                 partes.append(f'· Entra hoje, {entrada["data_repasse"]:%d/%m}, '
                               f'e já está no total acima.')
         else:
-            partes.append(f'· Entra na quarta, {entrada["data_repasse"]:%d/%m}.')
+            partes.append(f'· Entra na quarta, {entrada["data_repasse"]:%d/%m}'
+                          f' — fica fora do total acima.')
 
     notas = [n.strip() for n in notas if n and n.strip()]
     if notas:

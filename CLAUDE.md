@@ -2277,6 +2277,80 @@ R$ 175.750,23 = R$ 354.504,52`, exatamente `base bruta − automática`.
 > e se ela já está saindo pela ZOOP, aquela data não pode ser lançada de novo.
 > **Não lançar o empréstimo de 02/12 sem confirmar isso com ela.**
 
+#### A semana 23–29/11: a prévia mais limpa da série
+
+Ela mandou o relatório de pedidos na terça 01/12 — primeiro o do **mês inteiro**
+(01 a 30/11) e em seguida o da semana. **Os dois batem dia a dia ao centavo**,
+então o export do mês serve igual ao da semana, e de quebra dá a série de
+novembro inteira num arquivo só.
+
+| | |
+|---|---:|
+| Pedidos válidos | 13.655 (218 cancelados) |
+| **Sem liquidar** | **nenhum** |
+| Faturamento (itens, sem cancelados) | R$ 695.360,58 |
+| Incentivo promocional da loja | −R$ 111.083,14 |
+| **Líquido do relatório** | **R$ 437.943,96** |
+
+**Zero pedidos sem liquidar** — a parcela mais frágil da prévia (a razão de 71%)
+simplesmente não existiu nesta semana. É a quinta vez que puxar na terça devolve
+o relatório praticamente fechado, e a primeira em que ele vem **inteiramente**
+fechado.
+
+**O teste de completude passou em 99,83%**, com o lado Cloudfy já somando as
+quatro lojas do Teknisa:
+
+| Dia | iFood (itens − incentivo) | Cloudfy + Teknisa | Cloudfy/iFood |
+|---|---:|---:|---:|
+| seg 23/11 | 74.600,06 | 73.367,18 | 98,35% |
+| ter 24/11 | 65.436,20 | 62.999,53 | 96,28% |
+| qua 25/11 | 69.746,62 | 67.845,24 | 97,27% |
+| qui 26/11 | 71.819,05 | 74.129,53 | 103,22% |
+| sex 27/11 | 110.567,69 | 114.526,43 | 103,58% |
+| sáb 28/11 | 105.748,96 | 109.087,17 | 103,16% |
+| dom 29/11 | 86.358,86 | 81.357,96 | 94,21% |
+| **soma** | **584.277,44** | **583.313,04** | **99,83%** |
+
+> **A REFERÊNCIA VOLTOU A ~100%, e isso não é acaso.** Enquanto a BIGG'S 07
+> estava fora do Cloudfy e fora da conta, o teste caía para ~86% e eu tinha
+> registrado que seria assim até ela voltar. Com as quatro lojas do Teknisa
+> entrando no `PAGAMENTO ONLINE` via `--outro-sistema`, o lado Cloudfy ficou
+> completo de novo. **Então o teste voltou a valer com a régua antiga** — e um
+> resultado perto de 86% agora significa que alguma das quatro lojas ficou de
+> fora do dia, não que o modelo mudou.
+
+A cadeia da prévia:
+
+| | | |
+|---|---:|---|
+| Líquido do relatório fechado | R$ 437.943,96 | nada estimado |
+| Repasse previsto | R$ 442.635,59 | **×1,0107** (média de sete) |
+| − Retido (~4,1%) | −R$ 18.148,06 | estimativa |
+| = Entra na conta | R$ 424.487,53 | |
+| − Antecipação (~0,77%) | −R$ 3.408,29 | estimativa |
+| **= Previsão de recebimento** | **R$ 421.079,24** | |
+
+**A segunda opinião pela régua do Cloudfy bate:** R$ 583.313,04 × 0,7483 =
+R$ 436.493,15 de repasse, **1,39%** abaixo da cadeia. Dois caminhos
+independentes concordando é o melhor sinal que existe de que o número está bom,
+e foi o mesmo movimento que autorizou a prévia de 17/11.
+
+A semana ficou **3,64% maior** que a de 16–22/11 (R$ 437.943,96 contra
+R$ 422.578,38 de líquido).
+
+> **O EMPRÉSTIMO DE 02/12 NÃO FOI LANÇADO, de propósito.** A parcela de 11/2026
+> (R$ 40.758,73, as três contas na mesma quarta) cai exatamente no dia deste
+> repasse, mas desde 16/11 o iFood vem segurando a retenção da **ZOOP / iFood
+> Pago** — e continua sem resposta se ela já é o empréstimo cobrado por outro
+> caminho. Lançar os dois contaria duas vezes. **Saiu como nota de rodapé no
+> texto**, pela regra de 23/11: o número vai com o que o sistema tem e a
+> ressalva vai no texto, não no lugar dele.
+
+> **COBRAR O QUADRO DO PORTAL NA QUARTA, ANTES DE MONTAR O TEXTO.** O retido e a
+> antecipação acima são estimativa, e a semana de 16–22/11 mostrou o que isso
+> custa: a ZOOP apareceu e a linha mexeu R$ 41 mil. Com o quadro na mão a linha
+> da quarta fecha abaixo de 1%; sem ele, ela pode errar dezenas de milhares.
+
 #### O empréstimo do iFood
 
 Separado do retido: é empréstimo do **próprio iFood**, abatido do crédito. Na

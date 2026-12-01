@@ -326,7 +326,34 @@ prevista do resto da rede:
 | `DINHEIRO` | `DINHEIRO` |
 
 Forma fora do mapa **grita no console** e fica de fora da venda e da previsão,
-igual ao aviso de forma nova do Cloudfy. As que já apareceram e seguem fora:
+igual ao aviso de forma nova do Cloudfy.
+
+> **QUATRO FORMAS NÃO SÃO RECEBIMENTO, e ficam CALADAS** — decisão dela em
+> 01/12: *"funcionario diurno e noturno a gente nao recebe, entao salva pra
+> nao considerar"* e, em seguida, *"taxa extra tambem nao nem cortesia"*.
+>
+> `FUNCIONARIO DIURNO` · `FUNCIONARIO NOTURNO` · `TAXA EXTRA` · `CORTESIA`
+>
+> Elas vivem em **`FORMAS_IGNORADAS`**, no topo do script, e isso **não é o
+> mesmo que forma desconhecida**. A desconhecida grita porque pode ser dinheiro
+> de verdade caindo fora da conta — foi assim que o `PIX - TEF` passou batido
+> em 07/10. Estas quatro são consumo interno e ajuste de caixa: o funcionário
+> vai a R$ 0,01 por item, a cortesia é brinde, a taxa extra não vira recebível.
+> Ficam fora da venda bruta **e** da entrada prevista, e o console só imprime
+> uma linha discreta dizendo quanto foi.
+>
+> Em 30/11 isso valeu **R$ 42,97** nas quatro lojas (TAXA EXTRA R$ 42,00 +
+> FUNCIONARIO NOTURNO R$ 0,56 + FUNCIONARIO DIURNO R$ 0,41): o export soma
+> R$ 62.356,65 e o que conta é **R$ 62.313,68**.
+>
+> **O `DELIVERY DIRETO` ficou DE FORA da lista, de propósito** — ela não falou
+> dele, e até hoje não se sabe como liquida. Continua gritando.
+>
+> **O aviso de prato de funcionário acima de R$ 0,01 continua valendo**, e não
+> conflita com isso: o valor não entra na previsão, mas um prato a preço cheio
+> nessa forma é erro de caixa e ela quer saber.
+
+As que já apareceram e seguem fora **gritando**:
 
 | Forma | Primeiro visto | Último valor |
 |---|---|---:|

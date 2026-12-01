@@ -724,6 +724,26 @@ FORMAS_OUTRO_SISTEMA = {
     'DINHEIRO':            'DINHEIRO',
 }
 
+# FORMA QUE NAO E RECEBIMENTO -- decisao dela em 01/12: *"funcionario diurno e
+# noturno a gente nao recebe, entao salva pra nao considerar"* e, logo depois,
+# *"taxa extra tambem nao nem cortesia"*.
+#
+# Nao e o mesmo que forma desconhecida. A desconhecida GRITA, porque pode ser
+# dinheiro de verdade caindo fora da conta (foi assim que o PIX - TEF passou
+# batido em 07/10). Estas quatro sao consumo interno e ajuste de caixa: o
+# funcionario vai a R$ 0,01 por item, a cortesia e brinde e a taxa extra nao
+# chega como recebivel. Ficam fora da venda bruta E da entrada prevista, e
+# ficam CALADAS -- senao o console enche de aviso que ninguem precisa ler.
+#
+# DELIVERY DIRETO continua fora da lista de proposito: ela nao falou dele, e
+# ate hoje nao se sabe como liquida. Continua gritando.
+FORMAS_IGNORADAS = {
+    'FUNCIONARIO DIURNO',
+    'FUNCIONARIO NOTURNO',
+    'TAXA EXTRA',
+    'CORTESIA',
+}
+
 CANAL_OUTRO_SISTEMA = re.compile(r'\s*\((?:POS|TEF)\)\s*$')
 
 
@@ -771,6 +791,7 @@ def ler_outro_sistema(caminho):
     formas = OrderedDict()
     total = 0.0
     desconhecidas = []
+    ignoradas = {}
     for linha in linhas:
         if linha is None or linha[i_forma] in (None, ''):
             continue
@@ -781,12 +802,21 @@ def ler_outro_sistema(caminho):
             continue
         if not valor:
             continue
+        # consumo interno e ajuste de caixa: nao e recebimento, nao grita
+        if CANAL_OUTRO_SISTEMA.sub('', nome) in FORMAS_IGNORADAS:
+            ignoradas[nome] = ignoradas.get(nome, 0.0) + valor
+            continue
         total += valor
         destino = grupo_do_outro_sistema(nome)
         if destino is None:
             desconhecidas.append((nome, valor))
             continue
         formas[destino] = formas.get(destino, 0.0) + valor
+    if ignoradas:
+        print('   (fora da conta, nao e recebimento: '
+              + ', '.join(f'{n} R$ {brl(v)}'
+                          for n, v in sorted(ignoradas.items(), key=lambda i: -i[1]))
+              + ')')
     return formas, total, desconhecidas
 
 

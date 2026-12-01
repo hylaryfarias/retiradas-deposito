@@ -233,6 +233,17 @@ data, hora, produto e valor de cada lançamento acima de R$ 0,01, com a soma.
 **Ele não muda número nenhum** — quem decide o que fazer com o lançamento é
 ela. `FORMAS_FUNCIONARIO` e `VALOR_FUNCIONARIO` ficam no topo do arquivo.
 
+> **E ele olha o PREÇO UNITÁRIO, não o total da linha** — correção feita no
+> dia seguinte, quando o arquivo grande acusou um `FUNC HOT DOG FRANGO DUPLO`
+> de R$ 0,02 que era só **duas unidades** do item de um centavo. Falso
+> positivo num aviso que existe para pegar anomalia estraga o aviso.
+
+**O que a primeira varredura grande achou (18/11 a 01/12): 8 lançamentos,
+R$ 222,35.** E eles vêm em **venda inteira**, não item solto:
+`BIGG'S 07, 22/11 23:44` tem quatro itens somando R$ 114,00 (cheddar, pastel,
+coca, maionese) e `BIGG'S 06, 26/11 21:53` tem dois somando R$ 49,89. Ou seja,
+alguém fechou a comanda inteira na forma de funcionário.
+
 > **Só funciona com o `Vendas-Realizadas-no-Perodo`**, que é item a item. O
 > `Vendas-por-Tipo-de-Recebimento` só traz o total da forma, e ali R$ 40,16
 > passa como se fosse normal. Mais uma razão para o relatório geral ser o
@@ -468,11 +479,50 @@ python3 gerar_relatorio.py cupons.xlsx \
 > curva, **o relatório de pedidos do iFood é a testemunha independente** —
 > confrontar a linha `IFOOD` do PDV contra ele dia a dia. 105% a 107% é o
 > normal; qualquer coisa muito abaixo disso é PDV que parou.
+
+> **CORREÇÃO (01/12): O PDV NÃO PAROU. QUEM FALHOU FOI O EXPORT.** O relatório
+> geral de 18/11 a 01/12 chegou e traz a BIGG'S 07 **com forma de pagamento**
+> em todos os dias de 18 a 24/11. O confronto é direto:
 >
-> **O caderno não tem a loja em 21 e 22/11** (os dois dias foram gravados com 15
-> filiais, sem a BIGG'S 07, porque o export dela não foi somado). Então o
-> voucher D+15 de 06 e 07/12 sai curto na parte dela — é pouco, mas **se a loja
-> repuxar esses dias depois do conserto, reprocessar**.
+> | Dia de operação | O export de tipo de recebimento dizia | O relatório geral diz |
+> |---|---:|---:|
+> | qui 19/11 | 31.115,93 | **31.115,93** |
+> | sex 20/11 | 36.172,86 | **36.172,86** |
+> | **sáb 21/11** | **4.801,64** | **38.245,49** |
+> | **dom 22/11** | **0,00** | **23.854,68** |
+> | soma 19 a 22 | 72.090,43 | **129.388,96** |
+>
+> **Os dois dias bons batem ao centavo** — o que valida o parser e a conversão
+> para dia de operação. E os dois do fim de semana estão **R$ 57.298,53** acima
+> do que o export mostrava.
+>
+> **A venda estava registrada no PDV o tempo todo.** O que não aparecia era no
+> `Vendas-por-Tipo-de-Recebimento`. Eu escrevi em 24/11 que *"o furo é do PDV,
+> a loja estava vendendo"* — a segunda metade estava certa, a primeira não: o
+> PDV registrou, o export é que veio curto.
+>
+> **A estimativa pelo iFood, porém, acertou em cheio.** Eu tinha estimado
+> **R$ 58.573,88** de venda não registrada, com faixa de R$ 59,4 a 67,9 mil, e
+> o buraco real é **R$ 57.298,53** — erro de 2,2%. A régua (iFood é 40,24% da
+> venda da loja, PDV conta 1,06× o relatório) funcionou.
+>
+> **A LIÇÃO: "o sistema não registrou" e "o relatório não trouxe" são coisas
+> diferentes, e o relatório é sempre o suspeito mais barato.** Antes de
+> concluir que uma loja parou de vender, **pedir o outro relatório do mesmo
+> sistema**. Três vezes agora o problema estava no export, não no fato:
+> o 27/09 filtrado por loja, o retido da ZOOP, e este.
+
+> **DIAS DO CADERNO A REPROCESSAR com o relatório geral (01/12):**
+>
+> | Dia | O caderno tem | A BIGG'S 07 vale | Voucher D+15 |
+> |---|---|---:|---|
+> | **18/11** | só o Cloudfy (R$ 1.887,41 da loja) | +17.943,13 | **03/12** |
+> | **21/11** | R$ 4.801,64 da loja | +33.443,85 | **06/12** |
+> | **22/11** | R$ 0,00 da loja | +23.854,68 | **07/12** |
+> | **23/11** | estimativa (R$ 22.264,81) | 24.433,51 real | **08/12** |
+>
+> 19, 20 e 24 a 29/11 já estão certos — os números batem ao centavo com o que
+> foi gravado. **O 03/12 é o mais urgente**, porque cai depois de amanhã.
 
 > **DECISÃO DELA, 23/11: compilar com o que está lançado, e pôr nota de
 > rodapé.** Eu recomendei segurar o texto até o repuxe, porque a previsão podia

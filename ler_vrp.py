@@ -47,12 +47,18 @@ def ler(caminho):
         try: valor_item = float(r[I['Vr. Total']] or 0)
         except (TypeError, ValueError): valor_item = 0.0
         itens[chave] += valor_item
-        # prato de funcionario fora do centavo: guarda para gritar no fim
+        # prato de funcionario fora do centavo: guarda para gritar no fim.
+        # Olha o PRECO UNITARIO, nao o total da linha -- duas unidades do
+        # mesmo item de um centavo somam R$ 0,02 e nao sao anomalia nenhuma.
         bruto = str(r[I['Venda']]).upper()
-        if (any(f in bruto for f in FORMAS_FUNCIONARIO)
-                and valor_item > VALOR_FUNCIONARIO + 1e-9):
-            funcionario_caro.append(
-                (unid, dtven, str(r[I['Produto']] or '').strip(), valor_item))
+        if any(f in bruto for f in FORMAS_FUNCIONARIO):
+            try: qtde = float(r[I['Qtde.']] or 0)
+            except (TypeError, ValueError): qtde = 0.0
+            unitario = valor_item / qtde if qtde else valor_item
+            if unitario > VALOR_FUNCIONARIO + 1e-9:
+                funcionario_caro.append((unid, dtven,
+                                         str(r[I['Produto']] or '').strip(),
+                                         valor_item, qtde, unitario))
         if chave in vendas or chave in sem_pagamento:
             continue
         pagos = []
@@ -78,16 +84,19 @@ def avisar_funcionario(caros):
     """
     if not caros:
         return
-    total = sum(v for _, _, _, v in caros)
+    total = sum(c[3] for c in caros)
     print('', file=sys.stderr)
     print(f'ATENCAO: {len(caros)} PRATO(S) DE FUNCIONARIO ACIMA DE '
           f'R$ {VALOR_FUNCIONARIO:.2f} -- somam R$ {total:,.2f}'
           .replace(',', 'X').replace('.', ',').replace('X', '.'),
           file=sys.stderr)
-    for unid, quando, produto, valor in sorted(caros, key=lambda x: -x[3]):
+    for unid, quando, produto, valor, qtde, unitario in sorted(caros,
+                                                               key=lambda x: -x[3]):
         reais = f'{valor:,.2f}'.replace(',', 'X').replace('.', ',').replace('X', '.')
-        print(f'   {unid[:28]:28s} {quando}  {produto[:34]:34s} R$ {reais}',
-              file=sys.stderr)
+        un = f'{unitario:,.2f}'.replace(',', 'X').replace('.', ',').replace('X', '.')
+        quanto = f'{qtde:g}x R$ {un}' if qtde and qtde != 1 else ''
+        print(f'   {unid[:28]:28s} {quando}  {produto[:34]:34s} '
+              f'R$ {reais} {quanto}', file=sys.stderr)
     print('   O normal e UM CENTAVO por item. Valor cheio nessa forma tem cara '
           'de erro de caixa -- LEVAR PARA ELA.', file=sys.stderr)
     print('', file=sys.stderr)

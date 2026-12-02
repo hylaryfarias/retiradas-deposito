@@ -2397,6 +2397,84 @@ R$ 422.578,38 de líquido).
 > custa: a ZOOP apareceu e a linha mexeu R$ 41 mil. Com o quadro na mão a linha
 > da quarta fecha abaixo de 1%; sem ele, ela pode errar dezenas de milhares.
 
+#### A semana 23–29/11 fechou — e O IFOOD PAGO GANHOU NOME
+
+O quadro chegou na quarta 02/12, no dia do repasse, com uma frase dela que
+fecha a pergunta aberta desde 25/11: *"desconsidera o retido de ifood pago que
+esse é o repasse que ainda falta cair"*.
+
+| | | |
+|---|---:|---|
+| Repasse total | R$ 441.705,86 | o do Portal, sem descontar nem creditar nada |
+| − Retido | −R$ 74.185,67 | **R$ 53.528,08 iFood Pago** + R$ 17.528,54 Santander + R$ 3.129,05 Safra |
+| = Base bruta a receber | R$ 367.520,19 | R$ 91.734,90 já caiu, R$ 275.785,29 a receber |
+| Taxa de antecipação (débito) | R$ 3.556,53 | **já dentro do repasse** |
+| Desconto por exclusividade | R$ 2.059,66 | **já dentro do repasse**, em Ajustes |
+| **= Valor líquido a receber** | **R$ 367.520,19** | |
+
+**A cadeia que foi para o texto, com a regra dela:**
+
+| | | |
+|---|---:|---|
+| Repasse | R$ 441.705,86 | |
+| − Retido Santander + Safra | −R$ 20.657,59 | **4,68% do repasse** |
+| = entra na conta | R$ 421.048,27 | |
+| − Parcela de 11/2026 do empréstimo | −R$ 40.758,73 | |
+| **= Líquido de recebimento** | **R$ 380.289,54** | foi o que entrou no total de 02/12 |
+| *(iFood Pago, fora por decisão dela)* | *R$ 53.528,08* | |
+
+> **O QUE É O IFOOD PAGO: repasse que ainda não caiu, não dívida.** Em 25/11 ela
+> só mandou desconsiderar a linha; agora ela disse **por quê**. Isso muda a
+> leitura de três coisas que ficaram em aberto:
+>
+> 1. **Não é o empréstimo por outro caminho.** A pergunta de 25/11 (*"é o
+>    empréstimo do iFood sendo cobrado por outro caminho?"*) está respondida:
+>    **não é**, então a parcela de 02/12 foi lançada sem risco de contar duas
+>    vezes. **Não levantar isso de novo.**
+> 2. **O desenho dos 8 CNPJs com 43,68% não era acordo de dívida** — era
+>    repasse pendente concentrado neles.
+> 3. **Ele é grande e oscila:** 12,66% do repasse em 16–22/11 e **12,12%**
+>    agora. Como fica fora do total por decisão dela, não mexe na linha; mas é
+>    o motivo de o retido cheio aparecer em 16,80% quando a régua de banco é
+>    ~4%.
+
+> **A PRÉVIA DE ONTEM ACERTOU POR R$ 30,97 — por dois erros que se anularam.**
+> Mandei R$ 380.320,51 na terça e o real é R$ 380.289,54, **0,008%**. Mas o
+> acerto é sorte, e as peças contam outra história:
+>
+> | | Prévia de 01/12 | Real | |
+> |---|---:|---:|---:|
+> | Repasse | 442.635,59 | **441.705,86** | −R$ 929,73 (−0,21%) |
+> | Retido (banco) | 18.148,06 | **20.657,59** | +R$ 2.509,53 (**+13,8%**) |
+> | Antecipação | −3.408,29 | **já dentro** | +R$ 3.408,29 |
+>
+> **A régua do repasse funcionou muito bem** (0,21%); quem errou foi o retido,
+> e o erro foi quase exatamente compensado por eu ter descontado uma
+> antecipação que não existia fora do repasse. **Não ler o 0,008% como
+> validação da cadeia** — ler as três linhas.
+
+> **A ANTECIPAÇÃO ESTAVA DENTRO, e a conferência de sempre provou isso em um
+> segundo:** `441.705,86 − 74.185,67 = 367.520,19`, que é o `Valor líquido a
+> receber` ao centavo. É a quarta leitura dessa linha, e a regra continua a
+> mesma: **se `repasse − retido` fecha com `a receber`, a antecipação já está
+> dentro e não se desconta.** O próprio quadro agora diz isso em letrinha
+> embaixo de cada número, o que facilita.
+
+> **O DESCONTO POR EXCLUSIVIDADE NÃO É VALOR FIXO — desfazer o que eu escrevi
+> em 11/11.** Depois de quatro semanas em R$ 2.024,37 eu registrei que *"não é
+> mais suspeita: é valor fixo"*. Veio **R$ 2.059,66** nesta semana, R$ 35,29 a
+> mais. É pouco em reais e não muda número nenhum (está dentro do repasse), mas
+> **quatro repetições não fazem uma constante** — é a mesma lição dos três
+> pontos colados do fator relatório→repasse.
+
+**As réguas, com o ponto novo:**
+
+| Fator | Série | Média |
+|---|---|---:|
+| Relatório fechado → repasse | … 1,00198 · 1,01362 · **1,00859** | **1,0104** (era 1,0107) |
+| Retido de banco / repasse | … 4,41% · 4,23% · **4,68%** | **~4,1% segue como chute**, com a faixa já em 3,83% a 4,68% |
+| Repasse / Cloudfy | … 0,7452 · **0,7572** | **0,7496** (era 0,7483) |
+
 #### O empréstimo do iFood
 
 Separado do retido: é empréstimo do **próprio iFood**, abatido do crédito. Na

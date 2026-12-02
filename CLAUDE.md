@@ -539,6 +539,52 @@ python3 gerar_relatorio.py cupons.xlsx \
 > sistema**. Três vezes agora o problema estava no export, não no fato:
 > o 27/09 filtrado por loja, o retido da ZOOP, e este.
 
+> **FEITO EM 02/12 — os quatro dias foram reprocessados.** O caderno ganhou
+> **R$ 77.041,14**, e o 19 e o 20/11, que já estavam certos, voltaram ao
+> **mesmo centavo** depois de passar pelo mesmo caminho — o que mostra que o
+> reprocessamento não inventou nada.
+>
+> | Dia | Caderno antes | Caderno agora | Diferença |
+> |---|---:|---:|---:|
+> | 18/11 | 171.489,67 | **189.351,00** | +17.861,33 |
+> | 19/11 | 279.552,75 | 279.552,75 | — |
+> | 20/11 | 299.972,13 | 299.972,13 | — |
+> | 21/11 | 280.980,29 | **314.304,63** | +33.324,34 |
+> | 22/11 | 182.607,50 | **206.347,87** | +23.740,37 |
+> | 23/11 | 195.436,28 | **197.551,38** | +2.115,10 |
+>
+> O 23/11 subiu pouco porque ali o caderno **já tinha a estimativa** de
+> R$ 22.264,81; o real da loja foi R$ 24.433,51. E o voucher dos dias que
+> dependem disso mexeu pouco: **03/12 sobe R$ 544,55** (de R$ 4.447,29 para
+> R$ 4.991,85 líquidos), 07/12 sobe e **08/12 cai R$ 390,90**, porque a
+> estimativa de 23/11 estava um pouco alta.
+>
+> Os totais ficaram um fio abaixo do bruto da loja (R$ 189.351,00 contra
+> R$ 189.432,80, por exemplo) porque `FORMAS_IGNORADAS` e o `DELIVERY DIRETO`
+> saem da venda — que é a regra dela de 01/12, aplicada agora a todos os seis
+> dias por igual.
+
+> **ARMADILHA QUE CUSTOU UMA RODADA: `--dia` NÃO limita o que vai para o
+> caderno.** O arquivo de cupons de 19 a 22/11 tem quatro dias dentro, e o
+> script grava **todos** eles — está escrito aqui mesmo, no bloco do
+> `historico_vendas.csv` (*"inclusive os dias que `--dia` deixa de fora"*), e
+> eu esqueci. Resultado: ao reprocessar o 21 e o 22/11 com
+> `--outro-sistema` daquele dia, o **19 e o 20/11 foram regravados sem a
+> BIGG'S 07** e perderam R$ 31 mil e R$ 36 mil, calados.
+>
+> Pegou porque eu comparei o caderno inteiro contra o backup antes de
+> commitar, não só os dias que eu tinha mexido de propósito.
+>
+> **A regra que fica: para reprocessar um dia de um arquivo com vários dias,
+> PARTIR O ARQUIVO POR DIA primeiro.** Um xlsx por dia, mesmo cabeçalho, e aí
+> cada rodada escreve só o dia dela. E **sempre** copiar o
+> `historico_vendas.csv` antes e dar `diff` nos dias que não eram para mexer.
+>
+> Reprocessar também não pode sujar o resto: vai com
+> `--sem-historico-previsao` (o que foi mandado não se reescreve) e com
+> `--historico` e `--arrasto` apontados para cópias descartáveis, senão o
+> histórico do Pix e o arrasto da madrugada são regravados com data velha.
+
 > **DIAS DO CADERNO A REPROCESSAR com o relatório geral (01/12):**
 >
 > | Dia | O caderno tem | A BIGG'S 07 vale | Voucher D+15 |

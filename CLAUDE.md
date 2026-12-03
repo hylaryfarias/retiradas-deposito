@@ -2620,6 +2620,88 @@ esse é o repasse que ainda falta cair"*.
 | Retido de banco / repasse | … 4,41% · 4,23% · **4,68%** | **~4,1% segue como chute**, com a faixa já em 3,83% a 4,68% |
 | Repasse / Cloudfy | … 0,7452 · **0,7572** | **0,7496** (era 0,7483) |
 
+#### DUAS LOJAS RECEBEM EM 30 DIAS, NÃO NA SEMANA (03/12)
+
+Pergunta dela: *"na previsao de ifood da semana, vc ta considerando o
+recebimento do china?"* — e, quando eu disse que sim, a correção:
+***"china zona leste e marmitas santo amaro a gente recebe com 30 dias"***.
+
+**Ela está certa, e a prévia não sabia disso.** As duas lojas entram no líquido
+do relatório de pedidos junto com as outras 54, como se o dinheiro delas caísse
+no repasse daquela semana. Não cai.
+
+**A REGRA, medida no print que ela mandou, e exata nas duas linhas: o crédito
+sai 30 dias depois do PRIMEIRO DIA da semana de apuração.**
+
+| Linha do print | Valor | Situação | Apuração | Crédito |
+|---|---:|---|---|---|
+| 28 | R$ 5.290,93 | `RECEBIDO` | 02 a 08/11 | **02/12** = 02/11 + 30 |
+| 27 | R$ 3.190,23 | `A RECEBER · AGENDADO` | 23 a 29/11 | **23/12** = 23/11 + 30 |
+
+E os valores batem com o relatório de pedidos daquelas semanas, forma de
+conferir que não depende do portal:
+
+| | Relatório (líquido) | Print (repasse) | Razão |
+|---|---:|---:|---:|
+| China Z. Leste, 02–08/11 | 5.199,24 | 5.290,93 | 1,0176 |
+| China Z. Leste, 23–29/11 | 3.159,33 | 3.190,23 | 1,0098 |
+
+> **O jeito prático de pensar: essas duas lojas ficam TRÊS SEMANAS atrás da
+> apuração normal.** Como segunda + 30 dias sempre cai numa quarta, que é o dia
+> do repasse, a conta fecha redonda: a quarta que paga 23–29/11 para a rede paga
+> **02–08/11** para elas. Vale conferir — 02/12 pagou 23–29/11 à rede e
+> 02–08/11 ao China.
+
+**Quanto vale**, pelo relatório de pedidos de novembro:
+
+| Semana | China Z. Leste | Marmitas S. Amaro | As duas | % da semana |
+|---|---:|---:|---:|---:|
+| 02–08/11 | 5.199,24 | 4.022,12 | 9.221,36 | 2,03% |
+| 09–15/11 | 4.060,39 | 2.840,43 | 6.900,82 | 1,76% |
+| 16–22/11 | 4.259,32 | 3.918,79 | 8.178,11 | 1,91% |
+| 23–29/11 | 3.159,33 | 5.062,46 | 8.221,79 | 1,88% |
+
+> **EM REGIME ISSO QUASE SE ANULA, E O FATOR JÁ ABSORVE.** Sai a semana de hoje,
+> entra a de três semanas atrás — e as duas são parecidas. Mais importante: o
+> fator relatório→repasse de **1,0104** foi medido em oito semanas **com o China
+> já atrasado**, então o atraso dele está dentro da média. **Corrigir o atraso
+> explicitamente E manter o fator contaria duas vezes.** Não mexer na cadeia.
+
+> **O QUE NÃO SE ANULA É A TRANSIÇÃO DO MARMITAS.** Ela avisou que ele
+> *"virou pra 30 faz pouco tempo"* e que por isso **não houve recebimento dele
+> em 02/12**. O extrato de 16–22/11 mostra por quê: naquela apuração o
+> `Marmitas Biggs - Santo Amaro` sai com `Pago deste repasse R$ 3.731,65` e
+> `A receber R$ 0,00` — ou seja, **ainda no regime semanal** —, enquanto o
+> `China Biggs - Zona Leste` sai com `Pago R$ 0,00` e `A receber R$ 4.259,32`.
+>
+> Daí a leitura: a primeira semana do Marmitas em 30 dias é **23–29/11**, que
+> credita em **23/12**. Entre o último pagamento semanal (~25/11) e essa data
+> **não cai nada dele** — um buraco de ~4 semanas, de R$ 3 mil a R$ 5 mil por
+> quarta. **Confirmar com ela a semana da virada**, porque é um ponto só.
+
+**O que fazer na prévia, enquanto o buraco durar:** tirar o Marmitas Santo
+Amaro do líquido da semana e dizer isso no chat. Nada mais — o China fica como
+está, pelo motivo do fator acima. De 23/12 em diante as duas voltam ao regime e
+a cadeia não precisa de nada.
+
+> **O texto da quarta não foi afetado**, porque ele sai do quadro do portal, que
+> já traz a realidade. Quem erra é a **prévia de terça**, que sai do relatório
+> de pedidos. Na prévia de 01/12 isso valeu ~R$ 3.055 a mais de repasse — e
+> repare que, naquela semana, corrigir teria **piorado** o acerto (a prévia
+> errou −0,21%; corrigida erraria −0,48%). É ruído de uma semana; o buraco do
+> Marmitas é direcional e dura um mês, que é a razão de tratá-lo.
+
+> **AS TRÊS CHINA NÃO SÃO IGUAIS.** No extrato de 16–22/11, só a **Zona Leste**
+> está diferida. A `Av. Higienópolis` (Biggs 06, CORN FOOD 0001-54) e a
+> `Zona Sul` (Biggs 05, BIG FOME 0006-13) têm `Repasse = Apurado` e seguem o
+> repasse normal da semana. **Não generalizar pelo nome da loja** — o que manda
+> é a conta iFood Pago.
+
+> **E ISSO NÃO É O `repasse diferido` DE R$ 389,45 DE 09–15/11.** Aquele número
+> veio do quadro do portal como diferença entre `Repasse` e `Apurado na semana`,
+> e é vinte vezes menor que a semana do China. São coisas diferentes; a de
+> R$ 389,45 continua sem explicação e não vale caçar.
+
 #### O empréstimo do iFood
 
 Separado do retido: é empréstimo do **próprio iFood**, abatido do crédito. Na

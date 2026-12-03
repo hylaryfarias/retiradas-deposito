@@ -203,6 +203,80 @@ Modalidade: Balcao | PIX (POS): R$81,15
 > entre 00h e 02h), mais o pedaço da BIGG'S 07. É 0,7% do dia, e **agora dá
 > para separar**, porque o relatório novo tem a hora.
 
+### A DIVERGÊNCIA ENTRE OS DOIS RELATÓRIOS NÃO É DE VIRADA DE DIA (03/12)
+
+Pergunta dela: *"o relatorio de vendas e o por tipo de recebimento está dando
+divergencia da virada de dia. precisamos ajustar isso pra saber qual relatorio
+vamos usar pra fazer a previsao"*.
+
+**Medido nos dois dias que têm os dois arquivos (01 e 02/12). A convenção de
+dia é a MESMA nos dois relatórios — o que muda é só o carimbo:**
+
+| Dia | Tipo de recebimento | Geral por **calendário** | Geral por **operação** |
+|---|---:|---:|---:|
+| 01/12 | 71.205,49 | 60.720,51 (−10.484,98) | **71.205,49 (0,00)** |
+| 02/12 | 61.970,28 | 67.078,96 (+5.108,68) | 62.953,86 (+983,58) |
+
+**Sem converter, a diferença é de dez mil para um lado e cinco mil para o
+outro — é isso que parece "virada de dia", e some com a conversão.**
+
+**Loja a loja, com o corte de operação, três das quatro fecham em ZERO nos dois
+dias:**
+
+| Loja | 01/12 | 02/12 |
+|---|---:|---:|
+| BIGG'S 05 | 0,00 | 0,00 |
+| BIGG'S 06 | 0,00 | 0,00 |
+| BIGG'S 08 | 0,00 | 0,00 |
+| **BIGG'S 07** | **0,00** | **+983,58** |
+
+> **E a diferença da BIGG'S 07 NÃO É DE DATA — varrendo a hora de corte de 0h a
+> 8h, ela é exatamente R$ 983,58 de 03h em diante**, sem mexer. Data mudaria o
+> número; isso é valor.
+>
+> **A causa é o chamado que já está aberto.** Na BIGG'S 07 de 02/12:
+>
+> | | |
+> |---|---:|
+> | 194 vendas **com** forma | pagamentos R$ 13.033,32 = itens R$ 13.033,32, **ao centavo** |
+> | 383 vendas **sem** forma | só itens: R$ 15.517,01 |
+> | total do geral | R$ 28.550,33 |
+> | o export de tipo de recebimento | R$ 27.566,75 |
+>
+> Ou seja: onde o relatório geral tem a forma, os dois números são **idênticos**.
+> O buraco está inteiro nas vendas sem forma, onde o valor é inferido pelos
+> itens — e aí ele erra 6,3%.
+
+**A RESPOSTA À PERGUNTA DELA: para a previsão, o `Vendas-por-Tipo-de-Recebimento`
+por dia.** Três razões, nesta ordem:
+
+1. **Ele já vem no dia de operação**, igual ao Cloudfy — nenhuma conversão, nenhum
+   lugar para errar.
+2. **Ele tem a forma de pagamento das quatro lojas.** O geral não tem, na
+   BIGG'S 07, em 66% das vendas (383 de 577 em 02/12).
+3. **Nas três lojas boas ele bate ao centavo com o geral**, então não se perde
+   nada ao usá-lo.
+
+E **um arquivo só cobre as quatro lojas** — foi assim que o export chegou em
+01 e 02/12, com a coluna `Unidade` separando todas.
+
+> **O QUE SE PERDE, e vale dizer:** o de tipo de recebimento **não tem hora**,
+> então a madrugada dessas lojas não se separa para o dia seguinte. Medido em
+> 02/12, nas vendas que têm forma: **R$ 1.191,16 brutos de cartão + Pix até as
+> 05h, R$ 1.182,52 líquidos** — cerca de 1% da previsão do dia. E isso é
+> **piso**, porque as 383 vendas sem forma da BIGG'S 07 não entram nessa conta.
+>
+> O relatório geral é o único que separa isso, mas **só para as três lojas
+> boas** — na BIGG'S 07 a madrugada sem forma não tem como ser rateada. Então
+> hoje ele não resolve o problema inteiro, e trocar de fonte por causa de 1%
+> abrindo mão da forma de 66% de uma loja é mau negócio.
+
+> **O relatório geral continua sendo pedido, por duas coisas que só ele faz:**
+> o **aviso de prato de funcionário** (precisa do item a item) e a **conferência
+> contra o export**, que foi o que respondeu esta pergunta. **Quando o chamado
+> do Teknisa voltar e a BIGG'S 07 passar a trazer a forma, ele vira o caminho
+> principal** — aí ele ganha em tudo, porque traz a hora junto.
+
 ### PRATO DE FUNCIONÁRIO ACIMA DE R$ 0,01 TEM DE SER AVISADO
 
 **Pedido dela em 30/11:** *"guarda na memoria que se tiver prato de

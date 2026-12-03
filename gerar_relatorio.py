@@ -83,6 +83,13 @@ FORMAS_CONHECIDAS = {
     'VOUCHER', 'TEF - VOUCHER', 'TEF - TICKET',
     'DINHEIRO', 'VENDA A PRAZO', 'PAGAMENTO ONLINE', 'IFOOD',
     'VOUCHER IFOOD (DESCONTO)',
+    # DELIVERY DIRETO vira SEM FORMA DEFINIDA -- decisao dela em 03/12:
+    # *"delivery direto nao sabemos a forma de pagamento. Coloca sem forma
+    # definida"*. E canal, nao forma: o PDV novo registra a venda mas nao
+    # registra em que ela foi paga. Entra na VENDA BRUTA com esse nome e fica
+    # fora da entrada prevista, porque sem saber a forma nao da para dizer
+    # quando liquida nem com que taxa.
+    'SEM FORMA DEFINIDA',
 }
 
 # VOUCHER, TEF - VOUCHER e TEF - TICKET ficam separados de proposito.
@@ -718,6 +725,7 @@ FORMAS_OUTRO_SISTEMA = {
     'VR ALIMENTACAO':      'TEF - VOUCHER',
     'PLUXEE':              'TEF - VOUCHER',
     'GOOD CARD':           'TEF - VOUCHER',
+    'DELIVERY DIRETO':     'SEM FORMA DEFINIDA',
     'TICKET REFEICAO':     'TEF - TICKET',
     'TICKET ALIMENTACAO':  'TEF - TICKET',
     'IFOOD':               'PAGAMENTO ONLINE',

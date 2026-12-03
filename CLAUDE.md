@@ -346,8 +346,9 @@ igual ao aviso de forma nova do Cloudfy.
 > FUNCIONARIO NOTURNO R$ 0,56 + FUNCIONARIO DIURNO R$ 0,41): o export soma
 > R$ 62.356,65 e o que conta é **R$ 62.313,68**.
 >
-> **O `DELIVERY DIRETO` ficou DE FORA da lista, de propósito** — ela não falou
-> dele, e até hoje não se sabe como liquida. Continua gritando.
+> **O `DELIVERY DIRETO` ficou DE FORA desta lista, de propósito** — ele **é**
+> recebimento, só não se sabe de que forma. Desde 03/12 ele tem destino
+> próprio, `SEM FORMA DEFINIDA` (ver abaixo), e não grita mais.
 >
 > **O aviso de prato de funcionário acima de R$ 0,01 continua valendo**, e não
 > conflita com isso: o valor não entra na previsão, mas um prato a preço cheio
@@ -357,7 +358,6 @@ As que já apareceram e seguem fora **gritando**:
 
 | Forma | Primeiro visto | Último valor |
 |---|---|---:|
-| `DELIVERY DIRETO` | 1º arquivo | R$ 52,30 (24/11) |
 | `FUNCIONARIO NOTURNO` | 1º arquivo | R$ 19,05 (25/11, 4 lojas) |
 | `TAXA EXTRA` | 24/11 | R$ 32,40 (25/11, 4 lojas) |
 | `FUNCIONARIO DIURNO` | 24/11 | R$ 0,67 (25/11, 4 lojas) |
@@ -426,10 +426,33 @@ liquida** antes de mapear.
 > **R$ 199.663,36**. A entrada prevista não mudou: o voucher do dia sai do
 > caderno de 15 dias atrás, então este GOOD CARD entra na previsão de 17/12.
 
-> **O `DELIVERY DIRETO` AGORA ENTRA NO CARD.** Ele vinha sendo descartado pelo
-> mesmo bug desde o primeiro arquivo — pouco por dia (R$ 16,75 a R$ 119,25),
-> mas descartado. Continua **fora da entrada prevista** e continua gritando,
-> porque até hoje não se sabe como liquida. **Perguntar.**
+> **`DELIVERY DIRETO` → `SEM FORMA DEFINIDA` — decisão dela, 03/12.** Eu
+> perguntei como ele liquida e a resposta foi outra, melhor: *"delivery direto
+> nao sabemos a forma de pagamento. Coloca sem forma definida"*.
+>
+> **Ele é canal, não forma.** O PDV novo registra a venda do delivery próprio
+> (fora do iFood) mas **não registra em que ela foi paga** — então não existe
+> resposta para "como liquida", e ficar esperando uma era o erro.
+>
+> Com um destino próprio, ele:
+>
+> - **entra na venda bruta** com o nome `SEM FORMA DEFINIDA`, que diz a
+>   verdade para quem lê o quadrinho;
+> - **fica fora da entrada prevista**, porque sem a forma não dá para dizer
+>   nem quando liquida nem com que taxa;
+> - **para de gritar**, porque deixou de ser desconhecida — está classificada
+>   como "não classificável", que é diferente.
+>
+> `SEM FORMA DEFINIDA` entrou em `FORMAS_CONHECIDAS` para o aviso do lado
+> agregado não disparar também.
+>
+> Ele vinha sendo descartado pelo bug acima desde o primeiro arquivo — pouco
+> por dia (R$ 16,75 a R$ 119,25). **O 01/12 foi regravado no caderno** com a
+> linha de R$ 40,00, e a venda bruta daquele dia passou de R$ 215.320,86 para
+> **R$ 215.360,86**. O 02/12 não teve lançamento nessa forma.
+>
+> **Se aparecer outra forma assim** — venda registrada sem o meio de pagamento
+> — o destino é este mesmo, não uma linha nova.
 
 > **O SUFIXO DE CANAL É `(POS)` OU `(TEF)`, e os dois caem no mesmo lugar.** Em
 > 24/11 apareceu `MASTER CREDITO (TEF)` (R$ 67,00) ao lado do

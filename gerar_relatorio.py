@@ -717,6 +717,7 @@ FORMAS_OUTRO_SISTEMA = {
     'VR REFEICAO':         'TEF - VOUCHER',
     'VR ALIMENTACAO':      'TEF - VOUCHER',
     'PLUXEE':              'TEF - VOUCHER',
+    'GOOD CARD':           'TEF - VOUCHER',
     'TICKET REFEICAO':     'TEF - TICKET',
     'TICKET ALIMENTACAO':  'TEF - TICKET',
     'IFOOD':               'PAGAMENTO ONLINE',
@@ -809,8 +810,14 @@ def ler_outro_sistema(caminho):
         total += valor
         destino = grupo_do_outro_sistema(nome)
         if destino is None:
+            # Forma que o mapa nao conhece ENTRA NA VENDA BRUTA com o proprio
+            # nome, e nao some. Ela continua gritando e continua fora da
+            # entrada prevista -- nao se sabe como liquida --, mas o que foi
+            # vendido tem de aparecer no quadrinho. Antes daqui ela entrava no
+            # `total` e nao nas `formas`, entao sumia do card em silencio:
+            # foi assim que o GOOD CARD (R$ 131,20) ficou de fora em 02/12.
             desconhecidas.append((nome, valor))
-            continue
+            destino = nome
         formas[destino] = formas.get(destino, 0.0) + valor
     if ignoradas:
         print('   (fora da conta, nao e recebimento: '
@@ -839,7 +846,7 @@ def juntar_outro_sistema(dias, pedidos):
         rotulo = os.path.basename(caminho)
         for nome, valor in desconhecidas:
             print(f'ATENCAO: FORMA NOVA no PDV novo, fora do mapa: {nome} '
-                  f'(R$ {brl(valor)}) -- ela some da venda e da previsao.',
+                  f'(R$ {brl(valor)}) -- ela ENTRA na venda bruta com esse nome, mas fica fora da entrada prevista.',
                   file=sys.stderr)
         if data:
             if data not in dias:

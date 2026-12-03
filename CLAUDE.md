@@ -383,6 +383,54 @@ liquida** antes de mapear.
 > ALIMENTACAO é a mesma operadora da `VR REFEICAO` que já estava, igual ao par
 > ALELO. As outras duas são o caso novo descrito abaixo.
 
+> **O FURO QUE ELA PEGOU EM 03/12: FORMA DESCONHECIDA SUMIA DA VENDA BRUTA.**
+> Pergunta dela depois de eu mandar o texto de 02/12: *"vc considerou o good
+> card como voucher?"* — e, quando eu disse que não, a regra:
+> ***"mas vc tem que considerar tudo do relatorio!"***
+>
+> **Ela está certa, e o problema era maior que o GOOD CARD.** No
+> `ler_outro_sistema()` a forma fora do mapa entrava no `total` e **não** nas
+> `formas`, então o valor sumia do quadrinho sem aparecer em lugar nenhum.
+> O aviso gritava, mas dizia *"ela some da venda e da previsao"* — ou seja, o
+> comportamento estava documentado como se fosse de propósito.
+>
+> **No caminho do Cloudfy isso nunca aconteceu**: lá a forma nova sempre
+> entrou no card e só ficou fora da previsão, que é o certo. Era só o lado do
+> PDV novo.
+>
+> **A correção:** a forma desconhecida **entra na venda bruta com o próprio
+> nome**, continua gritando, e segue fora da entrada prevista — não se sabe
+> como liquida, mas o que foi vendido tem de aparecer. Testado com uma forma
+> inventada: ela sai como linha própria no card e o total fecha.
+>
+> **A LIÇÃO, que vale além deste caso: a venda bruta é o relatório inteiro.**
+> O que pode ficar de fora da venda é só o que ela mandou tirar
+> (`FORMAS_IGNORADAS`, decisão de 01/12). O que eu não sei classificar fica de
+> fora da **previsão**, nunca da **venda**. Essas duas coisas eu tinha
+> misturado.
+>
+> **E ler o console inteiro, não o fim.** O `GOOD CARD` gritou na primeira
+> linha da saída e eu rodei com `tail`, então não vi. O aviso só serve se for
+> lido.
+
+> **`GOOD CARD` → `TEF - VOUCHER`, mapeado em 03/12.** Apareceu pela primeira
+> vez em 02/12, R$ 131,20, e **não existe em nenhum arquivo anterior** — nem
+> nos exports de tipo de recebimento, nem no relatório geral de 18/11 a 01/12.
+> Então não há nada retroativo para consertar.
+>
+> É vale-refeição, mesma família da ALELO, VR, PLUXEE e TICKET que já caem
+> nessa linha, então entrou pela regra de 26/11, sem perguntar. **Avisei a ela
+> no chat e pedi correção se liquidar diferente.**
+>
+> Com ele dentro, a venda bruta de 02/12 passou de R$ 199.532,16 para
+> **R$ 199.663,36**. A entrada prevista não mudou: o voucher do dia sai do
+> caderno de 15 dias atrás, então este GOOD CARD entra na previsão de 17/12.
+
+> **O `DELIVERY DIRETO` AGORA ENTRA NO CARD.** Ele vinha sendo descartado pelo
+> mesmo bug desde o primeiro arquivo — pouco por dia (R$ 16,75 a R$ 119,25),
+> mas descartado. Continua **fora da entrada prevista** e continua gritando,
+> porque até hoje não se sabe como liquida. **Perguntar.**
+
 > **O SUFIXO DE CANAL É `(POS)` OU `(TEF)`, e os dois caem no mesmo lugar.** Em
 > 24/11 apareceu `MASTER CREDITO (TEF)` (R$ 67,00) ao lado do
 > `MASTER CREDITO (POS)`. Por isso as chaves do `FORMAS_OUTRO_SISTEMA` **não

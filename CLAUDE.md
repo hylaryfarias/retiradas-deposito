@@ -372,6 +372,129 @@ O parser está em `ler_vrp.py`, na raiz. Quando a rotina estabilizar, ele entra
 no `gerar_relatorio.py` como alternativa ao `ler_outro_sistema()`, junto com a
 separação da madrugada dessas lojas, que agora é possível.
 
+### O CAIXA A CAIXA RESOLVEU O FURO DAS VENDAS SEM FORMA (04/12)
+
+**O defeito do Teknisa se espalhou para as quatro lojas.** Em 30/11 eu registrei
+que era *"só da BIGG'S 07"*; varrendo todos os arquivos que ela já mandou, a
+fatia da venda **sem forma de pagamento** no `Vendas-Realizadas-no-Perodo` é:
+
+| Dia | BIGG'S 05 | BIGG'S 06 | BIGG'S 07 | BIGG'S 08 | Total |
+|---|---:|---:|---:|---:|---:|
+| 18 a 24/11 | 0% | 0% | **0%** | 0% | 0% |
+| 25/11 | 0% | 0% | **32,5%** | 0% | 14,8% |
+| 29/11 | 0% | 0% | 92,4% | 0% | 41,6% |
+| **01/12** | **44,2%** | 0% | 82,9% | **98,5%** | 61,8% |
+| 02/12 | 67,2% | **13,9%** | 55,3% | 99,5% | 59,9% |
+| **03/12** | **74,4%** | **77,1%** | 84,6% | 91,2% | **80,3%** |
+
+Começou **só na 07 em 25/11**, pegou a **05 e a 08 em 01/12** e a **06 em
+03/12**. O chamado que ela abriu em 30/11 era de uma loja; hoje é do export
+inteiro. **Reabrir dizendo isso**, com a tabela acima.
+
+> **A LIÇÃO DA TABELA: medir a série antes de chamar de "problema de uma
+> loja".** Eu tinha a informação para montar isso desde 01/12 — os arquivos
+> estavam todos no disco — e só olhei o dia da frente. Um defeito que anda
+> parece um defeito parado se você só mede uma vez.
+
+#### O `Manutenção dos Lançamentos de Caixa` — um arquivo por caixa e turno
+
+Ela mandou em 04/12, depois de eu pedir o caixa a caixa. **Ele tem a forma de
+100% das vendas** e fecha com o relatório geral ao centavo.
+
+| | |
+|---|---|
+| Aba | `Sheet1` |
+| Cabeçalho | linha 1: `Tipo de Movimento · Nr. Movto. · Nr. Venda · Horário de inclusão · Tipo Recebimento · Valor · Nr. Envelope · Código NSU · Observação · Nr. da Movimentação CNC · Nota Fiscal` |
+| Granularidade | **uma linha por lançamento de caixa** |
+
+**A identidade que fecha, venda a venda:**
+
+```
+valor da venda = Entrada + Conta Cliente − Saída
+```
+
+| Tipo de Movimento | O que é | Entra? |
+|---|---|---|
+| `Entrada` | o recebimento | **soma** |
+| `Conta Cliente` | é o **A PRAZO** (conta assinada) | **soma** |
+| `Saída` | é o **troco**, só aparece em DINHEIRO | **subtrai** |
+| `Abertura` | fundo de caixa | não |
+| `Sangria` | dinheiro saindo do caixa | não |
+
+> **O ARQUIVO NÃO DIZ DE QUE LOJA É, NEM DE QUE CAIXA.** Não tem coluna de
+> unidade. **Quem identifica é o `Nr. Venda`**: o relatório geral traz a chave
+> `(Unidade, Caixa, Nr. Ven., Dt. Ven.)`, então basta ver em qual bloco
+> `(loja, caixa)` o conjunto de vendas do arquivo cabe inteiro.
+>
+> **NÃO identificar por número de venda solto** — eles colidem entre lojas e
+> caixas (a BIGG'S 05 caixa 003 vai de 53 a 61 e a BIGG'S 08 caixa 002 de 255
+> a 279). Tem de ser **o conjunto contido no bloco**, que é o que o
+> `confere_caixa.py` faz.
+
+> **UM CAIXA PODE VIR EM VÁRIOS ARQUIVOS — é a troca de turno.** O caixa 002
+> da BIGG'S 07 veio em dois (205 + 6 = 211 vendas) e o 002 da BIGG'S 05 também
+> (196 + 150 = 346). Só os dois juntos fecham. Como a junção é pelo número da
+> venda, **a ordem e a quantidade de arquivos não importam** — é só jogar
+> todos na pasta.
+
+**A VALIDAÇÃO DE 03/12, que é o que autoriza usar isso:**
+
+| Loja | Caixas | Caixa a caixa | Geral | Vendas divergentes |
+|---|---:|---:|---:|---:|
+| BIGG'S 05 | 4 | 29.022,32 | 29.022,32 | **0** |
+| BIGG'S 06 | 1 | 8.765,30 | 8.765,30 | **0** |
+| BIGG'S 07 | 4 | 29.048,31 | 29.048,31 | **0** |
+| BIGG'S 08 | 2 | 5.071,88 | 5.071,88 | **0** |
+| **Total** | **11** | **71.907,81** | **71.907,81** | **0 de 2.052** |
+
+E não é só o valor: nas **46 vendas da BIGG'S 07 em que o geral também traz a
+forma**, as formas do caixa são **idênticas às 46**. Ou seja, o caixa não está
+só fechando o total — está confirmando a classificação onde dá para comparar.
+
+**As 20 formas do dia caíram todas no `FORMAS_OUTRO_SISTEMA`, zero
+desconhecidas**, e as três de `FORMAS_IGNORADAS` (TAXA EXTRA, FUNCIONARIO
+DIURNO e NOTURNO, R$ 279,31) saíram da conta pela regra dela de 01/12.
+
+> **ELE É MELHOR QUE O `Vendas-por-Tipo-de-Recebimento`, nas três pontas:**
+>
+> 1. **tem a forma de 100% das vendas**, inclusive as que o geral perdeu;
+> 2. **tem a hora** (`Horário de inclusão`), então a madrugada dessas lojas
+>    separa — coisa que o export de tipo de recebimento nunca permitiu;
+> 3. **fecha contra uma fonte independente**, o relatório geral, venda a venda.
+>    Não é confiar no arquivo: é o mesmo número por dois caminhos.
+>
+> O preço é o número de arquivos: **11 exports num dia**, um por caixa e turno.
+
+> **E ELE DEVOLVE O AVISO DE PRATO DE FUNCIONÁRIO.** Em 03/12 o relatório geral
+> acusou **um** lançamento a preço cheio (BIGG'S 06, 13h54, R$ 57,80) e o caixa
+> acusou **dois** — o segundo é `BIGG'S 05, 17h47, venda 2683, R$ 57,50`, que
+> o geral não via porque aquela venda estava sem forma. Com 80% das vendas sem
+> forma, **o aviso do `ler_vrp.py` virou quase cego**; o caixa a caixa o
+> recupera.
+>
+> O que o caixa **não** dá é o item: ele traz o total da venda, não
+> `CBO CHEDDAR BURGUER R$ 49,90`. Então os dois se complementam — o geral diz
+> *o que* foi lançado, o caixa diz *quantos* foram.
+
+**Como montar o dia:** agregar os lançamentos de todos os caixas por forma
+(`Entrada + Conta Cliente − Saída`), gravar num xlsx no layout do tipo de
+recebimento (`Unidade · Tipo de Recebimento · Entrada · Saída · Valor Total ·
+Perc.(%)`) e passar `--outro-sistema "dd/mm/aaaa=arquivo"`. Os scripts de
+apoio ficaram no scratchpad da sessão (`caixa.py`, `confere_caixa.py`,
+`monta_outro.py`) — **quando a rotina estabilizar, eles entram no repositório**.
+
+> **A MADRUGADA AINDA NÃO ESTÁ SENDO SEPARADA, de propósito.** O caixa tem a
+> hora, então dá para fazer — mas ligar isso num dia só abre um buraco de uma
+> ponta: sairia a madrugada de hoje sem **entrar** a de ontem, que nunca foi
+> guardada (02/12 não tem caixa a caixa, e 68% daquele dia estava sem forma no
+> geral). Em 03/12 isso vale **R$ 4.628,87 brutos de cartão + Pix** das quatro
+> lojas.
+>
+> Como as duas pontas são de tamanho parecido, **deixar tudo dentro é mais
+> perto do certo hoje do que separar pela metade**. Ligar a separação quando
+> houver **dois dias seguidos** de caixa a caixa, e dizer no chat no dia da
+> virada. É a mesma lógica da transição do Marmitas no iFood.
+
 ### O export do PDV novo (`Vendas-por-Tipo-de-Recebimento_*.xlsx`)
 
 A venda da BIGG'S 07 chega num arquivo à parte, com layout próprio:

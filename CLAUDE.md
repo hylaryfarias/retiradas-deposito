@@ -4360,6 +4360,43 @@ transações, VR 3,5991% em 10 dias). Isso fecha a taxa com folga e reforça que
 > certamente tem. **Perguntar se existe um export analítico, transação a
 > transação**, como o da Alelo.
 
+#### O extrato de VENDAS da VR (07/12) — transação a transação, mas sem canal
+
+`extrato_sales_vr_16.zip` → `extrato_vendas_vr_2026-11-15_a_2026-12-07`, nos
+mesmos três formatos. Colunas: `CNPJ · Produto · Data · Hora · Cartão ·
+Número Autorização · Valor`. **43 transações, R$ 2.047,43**, os dois produtos
+(Refeição R$ 304,55 · Alimentação R$ 1.742,88), ainda só a MARTI FOODS.
+
+**Três coisas que ele resolve ou fecha:**
+
+1. **35% do valor é madrugada (<05h)** — 14 de 43 transações, R$ 716,42. É
+   muito, e confirma que o descasamento de convenção importa: **a VR carimba
+   por calendário, o caderno por dia de operação.**
+2. **Ele NÃO tem coluna de canal.** Sem o equivalente ao `PSR Física ou e-com`
+   da Alelo, **não dá para medir o vale de iFood pela VR** — esse caminho
+   morre aqui.
+3. **O `Corte` do extrato de reembolso NÃO é a data da venda.** Testei
+   calendário, dia de operação e ±1 dia contra as 8 datas comparáveis: nenhuma
+   convenção fecha (o melhor acerta 2 de 8). Exemplo: a venda de 20/11 01h50
+   caiu no corte 20/11, mas as de 20/11 02h30 e 20h21 foram para o corte
+   21/11. **É lote de processamento, não data.**
+
+> **E isso NÃO invalida nada**, porque a régua que interessa é a **data de
+> pagamento**, e ela já foi validada em 10 de 10 contra `liquida_voucher_em()`.
+> **Não caçar a regra do corte** — é ajuste circular sobre R$ 2 mil de uma loja.
+
+> **DECISÃO DELA, 07/12: PARAR DE PEDIR EXTRATO DE OPERADORA.** *"da mto
+> trabalho puxar todas da vr, ja ta bom pra vc ter um parametro"*. E está
+> mesmo: taxa (3,60%) e prazo (D+15 útil) ficaram medidos em duas operadoras
+> independentes. **Não pedir Ticket nem Pluxee, e não pedir a VR cheia.**
+>
+> **O que isso fecha de hipótese:** Alelo e VR são ~63% do vale e pagam
+> igual, então **o resto do buraco já não pode ser "prazo diferente das
+> outras operadoras"** — era a minha leitura de 07/12 e ela caiu.
+> O que sobra de pé é o **vale usado dentro do iFood**, e esse se mede no
+> **relatório de pedidos da terça**, que já vem de graça: procurar a coluna de
+> forma de pagamento nele.
+
 # Retiradas para depósito (sangria)
 
 Ela exporta o `Relatriodesangriassuprimentos_*.xlsx` do PDV quando precisa

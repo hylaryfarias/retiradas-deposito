@@ -4397,6 +4397,40 @@ Número Autorização · Valor`. **43 transações, R$ 2.047,43**, os dois produ
 > **relatório de pedidos da terça**, que já vem de graça: procurar a coluna de
 > forma de pagamento nele.
 
+#### RESPONDIDO POR ELA (07/12): O IFOOD NÃO REPASSA O VALE — NÃO HÁ DUPLO CÔMPUTO
+
+Pergunta dela, que é o diagnóstico certo: *"o voucher entra tanto pela
+maquininha quanto o pagamento online. Então, ali dentro do pagamento online
+[...] a gente não tem essa separação do que é voucher. Então, isso vai implicar
+também na nossa previsão, né?"* — e, em seguida, a resposta que fecha a dúvida
+aberta no bloco da Alelo: ***"o iFood ele não repassa esse valor. Vem pela
+própria adquirente mesmo. Lá no iFood ele desconta isso como pago na
+entrega"***.
+
+**Então o dinheiro não está contado duas vezes — ele não está contado nenhuma.**
+
+| Onde ele aparece | |
+|---|---|
+| Venda (Cloudfy) | dentro de `PAGAMENTO ONLINE`, **sem separação** |
+| Repasse do iFood | **fora** — o iFood abate como *pago na entrega* |
+| Previsão: linha do voucher | **fora** — ela sai do caderno de `TEF - VOUCHER` |
+| Conta bancária | **entra**, creditado pela operadora, em D+7 nos digitais da Alelo |
+
+**O conserto é uma perna nova no voucher, não um ajuste de taxa nem de janela.**
+E ele não depende de nada que ela precise puxar: o **relatório de pedidos da
+terça** tem de dizer a forma de cada pedido.
+
+> **E ISSO É MAIOR QUE O VALE.** *Pago na entrega* cobre também **dinheiro e
+> cartão na entrega**, que pelo mesmo mecanismo ficam fora do repasse: o cartão
+> na entrega liquida como cartão normal (D+1 pela adquirente) e o dinheiro nem
+> entra na previsão. **Medir as três fatias separadas** quando a coluna
+> aparecer — e não assumir que a sobra do voucher explica tudo sozinha.
+
+> **A régua Cloudfy → repasse (0,7496) NÃO precisa de correção**: ela foi
+> medida empiricamente contra o repasse real, então o pago na entrega já está
+> descontado dentro dela. O que ela não faz é **devolver** esse pedaço para a
+> linha certa — e é isso que a perna nova resolve.
+
 # Retiradas para depósito (sangria)
 
 Ela exporta o `Relatriodesangriassuprimentos_*.xlsx` do PDV quando precisa

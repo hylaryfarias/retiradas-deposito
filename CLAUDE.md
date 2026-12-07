@@ -4431,6 +4431,109 @@ terça** tem de dizer a forma de cada pedido.
 > descontado dentro dela. O que ela não faz é **devolver** esse pedaço para a
 > linha certa — e é isso que a perna nova resolve.
 
+### LIGADA A PERNA DO VALE DENTRO DO IFOOD (07/12)
+
+Pergunta dela depois do diagnóstico: *"ta, como vamos ajustar entao? o que vai
+precisar?"* — e **não precisa de nada novo**. O `relatorio-pedidos_*.xlsx` de
+terça **já tem a coluna `FORMA DE PAGAMENTO`**, aberta por bandeira e por canal.
+
+**O que ela mostra, e isso é a prova da mecânica** (semana 09–15/11):
+
+| Forma | Pedidos | Venda | Líquido do iFood |
+|---|---:|---:|---:|
+| **Vale do PAT (VR, Sodexo, Alelo, Ticket)** | 498 | 21.303,84 | **−5.067,36** |
+| Dinheiro | 303 | 11.717,36 | +8.921,81 |
+| Cartão na entrega | 269 | 11.614,05 | +8.907,88 |
+
+**O líquido NEGATIVO é a frase dela no dado**: no vale do PAT o iFood cobra a
+comissão e não repassa a comida. **Dinheiro e cartão na entrega saem positivos —
+esses ele repassa e NÃO precisam de ajuste nenhum.** Isso fecha o "medir as três
+fatias" que tinha ficado em aberto: é **uma** fatia, não três.
+
+> **CONFERIDO CONTRA O EXTRATO DA ALELO, dia a dia, 14 dias: 96,7%.** A fatia
+> Alelo do relatório de pedidos contra o que a Alelo diz ter capturado no iFood.
+> Duas fontes que não se falam — a mesma régua que validou a taxa.
+
+**O prazo é o mesmo da maquininha:** 84% do valor em **D+15 útil**, que é o que
+`liquida_voucher_em()` já faz. Os outros 16% pagam em **D+7** — fica como
+resíduo medido (~R$ 4,5 mil/mês), **não** como perna separada.
+
+| Canal (extrato da Alelo) | D+7 a D+10 | D+15 a D+18 |
+|---|---:|---:|
+| `FirsData` (maquininha) | — | 100% |
+| `Captura Digital - Ifood` | 16,2% | 83,8% |
+
+#### O que entrou no repositório
+
+| | |
+|---|---|
+| `ler_pedidos_ifood.py` | lê o relatório de pedidos e escreve o caderno |
+| `voucher_ifood.csv` | `DATA;VALOR`, por **dia de calendário** do pedido |
+| `--voucher-ifood` · `--sem-voucher-ifood` | apontar para outro caderno / desligar a perna |
+
+```bash
+python3 ler_pedidos_ifood.py relatorio-pedidos_*.xlsx   # roda na terça, depois da prévia
+```
+
+Rodar o mesmo dia duas vezes **regrava**, igual ao caderno de vendas. Dia sem
+vale nenhum é gravado como zero, de propósito: zero medido é diferente de dia
+faltando, e o script avisa quando falta dia no meio.
+
+> **SÓ MEXE NA ENTRADA PREVISTA, NUNCA NA VENDA BRUTA.** Esse dinheiro já está
+> dentro do `PAGAMENTO ONLINE` no quadrinho — somar de novo contaria a mesma
+> venda duas vezes. É o contrário da regra de 03/12 (*"a venda bruta é o
+> relatório inteiro"*): ali faltava na venda, aqui falta só na previsão.
+
+> **A FATIA DO VALE TEM CICLO MENSAL, então NÃO usar percentual fixo.** Ela sai
+> de ~7% da venda do iFood no começo do mês para ~1,5% no fim, e volta a subir
+> no dia 30: 01/11 7,49% · 05/11 6,47% · 15/11 3,23% · 26/11 1,53% · 29/11
+> 1,53% · 30/11 2,90% · 02/12 5,24%. É o benefício sendo carregado uma vez por
+> mês e acabando. Por isso a perna sai do **dia a dia real**, não de uma régua.
+
+#### Quanto isso conserta — medido, e não é tudo
+
+Dos 14 dias de realizado só dois têm os dias de venda inteiramente cobertos
+pelo caderno novo (os outros apontam para outubro, que não tenho):
+
+| Dia | Só maquininha | **Com a perna** | Realizado | Antes | **Agora** |
+|---|---:|---:|---:|---:|---:|
+| 19/11 | 7.479,56 | **11.618,48** | 20.582,22 | −63,7% | **−43,6%** |
+| 04/12 | 8.921,74 | **11.784,00** | 17.817,22 | −49,9% | **−33,9%** |
+
+**Fecha cerca de um terço do buraco, exatamente o 1,37× que a Alelo tinha
+previsto — e sobra 1,5×.** A perna está certa e entra porque aquele dinheiro
+entra de verdade; ela não é, sozinha, a explicação do erro do voucher.
+
+> **E ISSO REABRE O QUE EU FECHEI DE MANHÃ.** Eu escrevi hoje que *"Alelo e VR
+> são ~63% do vale e pagam igual, então o resto do buraco já não pode ser prazo
+> diferente das outras operadoras"*. Com a perna do iFood medida e o buraco
+> ainda em 1,5×, a **Ticket e a Sodexo/Pluxee (~37%, nunca medidas)** voltam a
+> ser a suspeita principal. Não é motivo para voltar a pedir extrato — ela já
+> disse que dá muito trabalho —, mas **não registrar como hipótese descartada**.
+
+> **UMA PUXADA POR SEMANA BASTA.** A venda de segunda entra no arquivo da terça
+> seguinte e liquida sete dias depois disso; a de domingo tem catorze dias de
+> folga. O único apertado é o pedaço de **D+7 da segunda-feira**, que cai um dia
+> antes do arquivo chegar — vale ~R$ 70/dia e se acerta sozinho na rodada
+> seguinte. E a perna **não depende de pedido liquidado**: ela usa
+> `VALOR DOS ITENS` e `FORMA DE PAGAMENTO`, que vêm preenchidos mesmo nos
+> pedidos do último dia. A régua dos 71% não a toca.
+>
+> **O que a quebra é dia inteiro faltando no arquivo**, como o domingo 15/11 —
+> e quem pega isso é o teste de completude contra o Cloudfy, que já roda em toda
+> prévia.
+
+**Semeado com 36 dias, 01/11 a 06/12**, dos dois exports que ela mandou em
+07/12 (novembro inteiro + 01 a 06/12). O caderno cobre a partir de **16/12** com
+folga; para dia previsto antes disso a perna sai curta e o script avisa.
+
+> **O 06/12 VEIO PEQUENO NAS DUAS FONTES** — 1.044 pedidos contra 1.600 a 1.800
+> nos outros domingos, R$ 54 mil de iFood contra R$ 76 a 86 mil, e o Cloudfy
+> caiu proporcionalmente mais ainda. **Não é truncamento de hora** (tem pedido
+> até 23h59, e a queda é parelha a noite inteira). Ou foi domingo fraco mesmo,
+> ou faltou loja. **Conferir no repuxe de terça**, porque esse dia alimenta o
+> voucher de 21/12.
+
 # Retiradas para depósito (sangria)
 
 Ela exporta o `Relatriodesangriassuprimentos_*.xlsx` do PDV quando precisa

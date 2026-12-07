@@ -258,6 +258,27 @@ TAXA_VOUCHER = 0.036
 # do mesmo periodo do mes anterior (--mes-anterior).
 FORMAS_VOUCHER = ['VOUCHER', 'TEF - VOUCHER', 'TEF - TICKET']
 
+# A PERNA DO VALE GASTO DENTRO DO IFOOD (07/12). Diagnostico dela: *"o voucher
+# entra tanto pela maquininha quanto o pagamento online. Entao, ali dentro do
+# pagamento online, a gente nao tem essa separacao do que e voucher"* -- e, em
+# seguida, *"o iFood ele nao repassa esse valor. Vem pela propria adquirente
+# mesmo. La no iFood ele desconta isso como pago na entrega"*.
+#
+# Esse dinheiro NAO estava contado duas vezes: nao estava contado NENHUMA. No
+# Cloudfy ele cai em PAGAMENTO ONLINE sem rotulo de voucher, entao o caderno de
+# FORMAS_VOUCHER nunca o viu; no repasse do iFood ele nao vem; e na conta ele
+# entra, creditado pela operadora.
+#
+# O relatorio de pedidos prova a mecanica na coluna FORMA DE PAGAMENTO: as
+# linhas de vale do PAT saem com VALOR LIQUIDO **negativo** (o iFood cobra a
+# comissao e nao repassa a comida), enquanto Dinheiro e Pgto na Entrega saem
+# positivos -- esses dois ele repassa e nao precisam de ajuste.
+#
+# Vale ~R$ 3.000/dia, e sai de voucher_ifood.csv, que o ler_pedidos_ifood.py
+# escreve a partir do relatorio de pedidos de terca. **So entra na entrada
+# prevista, nunca na venda bruta** -- ali ja esta dentro do PAGAMENTO ONLINE.
+VOUCHER_IFOOD_PADRAO = 'voucher_ifood.csv'
+
 # Venda a prazo (BGs, Casaria, iKI etc.): tabela de recebiveis com data de
 # vencimento em vendas_a_prazo.csv. O titulo NAO entra no dia da venda -- essa ja
 # foi na venda bruta -- e tambem nao entra no dia do vencimento: e BOLETO, que
@@ -656,6 +677,28 @@ def ler_historico_vendas(caminho):
             historico.setdefault(data, OrderedDict())[forma] = valor
     return historico
 
+
+
+def ler_voucher_ifood(caminho):
+    """Le o voucher_ifood.csv (DATA;VALOR) -> {'dd/mm/aaaa': valor}.
+
+    E o vale do PAT gasto DENTRO do iFood, por dia de calendario do pedido.
+    Quem escreve e o ler_pedidos_ifood.py. Arquivo que nao existe devolve {},
+    porque a perna e opcional: sem ela o voucher volta a ser so a maquininha.
+    """
+    if not os.path.exists(caminho):
+        return {}
+    guardado = OrderedDict()
+    with open(caminho, encoding='utf-8') as arquivo:
+        for linha in csvmod.DictReader(arquivo, delimiter=';'):
+            data = (linha.get('DATA') or '').strip()
+            if not data:
+                continue
+            try:
+                guardado[data] = to_float(linha.get('VALOR') or '0')
+            except Exception:
+                continue
+    return guardado
 
 def gravar_historico_vendas(caminho, dias, filiais=None):
     """Grava (ou regrava) cada dia do periodo no caderno, ja agrupado."""
@@ -1415,7 +1458,8 @@ def ler_ifood_descontos(entradas):
 def calcular_entrada(agrupado, agrupado_anterior, titulos, dia_previsto,
                      ifood=None, override=None, liquido=True,
                      ifood_manual=None, ifood_entra=True, arrasto=None,
-                     pix=None, ifood_descontos=None, ifood_retidos=None):
+                     pix=None, ifood_descontos=None, ifood_retidos=None,
+                     voucher_ifood=0.0):
     """Monta as parcelas da entrada prevista.
 
     vendas   -> credito + debito do periodo atual (cartao, D+1)
@@ -1501,9 +1545,14 @@ def calcular_entrada(agrupado, agrupado_anterior, titulos, dia_previsto,
         'ifood_bruto': ifood_bruto,
         'taxa_ifood': taxa_ifood,
         'ifood_manual': ifood_manual or [],
-        'voucher': (sum(agrupado_anterior.get(f, 0.0) for f in FORMAS_VOUCHER)
+        # duas pernas, a mesma taxa e o mesmo prazo: a maquininha (o caderno
+        # de FORMAS_VOUCHER) e o vale gasto dentro do iFood (voucher_ifood.csv)
+        'voucher': ((sum(agrupado_anterior.get(f, 0.0) for f in FORMAS_VOUCHER)
+                     + voucher_ifood)
                     * (1 - (TAXA_VOUCHER if liquido else 0.0))
                     if agrupado_anterior is not None else None),
+        'voucher_ifood': (voucher_ifood * (1 - (TAXA_VOUCHER if liquido else 0.0))
+                          if agrupado_anterior is not None else None),
         'taxa_voucher': TAXA_VOUCHER if liquido else 0.0,
         # DECISAO DELA, 05/11: no total do dia entra o LIQUIDO do iFood, nao o
         # que entra na conta. *"para o ifood, nos proximos vc coloca o ifood
@@ -1730,6 +1779,14 @@ def main():
                         default=HISTORICO_VENDAS_PADRAO,
                         help='caderno dos dias ja vistos, de onde sai o voucher D+30 '
                              f'quando falta --mes-anterior (padrao: {HISTORICO_VENDAS_PADRAO})')
+    parser.add_argument('--voucher-ifood', dest='voucher_ifood',
+                        default=VOUCHER_IFOOD_PADRAO,
+                        help='caderno do vale gasto DENTRO do iFood, por dia '
+                             f'(padrao: {VOUCHER_IFOOD_PADRAO}); quem escreve e '
+                             'o ler_pedidos_ifood.py')
+    parser.add_argument('--sem-voucher-ifood', dest='sem_voucher_ifood',
+                        action='store_true',
+                        help='deixa a perna do vale do iFood de fora do voucher')
     parser.add_argument('--sem-historico-vendas', dest='sem_historico_vendas',
                         action='store_true',
                         help='nao grava nem le o historico_vendas.csv nesta rodada')
@@ -1915,6 +1972,30 @@ def main():
         else:
             print(f'AVISO: nenhum de {", ".join(alvos)} esta no '
                   f'{args.historico_vendas}: o voucher fica de fora.',
+                  file=sys.stderr)
+
+    # a perna do vale gasto dentro do iFood: mesmos dias de venda, mesmo prazo e
+    # mesma taxa da maquininha. Fica fora da venda bruta -- la ela ja esta
+    # dentro do PAGAMENTO ONLINE.
+    voucher_ifood = 0.0
+    dias_voucher_ifood = []
+    if not args.sem_voucher_ifood and not args.voucher_espelho:
+        caderno_ifood = ler_voucher_ifood(args.voucher_ifood)
+        if caderno_ifood:
+            alvos_ifood = vendas_do_voucher(dia_previsto, corte_voucher)
+            dias_voucher_ifood = [d for d in alvos_ifood if d in caderno_ifood]
+            voucher_ifood = sum(caderno_ifood[d] for d in dias_voucher_ifood)
+            faltam_ifood = [d for d in alvos_ifood if d not in caderno_ifood]
+            if faltam_ifood:
+                print(f'AVISO: o vale do iFood nao tem {", ".join(faltam_ifood)} '
+                      f'em {args.voucher_ifood} -- essa perna saiu curta. Rodar '
+                      'o ler_pedidos_ifood.py com o relatorio de pedidos.',
+                      file=sys.stderr)
+        elif os.path.exists(args.voucher_ifood):
+            print(f'AVISO: {args.voucher_ifood} esta vazio.', file=sys.stderr)
+        else:
+            print(f'AVISO: nao achei {args.voucher_ifood} -- o voucher saiu so '
+                  'com a maquininha, sem o vale gasto dentro do iFood.',
                   file=sys.stderr)
 
     # so o modelo do espelho tem periodo para ficar torto -- no modelo pela data
@@ -2112,7 +2193,8 @@ def main():
                                ifood_entra=not eh_previa, arrasto=arrasto,
                                pix=pix,
                                ifood_descontos=ler_ifood_descontos(args.ifood_descontos),
-                               ifood_retidos=ler_ifood_descontos(args.ifood_retidos))
+                               ifood_retidos=ler_ifood_descontos(args.ifood_retidos),
+                               voucher_ifood=voucher_ifood)
     entrada['origem_arrasto'] = origem_arrasto
     entrada['janela_ifood'] = janela
     entrada['antecipacao_aplicada'] = bool(antecipado)
@@ -2197,6 +2279,10 @@ def main():
         for forma in FORMAS_VOUCHER:
             if forma in agrupado_anterior:
                 print(f'    {forma:<26} {brl(agrupado_anterior[forma]):>14}')
+        if voucher_ifood:
+            print(f'    {"VALE DENTRO DO IFOOD":<26} {brl(voucher_ifood):>14}   '
+                  f'({", ".join(dias_voucher_ifood)})')
+            bruto_voucher += voucher_ifood
         print(f'  {"= voucher " + rotulo_voucher:<28} {brl(bruto_voucher):>14} '
               f'{brl(entrada["taxa_voucher"] * 100)+"%":>7} {brl(entrada["voucher"]):>14}')
 

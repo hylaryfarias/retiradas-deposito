@@ -240,10 +240,17 @@ def taxa_efetiva_ifood():
     """Desconto efetivo, para exibir."""
     return IFOOD_DESCONTO_EFETIVO
 
-# Vale-refeicao (Alelo, Pluxee, Ticket, Fepas): 6,90%. E a MAIOR taxa que o
-# Grupo tem hoje entre as operadoras -- escolha conservadora, para o previsto
-# nao sair otimista. Se a media real por operadora for levantada, trocar aqui.
-TAXA_VOUCHER = 0.069
+# Vale-refeicao (Alelo, Pluxee, Ticket, Fepas): 3,60%, o TETO LEGAL do Decreto
+# 12.712/2025. Era 6,90% ate 07/12 -- a maior taxa entre as operadoras, escolha
+# conservadora dela para o previsto nao sair otimista. Com 14 dias de previsto x
+# realizado medidos (03 a 19/11 e 04/12) a conservadoria virou erro de um lado
+# so: a deducao implicita no voucher e NEGATIVA (-4,18%), ou seja o realizado
+# chega ACIMA do bruto vendido nos dias que a janela aponta. Mesmo com taxa ZERO
+# o modelo fica 4,18% curto, entao baixar a taxa nao tem como passar do ponto --
+# so encurta o erro, nunca inverte. Com 6,90% o modelo ficava 11,90% curto; com
+# 3,60% fica 8,07%. O que sobra e a JANELA de dias, que nao se ajusta sem o
+# extrato de uma operadora com a data da venda ao lado da data do credito.
+TAXA_VOUCHER = 0.036
 
 # A venda a prazo entra BRUTA: e boleto, sem adquirente no meio.
 
@@ -1122,11 +1129,18 @@ def proximo_util(data):
 # 30 dias (19/10) cai em 18/11, entao de 19/11 em diante so existe a perna de
 # 15 dias. O periodo de fluxo dobrado e 03/11 a 18/11.
 #
-# O QUE CONTINUA EM ABERTO: a taxa. Com TAXA_VOUCHER = 6,90% o modelo fecha os
-# tres dias em ~1,7%, mas o teto legal do decreto e 3,6% -- se ele ja valer, o
-# ajuste e coincidencia de dois erros que se anulam. So o extrato de uma
-# operadora com a data da venda ao lado da data do credito resolve, e por isso
-# a taxa NAO foi mexida junto.
+# A TAXA FOI MEXIDA EM 07/12, e so ela: 6,90% -> 3,60%, o teto legal. O que
+# autorizou foi a janela de 14 dias (03 a 19/11 e 04/12), onde o modelo fica
+# curto mesmo com taxa ZERO -- entao baixar a taxa nao corre o risco de
+# "dois erros que se anulam" que segurava a mudanca antes: os dois erros
+# apontam para o mesmo lado. Ver o comentario de TAXA_VOUCHER.
+#
+# O QUE CONTINUA EM ABERTO e a JANELA. Com taxa 0 o modelo ainda fica 4,18%
+# curto em 14 dias, ou seja faltam dias apontados. E no regime de uma perna so
+# (19/11 em diante) ele aponta cerca de METADE: 19/11 previu 7.223,52 e
+# entraram 20.582,22; 04/12 previu 8.616,33 e entraram 17.817,22. Dois pontos
+# nao fazem um lag -- NAO ajustar por tentativa. So o extrato de uma operadora
+# com a data da venda ao lado da data do credito resolve.
 VOUCHER_PRAZO = 30
 VOUCHER_PRAZO_NOVO = 15
 VOUCHER_CORTE = datetime.date(2026, 10, 19)

@@ -3085,7 +3085,7 @@ lá:
 | Crédito (`TEF - CREDITO`) | **2,38%** |
 | Débito (`TEF - DEBITO`) | **0,77%** |
 | Pix maquininha | 0% |
-| Voucher | **6,90%** — a maior das operadoras |
+| Voucher | **3,60%** — o teto legal do Decreto 12.712/2025 (era 6,90% até 07/12) |
 | iFood (`PAGAMENTO ONLINE`) | **25,064% efetivos** (medido) — só na estimativa por `--ifood`; o valor de `--ifood-valor` já vem líquido |
 
 Regras de uso:
@@ -3113,12 +3113,16 @@ Regras de uso:
   > recebido forem acumulando. A `IFOOD_ANTECIPACAO` (1,59%) continua separada
   > porque é aplicada à parte sobre o líquido do relatório de pedidos — ela já
   > está dentro dos 25,064%.
-- **Voucher: 6,90%**, em `TAXA_VOUCHER`. É a **maior taxa** que o Grupo tem
-  hoje entre as operadoras de vale (Alelo, Pluxee, Ticket, Fepas) — escolha
-  conservadora dela, para o previsto não sair otimista. A taxa cobre as três
-  formas de `FORMAS_VOUCHER`: `VOUCHER`, `TEF - VOUCHER` e `TEF - TICKET`.
-  Substituiu os 5% fictícios que valiam antes. Se um dia a média real por
-  operadora for levantada, é trocar uma linha — **não perguntar a cada envio**.
+- **Voucher: 3,60%**, em `TAXA_VOUCHER`, desde 07/12. É o **teto legal** do
+  Decreto 12.712/2025. A taxa cobre as três formas de `FORMAS_VOUCHER`:
+  `VOUCHER`, `TEF - VOUCHER` e `TEF - TICKET`.
+
+  **Era 6,90% — a maior taxa entre as operadoras de vale (Alelo, Pluxee,
+  Ticket, Fepas), escolha conservadora dela** para o previsto não sair
+  otimista, que substituiu os 5% fictícios do começo. Com 14 dias de
+  previsto × realizado medidos, a conservadoria virou erro de um lado só: ver
+  *A TAXA DO VOUCHER BAIXOU PARA 3,60%*, mais abaixo. **Se a média real por
+  operadora for levantada, é trocar uma linha — não perguntar a cada envio.**
 - **A venda a prazo sai bruta** — é boleto, sem adquirente no meio.
 - `--bruto` desliga tudo e devolve a entrada prevista no bruto, para comparar.
 
@@ -4063,6 +4067,121 @@ abaixo de 1% quando o retido vem do portal.
 > **Consequência prática: diferença pequena na linha do iFood é respingo de
 > outro período, não erro de régua.** Não recalibrar nada em cima dela, e não
 > voltar a levantar essa conta no chat.
+
+### O 04/12, e A TAXA DO VOUCHER BAIXOU PARA 3,60% (07/12)
+
+Ela mandou o fechamento de 04/12 dizendo *"ta dando muita diferença o previsto
+realizado"*, e depois *"como ajustar?"* e ***"o pix ok, nao tem como, mas os
+demais sim"***.
+
+Previsto R$ 144.569,29 × realizado R$ 162.908,19 — **+12,69%**. Mas a diferença
+inteira mora em duas linhas:
+
+| Forma | Previsto | Realizado | | Peso na sobra |
+|---|---:|---:|---:|---:|
+| Crédito | 51.060,77 | 49.673,94 | −2,72% | −1.386,83 |
+| Débito | 56.775,35 | 55.849,67 | −1,63% | −925,68 |
+| **soma do cartão** | **107.836,12** | **105.523,61** | **−2,14%** | −2.312,51 |
+| Pix | 28.116,85 | 35.917,17 | +27,74% | +7.800,32 |
+| **Voucher** | 8.616,33 | 17.817,22 | **+106,78%** | **+9.200,89** |
+| A prazo | — | 320,93 | | +320,93 |
+| Fornecedores (estorno) | — | 3.217,26 | | +3.217,26 |
+| Não operacional | — | 112,00 | | +112,00 |
+
+**O CARTÃO É A LINHA QUE NÃO PRECISA DE AJUSTE, e agora com 14 dias:** a série
+é −1,74% · +2,38% · −1,68% · −0,25% · −1,02% · +0,75% · +0,30% · −2,90% ·
++0,95% · −1,24% · +1,45% · +0,12% · +8,98% · **−2,14%**, e no acumulado
+**R$ 2.019.477,61 previstos contra R$ 2.008.106,35 realizados, −0,56%**. Treze
+dos catorze dias ficam dentro de 2,9% e o único fora é a véspera de feriado.
+É ~65% do dia e fecha; **mexer nele seria estragar o que funciona.**
+
+> **A dedução implícita do cartão é 2,13% contra ~1,54% parametrizados** (2,38%
+> de crédito e 0,77% de débito, ponderados pelo mix real) — ou seja, somem
+> 0,59 ponto que a taxa não explica. **NÃO é para pôr isso dentro de `TAXAS`:**
+> o quadro do Sicredi de 27/10 foi medido venda a venda e dá 0,91% + 1,46% de
+> antecipação no crédito e 0,75% no débito. A taxa está certa; o que come os
+> 0,59 ponto é outra coisa (estorno, parcelado liquidando depois, pedaço
+> caindo noutro dia). Enfiar um resíduo num parâmetro que se sabe certo é o
+> ajuste circular de sempre — e custaria R$ 413 num dia de R$ 70 mil de cartão,
+> contra o risco de corromper a única linha confiável do modelo.
+>
+> E a dedução **perna a perna não vale nada**: crédito 2,07% e débito 2,18%
+> nos mesmos 14 dias, quando o débito contratado é 0,75%. Isso é
+> classificação, não alíquota — **medir sempre crédito + débito junto**, como
+> já estava escrito desde 04/11.
+
+**O VOUCHER É ONDE A DIFERENÇA MORA, e a taxa foi mexida.** Com os 14 dias:
+
+| Dia previsto | Sai de | Bruto no caderno | Realizado | Dedução implícita |
+|---|---|---:|---:|---:|
+| 03/11 | 01–04/10 | 52.918,38 | 48.393,07 | +8,55% |
+| 04/11 | 05/10 + 20/10 | 17.400,88 | 15.920,64 | +8,51% |
+| 05/11 | 06/10 + 21/10 | 12.731,61 | 11.729,65 | +7,87% |
+| 06/11 | 07/10 + 22/10 | 13.972,64 | 24.369,70 | −74,41% |
+| 09/11 | 08–10/10 + 23–25/10 | 45.099,25 | 29.162,41 | +35,34% |
+| 10/11 | 11/10 + 26/10 | 9.950,75 | 11.260,09 | −13,16% |
+| 11/11 | 12/10 + 27/10 | 11.962,78 | 13.373,88 | −11,80% |
+| 12/11 | 13/10 + 28/10 | 11.132,59 | 9.878,00 | +11,27% |
+| 13/11 | 14/10 + 29/10 | 14.332,63 | 26.388,84 | −84,12% |
+| 16/11 | 15–17/10 + 30/10–01/11 | 59.773,26 | 43.072,24 | +27,94% |
+| 17/11 | 18/10 + 02/11 | 14.285,83 | 19.460,85 | −36,22% |
+| 18/11 | 19/10 + 03/11 | 12.627,95 | 14.055,50 | −11,30% |
+| 19/11 | 04/11 | 7.758,88 | 20.582,22 | −165,27% |
+| **04/12** | **19/11** | **9.254,92** | **17.817,22** | **−92,52%** |
+| **SOMA** | | **293.202,35** | **305.464,31** | **−4,18%** |
+
+**A dedução implícita é NEGATIVA: o realizado chega ACIMA do bruto vendido nos
+dias que a janela aponta.** E isso é o que autoriza baixar a taxa:
+
+| `TAXA_VOUCHER` | O modelo fica |
+|---|---:|
+| 6,90% (até 07/12) | **11,90% curto** |
+| **3,60% (agora)** | **8,07% curto** |
+| 0% | 4,18% curto |
+
+> **POR QUE AGORA PODE, se desde 09/11 estava escrito "não ajustar um sem o
+> outro".** O medo era legítimo: taxa alta demais e janela curta demais são
+> dois erros que podem estar se anulando, e mexer num só estraga a régua. **Mas
+> os dois erros apontam para o MESMO lado.** Mesmo com taxa **zero** o modelo
+> fica curto — então baixar a taxa só encurta o erro, não tem como passar do
+> ponto e inverter o sinal. O risco que segurava a mudança não existe nesta
+> direção.
+>
+> E tem justificativa de fora do dado, que é o que quebra a circularidade: o
+> **teto legal do Decreto 12.712/2025 é 3,6%**. Os 6,90% eram "a maior taxa
+> entre as operadoras" — escolha conservadora dela —, mas acima do teto a
+> escolha deixa de ser conservadora e vira erro de um lado só, que é
+> exatamente a queixa dela. **Confirmar numa fatura de operadora quando
+> aparecer.**
+
+**O QUE A TAXA NÃO RESOLVE, E NÃO SE AJUSTA POR TENTATIVA: a janela.** Sobram
+4,18% mesmo com taxa zero, e no **regime de uma perna só** (D+15 puro, de
+19/11 em diante) o modelo aponta cerca de **metade**:
+
+| Dia | Aponta | Previsto líq. | Realizado | Razão |
+|---|---|---:|---:|---:|
+| 19/11 | 04/11 | 7.223,52 | 20.582,22 | 2,85× |
+| 04/12 | 19/11 | 8.616,33 | 17.817,22 | 2,07× |
+
+Os dois dias do caderno estão **completos** (04/11 com 17 filiais, 19/11 com
+16 e a BIGG'S 07 já reprocessada), então não é dado faltando. **Dois pontos
+não fazem um lag** — não varrer combinação, que é o erro circular de sempre.
+**O que resolve é o extrato de uma operadora com a data da venda ao lado da
+data do crédito.** Uma só já serve, e é o pedido que fica de pé.
+
+> **O PIX: 11 × 3 PARA O D+0.** Ela disse *"o pix ok, nao tem como"* — mas tem,
+> e vale registrar o número: em 04/12 o modelo de hoje (Pix da véspera,
+> R$ 29.603,87 vendidos em 03/12) errou **+27,74%**, e o Pix vendido no próprio
+> 04/12 (R$ 38.214,97) erra **−6,00%**. O que trava não é falta de modelo, é
+> que de manhã o Pix de hoje ainda não foi vendido: ligar o `--pix-d0` troca o
+> erro de calendário (~18% médio) pelo erro do estimador (~2% em dia normal,
+> 24% em dia atípico). **A decisão dela de 30/09 continua valendo até ela
+> mandar o contrário** — não ligar por conta própria.
+
+> **ESTORNO DE NOVO: R$ 3.217,26 de "Pagamentos de fornecedores" entraram em
+> 04/12.** Entra na comparação como sobra e não é recebimento de venda. Sem
+> ele e sem os R$ 112,00 de não operacional, o dia fecha em **+10,40%** em vez
+> de +12,69%. Mesma lição do Evento Carrinho e do Royalties de 10/11.
 
 # Retiradas para depósito (sangria)
 

@@ -1129,6 +1129,15 @@ def proximo_util(data):
 # 30 dias (19/10) cai em 18/11, entao de 19/11 em diante so existe a perna de
 # 15 dias. O periodo de fluxo dobrado e 03/11 a 18/11.
 #
+# CONFIRMADO NO MESMO DIA PELO EXTRATO DA ALELO: a taxa real medida em 2.137
+# transacoes e 3,6001% (bruto 115.584,62 / liquido 111.423,45), e o prazo e
+# D+15 corrido rolando para o proximo dia util -- liquida_voucher_em() reproduz
+# 1.522 de 1.522 transacoes da maquininha fisica. Ou seja: VOUCHER_PRAZO_NOVO
+# e o proximo_util() estao CERTOS, nao mexer. O que sobra de erro e (a) o vale
+# usado DENTRO do iFood, que o Cloudfy poe em PAGAMENTO ONLINE e vale +31% em
+# cima da venda fisica, e (b) o prazo das outras tres operadoras, ainda nao
+# medido. Ver CLAUDE.md, "O EXTRATO DA ALELO CHEGOU".
+#
 # A TAXA FOI MEXIDA EM 07/12, e so ela: 6,90% -> 3,60%, o teto legal. O que
 # autorizou foi a janela de 14 dias (03 a 19/11 e 04/12), onde o modelo fica
 # curto mesmo com taxa ZERO -- entao baixar a taxa nao corre o risco de

@@ -4183,6 +4183,122 @@ data do crédito.** Uma só já serve, e é o pedido que fica de pé.
 > ele e sem os R$ 112,00 de não operacional, o dia fecha em **+10,40%** em vez
 > de +12,69%. Mesma lição do Evento Carrinho e do Royalties de 10/11.
 
+### O EXTRATO DA ALELO CHEGOU (07/12) — a taxa e o prazo estão RESOLVIDOS
+
+Ela mandou o `Recebimentos_Alelo_15_11_2026_15_12_2026.xlsx` depois de
+perguntar *"extrato de vendas ou de recebimento?"*. **É o de recebimento, e é
+exatamente o arquivo que faltava há um mês**: ele traz `Data da Venda` e
+`Data de Pagamento` na MESMA linha, transação a transação.
+
+| | |
+|---|---|
+| Abas | `Instruções` · **`Recebimentos`** · `Outras Transações` · `Não Exportadas` |
+| Cabeçalho | linha 1: `CNPJ · N° Do EC · Nome Fantasia · EC da Transação · Data da Venda · Horário da Transação · Nº da Transação · Nº da Autorização · Tipo Cartão · Nº Cartão · PSR Física ou e-com · Valor Bruto · Valor Líquido · Status · Data de Pagamento` |
+| Granularidade | **uma linha por transação** |
+| Este arquivo | 2.137 transações, 28 CNPJs, venda de 30/10 a 06/12, pagamento de 16/11 a 15/12 |
+
+**1. A TAXA É 3,6001% — medida em 2.137 transações.** Bruto R$ 115.584,62,
+líquido R$ 111.423,45. É **o teto legal do Decreto 12.712/2025 na unha**, e
+confirma a mudança de 6,90% → 3,60% feita hoje de manhã por outro caminho
+(a dedução implícita negativa no caderno). **Duas fontes independentes, mesmo
+número** — e os 6,90% erravam 3,3 pontos.
+
+**2. O PRAZO É D+15 CORRIDO, ROLANDO PARA O PRÓXIMO DIA ÚTIL — e o script já
+faz isso certo.** Rodei `liquida_voucher_em()` contra as 2.137 linhas: ele
+reproduz **1.522 de 1.522** transações da maquininha física, sem exceção. Os
+105 erros são todos do iFood (item 3). A distribuição do lag é
+D+15 54,4% · D+16 15,5% · D+17 20,7% · D+18 4,4%, que é exatamente o fim de
+semana empurrando.
+
+> **`VOUCHER_PRAZO_NOVO = 15` e o `proximo_util()` estão CERTOS. Não mexer.**
+> Isso encerra a dúvida aberta desde 10/11 sobre a janela — pelo menos para a
+> Alelo, que é 35% do vale.
+
+> **ELE CONTA PELO CALENDÁRIO, o caderno conta por dia de operação.** A venda
+> das 01h25 de 28/11 vem como `Data da Venda: 2026-11-28 01:25`, e liquida com
+> o lote de 28/11 + 15. No caderno aquela venda é do dia 27/11. Ou seja, **a
+> madrugada liquida um dia depois do que o modelo pensa** — é o mesmo
+> descasamento do cartão, pequeno, e por enquanto fica anotado.
+
+**3. O FURO ESTRUTURAL: 31% do que a Alelo credita é VOUCHER USADO DENTRO DO
+IFOOD, e o caderno nunca viu esse dinheiro.** A coluna `PSR Física ou e-com`
+separa os dois mundos:
+
+| Captura | Transações | Bruto |
+|---|---:|---:|
+| `FirsData` (maquininha da loja) | 1.522 | R$ 87.670,89 |
+| **`Captura Digital - Ifood`** | **615** | **R$ 27.913,73** |
+
+Na janela limpa de 31/10 a 30/11 (fora dela o arquivo corta por data de
+pagamento, e por isso a física some em 01/12 — **não é loja parando, é o
+recorte**):
+
+| | |
+|---|---:|
+| Alelo física | R$ 81.557,57 — **35,34% do vale do caderno** |
+| **Alelo iFood** | **R$ 25.232,03 — +30,94% em cima da física, e FORA do caderno** |
+
+> **Por que ele some:** no Cloudfy o pedido pago com vale dentro do iFood cai
+> em `PAGAMENTO ONLINE`, não em `TEF - VOUCHER`. Mas **quem credita é a
+> Alelo**, direto na conta — então ele entra na linha de *voucher* do
+> fechamento e o modelo, que sai do caderno de vale, nunca o enxergou.
+>
+> **E parte dele paga em D+7, não em D+15**: 105 transações, espalhadas por
+> todo o período e ficando mais frequentes no fim (27/11: 10 · 01/12: 10 ·
+> 04/12: 7). Então o iFood tem prazo próprio **e** mais curto.
+>
+> **ANTES DE MODELAR ISSO, CONFERIR SE NÃO CONTA DUAS VEZES:** é preciso saber
+> se esses pedidos entram ou não no repasse do iFood. Se o iFood não repassa o
+> valor da comida (porque a operadora pagou direto) mas cobra a comissão, a
+> correção é limpa; se ele repassa, somar o vale seria contar o mesmo dinheiro
+> duas vezes. **O relatório de pedidos é quem responde** — procurar a coluna de
+> forma de pagamento nele.
+
+**4. O 04/12 DESTRINCHADO — e o que ainda falta.** No dia em que ela reclamou,
+a Alelo creditou R$ 4.527,75 dos R$ 17.817,22 realizados (**25,4%**):
+
+| Venda | Captura | Líquido |
+|---|---|---:|
+| qua 18/11 | física | 610,56 |
+| qua 18/11 | iFood | 125,57 |
+| qui 19/11 | física | 2.689,27 |
+| qui 19/11 | iFood | 653,64 |
+| qui 26/11 | iFood | 21,10 |
+| sex 27/11 | iFood | 427,61 |
+| **Total** | | **4.527,75** |
+
+O modelo só enxerga a parte física: **R$ 3.299,83 dos R$ 4.527,75**, ou seja
+ele fica **1,37× curto só por causa do iFood**. Escalando isso para o dia
+inteiro:
+
+| | |
+|---|---:|
+| Previsão de 04/12 a 3,60% | R$ 8.921,74 |
+| × 1,37 (fator iFood medido na Alelo) | R$ 12.241,67 |
+| **Realizado** | **R$ 17.817,22** |
+| **ainda falta** | **1,46×, ou R$ 5.575,55** |
+
+> **A LEITURA: o iFood explica um terço do buraco, e o resto é prazo das
+> OUTRAS operadoras.** A Alelo é 35% do vale e paga em D+15; as outras três
+> (VR, Ticket, Pluxee, ~65%) não foram medidas. Se alguma delas pagar em D+2
+> ou D+7, ela traz para 04/12 a venda de dias bem maiores que o 19/11
+> (R$ 9,2 mil) — 02/12 fez R$ 11,1 mil e 01/12 R$ 14,4 mil de vale. Isso
+> fecharia o 1,46× sem precisar de nenhum ajuste inventado.
+>
+> **PEDIR O MESMO ARQUIVO DA VR, DA TICKET E DA PLUXEE**, mesma janela. Com os
+> quatro na mão o voucher deixa de ter parâmetro chutado: cada operadora entra
+> com o próprio prazo e a própria taxa.
+
+> **A fatia da Alelo bate por dois caminhos independentes:** 35,34% do vale do
+> caderno neste extrato, e 34,5% das formas de vale medidas nas quatro lojas do
+> Teknisa em 04 a 06/12 (onde o nome da operadora aparece). **Duas fontes que
+> não se falam dando o mesmo número** — ao contrário do caso da ZOOP, aqui a
+> confirmação vale.
+
+> **A aba `Outras Transações` é irrelevante:** R$ −57,82 no mês inteiro, 49
+> `Tarifa TOR` e 104 `Compensação` que se anulam. A aba `Não Exportadas` lista
+> 7 ECs com *"Sem recebimentos no período"*.
+
 # Retiradas para depósito (sangria)
 
 Ela exporta o `Relatriodesangriassuprimentos_*.xlsx` do PDV quando precisa

@@ -4299,6 +4299,67 @@ inteiro:
 > `Tarifa TOR` e 104 `Compensação` que se anulam. A aba `Não Exportadas` lista
 > 7 ECs com *"Sem recebimentos no período"*.
 
+### E A VR CONFIRMA A MESMA REGRA (07/12) — mas o arquivo veio estreito
+
+Logo depois do da Alelo ela mandou o `extrato_refund_vr_43.zip`, com o mesmo
+extrato em **três formatos** (`.xls`, `.txt` e `.pdf`) na pasta `extratos/`.
+
+| | |
+|---|---|
+| Nome | `extrato_reembolsos_vr_2026-11-30_a_2026-12-07` |
+| Colunas (PDF) | `Número Guia · Produto · Contrato · Status · Corte * · Pagamento * · Valor Bruto · Valor Líquido` |
+| Granularidade | **uma linha por DIA de corte**, não por transação |
+| Este arquivo | **10 linhas, R$ 794,65** |
+
+> **COMO LER:** o `.xls` é binário antigo (CDFV2) e **o `openpyxl` não abre**;
+> o `python-calamine` não está instalado nesta sessão e o `pip install` não
+> passa pela rede. **O `.pdf` abre direto no `pdfplumber`** e vem limpo — é o
+> caminho. O `.txt` é posicional, com o valor grudado em zeros de preenchimento
+> (`0000R$ 32.150000R$ 30.99`), então **não dá para fatiar por largura fixa sem
+> cuidado**; usar o PDF.
+
+**A REGRA É EXATAMENTE A MESMA DA ALELO, 10 de 10:** `liquida_voucher_em()`
+reproduz as dez datas de pagamento sem exceção.
+
+| Corte | | VR pagou | Lag | Taxa |
+|---|---|---|---|---:|
+| 22/11 | dom | 07/12 | D+15 | 3,602% |
+| 21/11 | sáb | 07/12 | D+16 | 3,597% |
+| 20/11 | sex | 07/12 | D+17 | 3,608% |
+| 19/11 | qui | 04/12 | D+15 | 3,585% |
+| 18/11 | qua | 03/12 | D+15 | 3,603% |
+| 17/11 | ter | 02/12 | D+15 | 3,604% |
+| 16/11 | seg | 01/12 | D+15 | 3,604% |
+| 15/11 | dom | 30/11 | D+15 | 3,599% |
+| 14/11 | sáb | 30/11 | D+16 | 3,598% |
+| 13/11 | sex | 30/11 | D+17 | 3,594% |
+| **Total** | | | | **3,5991%** |
+
+**Duas operadoras independentes, mesma mecânica e mesma taxa:** D+15 corrido
+rolando para o próximo dia útil, e **3,60%** (Alelo 3,6001% em 2.137
+transações, VR 3,5991% em 10 dias). Isso fecha a taxa com folga e reforça que
+`VOUCHER_PRAZO_NOVO = 15` + `proximo_util()` estão certos.
+
+> **MAS O ARQUIVO É ESTREITO, e isso é o que importa pedir de volta.** Ele cobre:
+>
+> | | Este arquivo | O que falta |
+> |---|---|---|
+> | CNPJ | **1** (60.663.917/0001-06, MARTI FOODS) | os outros 27 |
+> | Produto | **só `Alimentação PAT`** | o `Refeição PAT`, que na Alelo é 57% das transações |
+> | Janela de pagamento | 30/11 a 07/12 | 15/11 a 15/12, para casar com a da Alelo |
+> | Valor | **R$ 794,65** | a Alelo nessa mesma loja fez R$ 6.378,14 |
+>
+> Ou seja: **ele prova a regra, mas não mede a VR.** Para fazer com a VR o que
+> o arquivo da Alelo permitiu — medir a fatia dela e o pedaço de iFood —, o
+> export tem de vir com **todos os CNPJs, os dois produtos e a janela cheia**.
+
+> **E ELE NÃO TEM A COLUNA DE CANAL.** A Alelo separa `FirsData` de
+> `Captura Digital - Ifood`, e foi isso que achou o furo dos 31%. O extrato de
+> reembolso da VR é agregado por dia, então **não dá para saber se a VR também
+> tem vale usado dentro do iFood** — e, pelo tamanho do iFood na rede, quase
+> certamente tem. **Perguntar se existe um export analítico, transação a
+> transação**, como o da Alelo.
+
 # Retiradas para depósito (sangria)
 
 Ela exporta o `Relatriodesangriassuprimentos_*.xlsx` do PDV quando precisa

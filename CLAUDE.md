@@ -483,6 +483,56 @@ Perc.(%)`) e passar `--outro-sistema "dd/mm/aaaa=arquivo"`. Os scripts de
 apoio ficaram no scratchpad da sessão (`caixa.py`, `confere_caixa.py`,
 `monta_outro.py`) — **quando a rotina estabilizar, eles entram no repositório**.
 
+> **TRÊS ARMADILHAS DO CAIXA A CAIXA, todas aprendidas em 07/12 e todas já
+> tratadas no script.** As três estavam invisíveis no total do dia e só
+> apareceram na conferência **venda a venda** contra o relatório geral.
+>
+> 1. **O MESMO ARQUIVO PODE VIR DUAS VEZES.** O ZIP de 07/12 trouxe dois
+>    exports idênticos do caixa 002 da BIGG'S 07 de 04/12 (vendas 37141 a
+>    37172). Somar os dois **dobrava** aquelas 27 vendas — R$ 11.353,72 no
+>    lugar de R$ 9.734,81, **R$ 1.618,91 a mais**. Dá para ver a olho: cada
+>    venda sai com exatamente o dobro, até o lançamento de R$ 0,02 contra
+>    R$ 0,01. **A chave `(loja, caixa, Nr. Movto., hora)` mata a repetição** —
+>    `Nr. Movto.` reinicia a cada abertura, então sozinho não serve.
+> 2. **O `Nr. Venda` COLIDE ENTRE LOJAS, e conter o conjunto não basta.** Um
+>    arquivo com as vendas 293 a 312 cabia **inteiro** tanto na BIGG'S 05
+>    caixa 001 (249–312) quanto na BIGG'S 08 caixa 002 (280–347). Eu peguei o
+>    primeiro candidato e pus na loja errada, o que fez a BIGG'S 08 aparecer
+>    com R$ 1.539,68 em vez de R$ 581,85. **O desempate é pelo VALOR de cada
+>    venda**: as 20 batiam com a BIGG'S 05 e nenhuma com a 08. Quando houver
+>    mais de um candidato, o script diz no console qual escolheu e com quantas
+>    vendas batendo.
+> 3. **Arquivo vazio é normal.** Vários exports vêm com um lançamento só (a
+>    abertura) e nenhuma venda — caixa que abriu e não vendeu. Sai como
+>    `ORFAO` e é para ignorar.
+
+> **`REFEICAO TEF` → `TEF - VOUCHER`, mapeado em 07/12** (R$ 41,90 em 04/12).
+> É vale-refeição no TEF **sem a operadora informada**, exatamente o caso do
+> `DEBITO TEF` e do `CREDITO TEF` de 30/11 — mesma família da `ALELO REFEICAO`
+> e da `VR REFEICAO` que já caem nessa linha. Entrou pela regra de 26/11, sem
+> perguntar. **Avisei a ela no chat e pedi correção se liquidar diferente.**
+
+> **SOBRAM 2 CENTAVOS POR DIA, e eles têm nome.** No caixa 005 da BIGG'S 05 de
+> 06/12 duas vendas de iFood (2563 e 2660) vêm com a entrada do iFood **mais
+> uma `Saída` de R$ 0,01 em dinheiro** — troco de um centavo num pedido de
+> aplicativo. O relatório geral não registra essa saída, então o caixa fica
+> R$ 0,01 abaixo em cada uma. **É arredondamento do PDV, não erro**: a
+> identidade `Entrada + Conta Cliente − Saída` continua certa, porque aquele
+> centavo saiu da gaveta de verdade. Não caçar.
+
+> **O CUPOM SOLTO DO DIA SEGUINTE: TIRAR DO ARQUIVO, NÃO DEIXAR PASSAR.** O
+> export de 04 a 06/12 veio com **uma linha de 07/12** (BIGG'S 12, 01h57,
+> R$ 9,90, dinheiro) — a madrugada que o Cloudfy, fora do padrão, carimbou no
+> dia seguinte. Deixá-la dentro custa duas coisas: o script passa a ler 07/12
+> como o último dia do período e joga a **entrada prevista para 08/12** (um dia
+> à frente do certo), e o quadrinho sai com o período `04/12 a 07/12`.
+>
+> O caderno se protege sozinho — `FILIAIS_MINIMAS` é avaliado **por dia**, e um
+> dia com 1 filial não é gravado —, mas a previsão não. **A correção é copiar o
+> xlsx sem aquela linha**, e não forçar `--dia-previsto`: o valor volta sozinho
+> no arquivo do dia seguinte, que cobre 07/12, então nada se perde e nada conta
+> duas vezes.
+
 > **A MADRUGADA AINDA NÃO ESTÁ SENDO SEPARADA, de propósito.** O caixa tem a
 > hora, então dá para fazer — mas ligar isso num dia só abre um buraco de uma
 > ponta: sairia a madrugada de hoje sem **entrar** a de ontem, que nunca foi

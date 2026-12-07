@@ -722,6 +722,9 @@ FORMAS_OUTRO_SISTEMA = {
     'ALELO REFEICAO':      'TEF - VOUCHER',
     'ALELO ALIMENTACAO':   'TEF - VOUCHER',
     'VR REFEICAO':         'TEF - VOUCHER',
+    # Vale-refeicao no TEF SEM a operadora informada -- mesmo caso do
+    # 'DEBITO TEF' e do 'CREDITO TEF' acima. Apareceu em 04/12 (R$ 41,90).
+    'REFEICAO TEF':        'TEF - VOUCHER',
     'VR ALIMENTACAO':      'TEF - VOUCHER',
     'PLUXEE':              'TEF - VOUCHER',
     'GOOD CARD':           'TEF - VOUCHER',

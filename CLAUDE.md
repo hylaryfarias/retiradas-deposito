@@ -673,7 +673,29 @@ liquida** antes de mapear.
 > **R$ 199.663,36**. A entrada prevista não mudou: o voucher do dia sai do
 > caderno de 15 dias atrás, então este GOOD CARD entra na previsão de 17/12.
 
-> **`DELIVERY DIRETO` → `SEM FORMA DEFINIDA` — decisão dela, 03/12.** Eu
+> **O NOME VOLTOU A SER `DELIVERY DIRETO` — decisão dela, 07/12.** Ela
+> perguntou *"o que ta sem forma definida? de qual caixa?"*, eu mostrei os três
+> lançamentos (BIGG'S 05 cx 002 e 005 em 05/12, BIGG'S 07 cx 004 em 06/12,
+> R$ 183,30) e ela cortou: ***"coloca delivery direto entao no nome"***.
+>
+> **Mudou o rótulo, NÃO o tratamento.** Ele continua entrando na venda bruta e
+> continua **fora da entrada prevista**, pela mesma razão de 03/12: o PDV
+> registra a venda e não registra em que ela foi paga. O que o nome novo ganha
+> é que quem lê o card consegue ir atrás — `SEM FORMA DEFINIDA` não diz de onde
+> veio, `DELIVERY DIRETO` diz.
+>
+> **Não muda número nenhum**: a forma não está em `CARTAO_E_PIX`, nem em
+> `FORMAS_VOUCHER`, nem em `FORMAS_IGNORADAS`, e nada no `GRUPOS` aponta para
+> ela — conferi os quatro antes de renomear. As **4 linhas do caderno**
+> (01, 03, 05 e 06/12) foram renomeadas junto, para não ficarem dois nomes para
+> a mesma coisa.
+>
+> **A regra de 03/12 continua valendo para o caso geral:** se aparecer outra
+> forma assim — venda registrada sem o meio de pagamento —, ela entra na venda
+> bruta **com o próprio nome**, fica fora da previsão e não grita.
+
+> **`DELIVERY DIRETO` → `SEM FORMA DEFINIDA` — decisão dela, 03/12, SUPERADA
+> PELA DE 07/12 acima. Fica só como histórico do porquê.** Eu
 > perguntei como ele liquida e a resposta foi outra, melhor: *"delivery direto
 > nao sabemos a forma de pagamento. Coloca sem forma definida"*.
 >

@@ -4552,6 +4552,118 @@ folga; para dia previsto antes disso a perna sai curta e o script avisa.
 > ou faltou loja. **Conferir no repuxe de terça**, porque esse dia alimenta o
 > voucher de 21/12.
 
+### O 07/12 VALIDOU A PERNA DO VALE DO IFOOD (08/12)
+
+Primeiro fechamento de um dia cuja previsão **saiu com a perna ligada**, e a
+linha do voucher fechou:
+
+| Forma | Previsto | Realizado | |
+|---|---:|---:|---:|
+| Crédito | 150.142,77 | 151.083,03 | −0,62% |
+| Débito | 195.060,13 | 192.990,60 | +1,07% |
+| **soma do cartão** | **345.202,90** | **344.073,63** | **+0,33%** |
+| Pix | 89.852,10 | 82.202,90 | +9,31% |
+| **Voucher** | **24.521,58** | **24.181,94** | **+1,40%** |
+| A prazo | — | 3.782,82 | |
+| Não operacional | — | 1.008,00 | |
+| Royalties | — | 793,07 | |
+| **Total** | **459.576,58** | **456.042,36** | **+0,77%** |
+
+**O voucher em 1,40% é o MENOR erro dessa linha em 15 dias medidos** — a série
+é −22,09 · −14,88 · −42,32 · −61,41 · −20,54 · −21,23 · −16,72 · +4,92 ·
+−49,43 · +29,20 · −31,66 · −16,36 · −64,90 · −51,64 · **+1,40%** (consulta
+rodada sobre os dois cadernos, não de cabeça). E o **total em 0,77% é o 2º
+melhor de 15**, atrás só do 18/11 (0,67%).
+
+**Sem a perna o dia teria errado 32,8%:**
+
+| | |
+|---|---:|
+| só a maquininha (16.845,66 × 0,964) | R$ 16.239,22 |
+| **com a perna do iFood** | **R$ 24.521,58** |
+| Realizado | R$ 24.181,94 |
+
+> **E foi numa SEGUNDA, que era o pior dia da linha.** As segundas anteriores
+> erraram −22,60% (16/11) e −30,54% (09/11) pelo corte, e esta fechou em 1,40%
+> com três pernas de venda juntas (20, 21 e 22/11).
+
+> **MAS É UM PONTO SÓ, e num dia de três dias de venda.** O buraco de 1,5× que
+> sobrou em 19/11 e 04/12 foi medido no **regime de uma perna só** — um dia de
+> venda apontando para um dia previsto. Este não é esse caso. **Não declarar o
+> voucher resolvido**: o que o 07/12 prova é que a perna do iFood é real e
+> entra no tamanho certo, não que a janela esteja fechada. O teste limpo é o
+> próximo dia de perna única.
+
+**O cartão somado: 15º dia dentro da faixa** (+0,33%), e no acumulado
+**R$ 2.364.680,51 previstos contra R$ 2.352.179,98 realizados, +0,53%**.
+
+**O Pix: 12 × 3 para o D+0.** O modelo de hoje errou +9,31% e o Pix vendido em
+05, 06 e 07/12 (R$ 76.357,69) erra **−7,11%**. Continua desligado por decisão
+dela de 30/09.
+
+> **O A PRAZO ENTROU SEM ESTAR PREVISTO: R$ 3.782,82.** A tabela não tinha
+> título nenhum vencendo para 07/12. Pela regra dela de 19/10 isso é cobrança e
+> não é assunto meu — fica anotado porque, se virar rotina, é sinal de que a
+> programação está chegando incompleta.
+
+> **O `Royalties` de R$ 793,07 aparece nas entradas E a categoria `Royalties`
+> está nas saídas do mesmo dia.** Pode ser o mesmo caso de 10/11 (estorno
+> entrando nas duas pontas), mas as saídas vêm agregadas e não dá para separar.
+> **Não afirmar que é estorno sem o detalhe.**
+
+#### O FATURAMENTO DO PAINEL DELA CONTA O DIA PELO CALENDÁRIO (08/12)
+
+Pergunta dela sobre o painel de faturamento onde ela sobe o extrato: *"o valor
+de ontem deu 200171,85. queria entender a diferença. Nao era pra serem
+iguais?"* — e depois *"vc ta considerando a coluna 'dt de venda' do teknisa?"*.
+
+**Não era para serem iguais, e a diferença fecha a 25 centavos:**
+
+| | Por calendário (`Dt. Ven.` cru) | Por dia de operação |
+|---|---:|---:|
+| Cloudfy, 13 lojas | 143.122,71 | **143.122,71** |
+| Teknisa, 4 lojas | 57.057,99 | **60.514,25** |
+| − TAXA EXTRA | −8,60 | −8,60 |
+| **Total** | **200.172,10** | **203.628,36** |
+| **O painel dela** | **200.171,85** | |
+
+**O lado Cloudfy é idêntico nas duas colunas** — o Cloudfy não vira o dia, ele
+já grava a venda da 01h na data anterior. Então os R$ 3.456,26 são, inteiros, a
+madrugada das 4 lojas do Teknisa.
+
+**É deslocamento, não dinheiro faltando:**
+
+| Dia | Meu card | Painel dela | Diferença |
+|---|---:|---:|---:|
+| 01/12 | 215.360,86 | 205.015,67 | +10.345,19 |
+| 02/12 | 199.663,36 | 204.632,01 | −4.968,65 |
+| 03/12 | 236.184,15 | 236.398,44 | −214,29 |
+| 04/12 | 297.732,74 | 286.151,86 | +11.580,88 |
+| 05/12 | 298.355,52 | 295.912,07 | +2.443,45 |
+| 06/12 | 157.248,35 | 174.499,41 | −17.251,06 |
+| 07/12 | 203.628,36 | 200.171,85 | +3.456,51 |
+| **Semana** | **1.608.173,34** | **1.602.781,31** | **+5.392,03 (+0,34%)** |
+
+No dia a diferença chega a R$ 17 mil e na semana some para **0,34%** — o que
+sobra são as duas pontas (a madrugada de 30/11 que eu puxo e a de 07/12 que eu
+empurro). O domingo 06/12 é o maior desencontro porque, pelo calendário, ele
+fica com a madrugada forte de sábado e entrega a fraca de domingo.
+
+> **POR QUE EU CONVERTO, e por que não é escolha minha:** sem a conversão o dia
+> mistura duas convenções — 13 lojas fechando às 05h e 4 fechando à meia-noite.
+> E a conversão está provada: o export por dia do próprio Teknisa
+> (`Vendas-por-Tipo-de-Recebimento`) bate **ao centavo** com ela em 27, 28 e
+> 29/11.
+>
+> **Eu ofereci passar o card para a data crua se ela quiser os dois batendo** —
+> mas aí a venda bruta deixa de ser comparável com o caderno inteiro, que está
+> todo por dia de operação. A recomendação que dei é o contrário: o painel de
+> faturamento adotar o corte das 05h nas 4 lojas.
+
+> **ISSO NÃO MUDA A LEITURA DO 06/12.** A conclusão de que o domingo foi fraco
+> veio do relatório de pedidos do iFood, que não depende de nenhuma das duas
+> convenções.
+
 # Retiradas para depósito (sangria)
 
 Ela exporta o `Relatriodesangriassuprimentos_*.xlsx` do PDV quando precisa

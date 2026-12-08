@@ -4664,6 +4664,63 @@ fica com a madrugada forte de sábado e entrega a fraca de domingo.
 > veio do relatório de pedidos do iFood, que não depende de nenhuma das duas
 > convenções.
 
+#### DECISÃO DELA, 08/12: O TEKNISA PASSA A SER CARIMBADO PELO CALENDÁRIO
+
+*"no cloudfy vc vai continuar fazendo isso, mas pro teknisa vamos considerar a
+data de relogio ok"*. Eu tinha recomendado o contrário — que o painel de
+faturamento adotasse o corte das 05h — e ela decidiu ao contrário. Fica assim:
+
+| Fonte | Convenção de dia | Quem separa a madrugada |
+|---|---|---|
+| Cloudfy, 13 lojas | **dia de operação** (corte 05h) | o `--cupons`, que tem a hora, e o `pos_meia_noite.csv` |
+| Teknisa, 4 lojas | **calendário** (`Dt. Ven.` cru) | **ninguém precisa** — ver abaixo |
+
+> **E ISSO FECHA UM FURO, não abre.** Estava escrito aqui desde 04/12 que *"a
+> madrugada [das 4 lojas] ainda não está sendo separada, de propósito"*, porque
+> ligar num dia só abriria um buraco de uma ponta. **Pelo calendário o problema
+> desaparece sozinho:** a adquirente carimba o cartão pela data de calendário,
+> então a venda da 01h de um dia liquida com aquele dia e entra em D+1 dali. O
+> balde de calendário já põe ela no lugar certo — não precisa de arrasto, que é
+> o que o `--cupons` faz à mão para o Cloudfy.
+>
+> **Vale R$ 3.456,26 no dia 07/12** (Teknisa por operação R$ 60.514,25, por
+> calendário R$ 57.057,99), e é esse pedaço que antes entrava um dia cedo
+> demais na previsão.
+
+> **O PREÇO: a venda bruta passa a misturar duas convenções** — 13 lojas
+> fechando às 05h e 4 fechando à meia-noite. Foi o argumento que eu usei contra,
+> e ele continua valendo; ela decidiu com o número na mão. **Dizer isso ao
+> comparar a venda bruta com o caderno antigo**, que está todo por operação.
+
+**A VIRADA TEM UM DIA DE RISCO, e ele é de DOBRA.** Sob a regra velha, o balde
+de 07/12 ia de 07/12 05h até **08/12 05h** — e aquele texto já foi mandado.
+Sob a regra nova, o balde de 08/12 começa à meia-noite. **As mesmas horas
+00h–05h de 08/12 entrariam duas vezes.**
+
+Por isso o script tem `SEM_MADRUGADA_EM = 08/12/2026`: **só nesse dia** os
+lançamentos antes das 05h são descartados. De 09/12 em diante é calendário
+puro, sem exceção.
+
+```python
+CALENDARIO_TEKNISA = True          # no topo de confere_caixa2.py
+SEM_MADRUGADA_EM = datetime.date(2026, 12, 8)
+```
+
+> **ARMADILHA QUE EU CAÍ NA PRIMEIRA TENTATIVA:** o `bloco` e o mapa de
+> `valores` do `ler_geral()` servem para **identificar de que loja e caixa é o
+> arquivo**, não para somar o dia. Ao descartar a madrugada eu tirei aquelas
+> vendas dos dois, e então **quatro arquivos inteiros viraram `ORFAO`** — o dia
+> caiu de R$ 57 mil para R$ 27.990,86. O descarte tem de ser só no balde do
+> dia; a venda continua registrada na identificação.
+>
+> Com a correção, os 9 caixas de 07/12 fecham em **R$ 57.057,99**, igual ao
+> geral pelo calendário, com zero vendas divergentes.
+
+**O caderno NÃO foi reprocessado**, de propósito: 18/11 a 07/12 ficam como
+foram mandados. Reprocessar mudaria o voucher D+15 de dias que já têm previsão
+enviada e invalidaria as 15 medições de previsto × realizado. A mudança vale
+**de 08/12 em diante**.
+
 # Retiradas para depósito (sangria)
 
 Ela exporta o `Relatriodesangriassuprimentos_*.xlsx` do PDV quando precisa

@@ -506,6 +506,24 @@ apoio ficaram no scratchpad da sessão (`caixa.py`, `confere_caixa.py`,
 >    abertura) e nenhuma venda — caixa que abriu e não vendeu. Sai como
 >    `ORFAO` e é para ignorar.
 
+> **QUARTA ARMADILHA, de 08/12: O TIPO DE MOVIMENTO `Cancelado`.** Ele não
+> estava na tabela de tipos e **a venda cancelada não existe no relatório
+> geral**. Ela não soma nada — só `Entrada`, `Conta Cliente` e `Saída` entram
+> na identidade —, mas o número dela entrava no conjunto usado para descobrir
+> de que caixa o arquivo é, e aí o teste de continência falhava.
+>
+> **Resultado: o arquivo INTEIRO caía como `ORFAO` e o dia perdia a loja toda.**
+> Na BIGG'S 07 caixa 002 de 07/12, **uma venda de R$ 38,20 cancelada** derrubou
+> **R$ 7.115,41** — 182 vendas, das quais 181 batiam no valor ao centavo.
+>
+> **A correção é montar o conjunto só com as vendas que têm movimento que
+> conta.** Com ela os 9 caixas de 07/12 fecham em R$ 60.514,25, igual ao geral,
+> com zero vendas divergentes.
+>
+> **O que salvou foi a linha `falta` do console**, que mostrava a BIGG'S 07
+> cx 002 com `FALTA` ao lado do valor que o geral tem. **Conferir essa coluna em
+> toda rodada** — sem ela o dia sairia R$ 7 mil curto e fechando "certo".
+
 > **`REFEICAO TEF` → `TEF - VOUCHER`, mapeado em 07/12** (R$ 41,90 em 04/12).
 > É vale-refeição no TEF **sem a operadora informada**, exatamente o caso do
 > `DEBITO TEF` e do `CREDITO TEF` de 30/11 — mesma família da `ALELO REFEICAO`

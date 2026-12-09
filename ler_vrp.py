@@ -17,6 +17,22 @@ RE_PG = re.compile(r'^(.+?):\s*R\$\s*([\d.]+,\d{2})$')
 FORMAS_FUNCIONARIO = ('FUNCIONARIO DIURNO', 'FUNCIONARIO NOTURNO')
 VALOR_FUNCIONARIO = 0.01
 
+# O BRINDE DE ANIVERSARIANTE tem a mesma cara e corre o mesmo risco, mas se
+# identifica de outro jeito: ele nao e forma de pagamento nem produto proprio
+# -- e o campo `Cli./Cons.` da string `Venda`, que vem com ANIVERSARIANTE.
+# Descoberto em 09/12, quando o painel de faturamento dela achou os 9 centavos
+# que separavam os dois numeros do dia 08/12 e ela disse onde ele mora:
+# *"existe dentro do relatorio de vendas, como cliente aniversariante"*.
+#
+# O produto e de venda normal, e as lojas lancam de DOIS jeitos:
+#   BIGGS 05  Pr. Unit. 0,01  Desc. 0,00   Vr. Total 0,01
+#   BIGGS 06  Pr. Unit. 39,90 Desc. 39,89  Vr. Total 0,01
+# Por isso o teste e sempre o que foi COBRADO (Vr. Total por unidade), nunca a
+# coluna `Pr. Unit.` -- nela o brinde da BIGGS 06 pareceria um hamburguer de
+# R$ 39,90 lancado de graca, que e falso positivo.
+MARCA_BRINDE = 'ANIVERSARIANTE'
+VALOR_BRINDE = 0.01
+
 def brl(t):
     return float(t.replace('.', '').replace(',', '.'))
 
@@ -51,14 +67,17 @@ def ler(caminho):
         # Olha o PRECO UNITARIO, nao o total da linha -- duas unidades do
         # mesmo item de um centavo somam R$ 0,02 e nao sao anomalia nenhuma.
         bruto = str(r[I['Venda']]).upper()
-        if any(f in bruto for f in FORMAS_FUNCIONARIO):
+        qual = ('funcionario' if any(f in bruto for f in FORMAS_FUNCIONARIO)
+                else 'brinde' if MARCA_BRINDE in bruto else None)
+        if qual:
             try: qtde = float(r[I['Qtde.']] or 0)
             except (TypeError, ValueError): qtde = 0.0
             unitario = valor_item / qtde if qtde else valor_item
-            if unitario > VALOR_FUNCIONARIO + 1e-9:
+            teto = VALOR_FUNCIONARIO if qual == 'funcionario' else VALOR_BRINDE
+            if unitario > teto + 1e-9:
                 funcionario_caro.append((unid, dtven,
                                          str(r[I['Produto']] or '').strip(),
-                                         valor_item, qtde, unitario))
+                                         valor_item, qtde, unitario, qual))
         if chave in vendas or chave in sem_pagamento:
             continue
         pagos = []
@@ -85,17 +104,21 @@ def avisar_funcionario(caros):
     if not caros:
         return
     total = sum(c[3] for c in caros)
+    quais = sorted({c[6] for c in caros})
+    rotulo = ' E '.join({'funcionario': 'PRATO(S) DE FUNCIONARIO',
+                         'brinde': 'BRINDE(S) DE ANIVERSARIANTE'}[q]
+                        for q in quais)
     print('', file=sys.stderr)
-    print(f'ATENCAO: {len(caros)} PRATO(S) DE FUNCIONARIO ACIMA DE '
+    print(f'ATENCAO: {len(caros)} {rotulo} ACIMA DE '
           f'R$ {VALOR_FUNCIONARIO:.2f} -- somam R$ {total:,.2f}'
           .replace(',', 'X').replace('.', ',').replace('X', '.'),
           file=sys.stderr)
-    for unid, quando, produto, valor, qtde, unitario in sorted(caros,
-                                                               key=lambda x: -x[3]):
+    for unid, quando, produto, valor, qtde, unitario, qual in sorted(
+            caros, key=lambda x: -x[3]):
         reais = f'{valor:,.2f}'.replace(',', 'X').replace('.', ',').replace('X', '.')
         un = f'{unitario:,.2f}'.replace(',', 'X').replace('.', ',').replace('X', '.')
         quanto = f'{qtde:g}x R$ {un}' if qtde and qtde != 1 else ''
-        print(f'   {unid[:28]:28s} {quando}  {produto[:34]:34s} '
+        print(f'   {qual[:4]:4s} {unid[:26]:26s} {quando}  {produto[:32]:32s} '
               f'R$ {reais} {quanto}', file=sys.stderr)
     print('   O normal e UM CENTAVO por item. Valor cheio nessa forma tem cara '
           'de erro de caixa -- LEVAR PARA ELA.', file=sys.stderr)

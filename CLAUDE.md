@@ -358,6 +358,55 @@ alguém fechou a comanda inteira na forma de funcionário.
 > funcionário ali não aparece. Dos R$ 1,86 dela, só R$ 0,63 passam pelo
 > relatório geral.
 
+### O BRINDE DE ANIVERSARIANTE — e por que ele acha o que o aviso de funcionário já não acha (09/12)
+
+**Os 9 centavos que separavam o meu 08/12 do painel de faturamento dela têm
+nome.** Ela perguntou a diferença, o painel dela achou a decomposição
+(`DINHEIRO −R$ 0,06` e `A PRAZO −R$ 0,03`, todas as outras formas idênticas ao
+centavo) e ela disse onde mora: ***"existe dentro do relatorio de vendas, como
+cliente aniversariante"***.
+
+**Ele não é forma de pagamento nem produto próprio — é o campo `Cli./Cons.` da
+string `Venda`**, que vem com `ANIVERSARIANTE`. O produto é de venda normal
+(`CBO 5 CHEESE BURGUER SALADA`, `BIGGS BROWNIE SORVETE INDIVIDUAL`).
+
+Em 08/12 foram **15 vendas, R$ 0,34** nas 4 lojas do Teknisa — das quais
+**R$ 0,09 no dia 08/12** (as outras caem em 09/12 pelo calendário), que é
+exatamente a diferença entre os dois painéis. **Zero no Cloudfy**, e ali eu não
+teria como ver de todo jeito: o cupom não traz produto nem cliente.
+
+> **O TESTE É O QUE FOI COBRADO, NUNCA A COLUNA `Pr. Unit.`** — e isto é o
+> contrário do que a leitura rápida sugere, porque **as lojas lançam de dois
+> jeitos**:
+>
+> | Loja | `Pr. Unit.` | `Desc.` | `Vr. Total` |
+> |---|---:|---:|---:|
+> | BIGGS 05 | 0,01 | 0,00 | **0,01** |
+> | BIGGS 06 | 39,90 | 39,89 | **0,01** |
+>
+> As duas deram o mesmo brinde. Olhar `Pr. Unit.` acusaria a BIGGS 06 de um
+> hambúrguer de R$ 39,90 de graça, que é falso positivo — e falso positivo
+> estraga o aviso, como já aconteceu com o funcionário em 01/12.
+
+**O aviso entrou no `ler_vrp.py`**, no mesmo lugar do funcionário
+(`MARCA_BRINDE`, `VALOR_BRINDE`), e dispara quando o valor cobrado por unidade
+passa de R$ 0,01. Em 08/12 ele achou **um**: `BIGGS 08, 09/12 00h23,
+BIGGS BROWNIE SORVETE INDIVIDUAL, R$ 0,20` — desconto de R$ 19,70 num item de
+R$ 19,90, quando o certo seria R$ 19,89.
+
+> **E ELE ENXERGA ONDE O AVISO DE FUNCIONÁRIO FICOU CEGO.** Em 08/12 o arquivo
+> tem **zero** linhas com `FUNCIONARIO` na string `Venda` e **15** com
+> `ANIVERSARIANTE` — porque a forma de pagamento sumiu em 80% das vendas
+> (o chamado do Teknisa) e o `Cli./Cons.` não. Ou seja: **o brinde se
+> identifica por um campo que o defeito não atingiu**, e por isso esse aviso
+> funciona hoje enquanto o do funcionário depende do caixa a caixa.
+
+**Os R$ 0,09 CONTINUAM NA VENDA BRUTA, de propósito.** O painel de faturamento
+dela tira o brinde (decisão dela lá); aqui vale a regra de 03/12 — a venda
+bruta é o relatório inteiro, e só sai o que ela mandou tirar. **Se ela pedir os
+dois painéis em zero, é uma linha** (descartar no `ler_vrp.py` a venda marcada
+`ANIVERSARIANTE`), e vale dizer que só funciona nas lojas do Teknisa.
+
 ### A ROTINA QUE FICOU (30/11): o geral para três lojas, o por dia só para a 7
 
 Decisão dela depois da validação: *"eu vou tirar por dia aquele outro geral

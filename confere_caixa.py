@@ -55,10 +55,11 @@ def ler_geral(caminho):
 
     `bloco` e `valores` dizem de que loja e caixa um arquivo e; `g` soma o dia.
     """
-    vendas, sem, itens = ler_vrp.ler(caminho)
+    vendas, sem, itens, brinde_item = ler_vrp.ler(caminho)
     g = {}
     bloco = collections.defaultdict(set)
     valores = {}
+    brinde = {}
     for ch, v in list(vendas.items()) + list(sem.items()):
         loja = v['unidade'].split(' - ', 1)[1].split(' / ')[0]
         valor = (sum(p for _, p in v['pagamentos']) if v['pagamentos']
@@ -67,19 +68,30 @@ def ler_geral(caminho):
         # TODA venda entra na identificacao, inclusive a que o balde descarta:
         # tirar daqui faz o arquivo inteiro virar ORFAO.
         bloco[(loja, ch[1])].add(int(ch[2]))
+        # `valores` fica com o valor CHEIO, porque ele serve ao desempate de
+        # arquivo ambiguo contra a soma crua do caixa, que tambem e cheia.
         valores[(loja, ch[1], int(ch[2]))] = valor
+        # O BRINDE DE ANIVERSARIANTE sai da venda -- decisao dela em 09/12,
+        # para o card bater com o painel de faturamento. Sai so o ITEM do
+        # brinde, nunca a venda inteira: uma comanda de aniversario pode ter
+        # refeicao paga junto, e ali o que e brinde e so o presente.
+        b = brinde_item.get(ch, 0.0)
+        if b:
+            brinde[(loja, ch[1], int(ch[2]))] = b
+            valor -= b
         if dia is None:
             continue
         g.setdefault((loja, ch[1], dia), {})[int(ch[2])] = valor
-    return g, bloco, valores
+    return g, bloco, valores, brinde
 
 
-def ler_todos(padroes, bloco, valores):
+def ler_todos(padroes, bloco, valores, brinde=None):
     """Junta os arquivos de caixa, cada um na sua (loja, caixa, dia)."""
     cx = collections.defaultdict(dict)
     formas = collections.defaultdict(lambda: collections.defaultdict(float))
     orfaos, repetidos, ambiguos = [], [], []
     vistos = set()
+    brinde = brinde or {}
     for p in sorted(sum([glob.glob(x) for x in padroes], [])):
         linhas = ler_caixa(p)
         # so as vendas que tem movimento que conta -- ver caixa.py
@@ -113,6 +125,7 @@ def ler_todos(padroes, bloco, valores):
         if linhas and not novas:
             repetidos.append((p.rsplit('/', 1)[-1], loja, caixa, len(vs)))
             continue
+        uteis = []
         for r in linhas:
             if not r['venda']:
                 continue
@@ -126,15 +139,32 @@ def ler_todos(padroes, bloco, valores):
             d = balde(r['hora'])
             if d is None:
                 continue
-            n = int(r['venda'])
+            uteis.append((int(r['venda']), r['forma'].strip().upper(), d, s))
+        # abate o brinde de aniversariante no MAIOR lancamento positivo da
+        # venda. Com uma forma so -- que e o caso de todas as vendas de brinde
+        # vistas ate agora -- isso e exato; numa venda dividida em varias
+        # formas o total da venda cai certo e so a atribuicao por forma pode
+        # ficar um centavo deslocada.
+        maior = {}
+        for i, (n, _f, _d, s) in enumerate(uteis):
+            ch = (loja, caixa, n)
+            if ch in brinde and s > 0 and (
+                    ch not in maior or s > uteis[maior[ch]][3]):
+                maior[ch] = i
+        for ch, i in maior.items():
+            n, f, d, s = uteis[i]
+            uteis[i] = (n, f, d, s - min(brinde[ch], s))
+        for n, f, d, s in uteis:
+            if not s:
+                continue
             cx[(loja, caixa, d)][n] = cx[(loja, caixa, d)].get(n, 0) + s
-            formas[d][r['forma'].strip().upper()] += s
+            formas[d][f] += s
     return cx, formas, orfaos, repetidos, ambiguos
 
 
 def main():
-    geral, bloco, valores = ler_geral(sys.argv[1])
-    cx, formas, orfaos, repetidos, ambiguos = ler_todos(sys.argv[2:], bloco, valores)
+    geral, bloco, valores, brinde = ler_geral(sys.argv[1])
+    cx, formas, orfaos, repetidos, ambiguos = ler_todos(sys.argv[2:], bloco, valores, brinde)
     print(f"{'loja / caixa':<32}{'dia':<8}{'caixa a caixa':>16}"
           f"{'geral':>14}{'dif':>9}{'vd dif':>8}")
     por_dia = collections.defaultdict(lambda: [0.0, 0.0, 0.0])

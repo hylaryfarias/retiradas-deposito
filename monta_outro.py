@@ -26,8 +26,8 @@ CABECALHO = ['Unidade', 'Tipo de Recebimento', 'Entrada', 'Saída',
 
 def main():
     geral_xlsx, prefixo, padroes = sys.argv[1], sys.argv[2], sys.argv[3:]
-    geral, bloco, valores = ler_geral(geral_xlsx)
-    cx, formas, orfaos, repetidos, ambiguos = ler_todos(padroes, bloco, valores)
+    geral, bloco, valores, brinde = ler_geral(geral_xlsx)
+    cx, formas, orfaos, repetidos, ambiguos = ler_todos(padroes, bloco, valores, brinde)
 
     # a mesma conferencia do confere_caixa.py, para nao montar o arquivo as
     # cegas: se a coluna `falta` tiver valor, o dia esta incompleto.

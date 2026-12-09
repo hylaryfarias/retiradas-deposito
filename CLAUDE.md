@@ -401,11 +401,30 @@ R$ 19,90, quando o certo seria R$ 19,89.
 > identifica por um campo que o defeito não atingiu**, e por isso esse aviso
 > funciona hoje enquanto o do funcionário depende do caixa a caixa.
 
-**Os R$ 0,09 CONTINUAM NA VENDA BRUTA, de propósito.** O painel de faturamento
-dela tira o brinde (decisão dela lá); aqui vale a regra de 03/12 — a venda
-bruta é o relatório inteiro, e só sai o que ela mandou tirar. **Se ela pedir os
-dois painéis em zero, é uma linha** (descartar no `ler_vrp.py` a venda marcada
-`ANIVERSARIANTE`), e vale dizer que só funciona nas lojas do Teknisa.
+**E O BRINDE SAIU DA VENDA BRUTA — decisão dela, 09/12: *"tira o brinde da
+venda bruta tambem"***. Com isso o card de 08/12 passou de R$ 207.255,75 para
+**R$ 207.255,66**, que é o painel de faturamento dela **ao centavo**.
+
+> **Sai o ITEM do brinde, nunca a venda inteira.** Hoje toda venda de
+> aniversariante tem um item só, mas uma comanda de aniversário pode ter
+> refeição paga junto — e ali o brinde é só o presente. `ler_vrp.ler()`
+> devolve o valor dos itens de brinde por venda e o `confere_caixa.py` abate
+> isso no **maior lançamento positivo** daquela venda. Com uma forma só é
+> exato; numa venda dividida em várias formas o total da venda cai certo e só
+> a atribuição por forma pode ficar um centavo deslocada.
+>
+> **O `valores` do desempate fica com o valor CHEIO**, porque ele é comparado
+> com a soma crua do caixa, que também é cheia. Abater nos dois lugares
+> quebraria a identificação de arquivo ambíguo.
+>
+> **A entrada prevista NÃO muda** — o brinde vive em `DINHEIRO` e
+> `VENDA A PRAZO`, e nenhuma das duas está em `CARTAO_E_PIX`. Conferido: o
+> total previsto de 09/12 ficou idêntico, R$ 473.562,69.
+>
+> **E isso só alcança as 5 lojas do Teknisa.** O cupom do Cloudfy não traz
+> produto nem cliente, então se houver brinde nas outras 12 ele continua
+> dentro — em 08/12 não houve nenhum, e foi por isso que a diferença fechou
+> exatamente.
 
 ### A ROTINA QUE FICOU (30/11): o geral para três lojas, o por dia só para a 7
 

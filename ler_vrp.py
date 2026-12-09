@@ -48,6 +48,7 @@ def ler(caminho):
     itens = collections.defaultdict(float)
     sem_pagamento = {}
     funcionario_caro = []
+    brinde = collections.defaultdict(float)   # chave -> valor dos itens de brinde
     for r in it:
         if r is None or not r[I['Venda']]:
             continue
@@ -69,6 +70,8 @@ def ler(caminho):
         bruto = str(r[I['Venda']]).upper()
         qual = ('funcionario' if any(f in bruto for f in FORMAS_FUNCIONARIO)
                 else 'brinde' if MARCA_BRINDE in bruto else None)
+        if qual == 'brinde':
+            brinde[chave] += valor_item
         if qual:
             try: qtde = float(r[I['Qtde.']] or 0)
             except (TypeError, ValueError): qtde = 0.0
@@ -90,7 +93,7 @@ def ler(caminho):
         (vendas if pagos else sem_pagamento)[chave] = reg
     livro.close()
     avisar_funcionario(funcionario_caro)
-    return vendas, sem_pagamento, itens
+    return vendas, sem_pagamento, itens, dict(brinde)
 
 
 def avisar_funcionario(caros):

@@ -107,6 +107,36 @@ anterior** (ex.: 04-07/09 + 04-07/08). O segundo serve só para o voucher D+30.
 > que 05, 06 e 08 migraram junto —, e a venda bruta só fecha depois de somar o
 > PDV novo. O total da rede não mudou: são **17 lojas**.
 
+> **A BIGGS 13 MIGROU EM 08/12, e agora são CINCO no Teknisa.** O Cloudfy de
+> 08/12 veio com **12 filiais** e o `Vendas-Realizadas-no-Perodo` com **5**,
+> incluindo `0013 - BIGGS 13 - ARTHUR THOMAS`. 12 + 5 = 17, então **nada
+> falta** — mas a conta de referência mudou de novo:
+>
+> | | Lojas |
+> |---|---:|
+> | Rede | **17** |
+> | − no Teknisa (BIGG'S 05, 06, 07, 08 e **13**) | 5 |
+> | = no Cloudfy em dia útil | **12** |
+> | − MAPOLI, que não abre fim de semana nem feriado | 1 |
+> | = no Cloudfy em sábado, domingo e feriado | **11** |
+
+> **E A BIGGS 13 SÓ ABRE ATÉ AS 15h NA TERÇA — regra de calendário dela, 09/12.**
+> No primeiro dia dela no Teknisa (terça 08/12) a loja fez R$ 2.923,36 com os
+> três caixas abrindo entre 09h30 e 10h50 e fechando com sangria até as 15h03,
+> enquanto todas as outras lojas iam até a madrugada. Eu levantei como possível
+> export curto e perguntei; a resposta foi ***"biggs 13 so abre ate as 15h nas
+> terças"***. **O dia estava completo. Não perguntar de novo.**
+>
+> É a segunda loja com horário próprio, depois da MAPOLI — e as duas se
+> parecem no sintoma: a loja aparece pequena ou ausente e isso **não** é
+> problema de arquivo. Antes de acusar o export, **conferir se aquele dia da
+> semana é dia de funcionamento daquela loja**.
+>
+> O que sustentou a pergunta, e vale manter como teste: **export truncado não
+> inventa movimento de fechamento**. Os três caixas tinham `Abertura` e
+> `Sangria` — ou seja, fecharam de verdade. Era o sinal certo, só que eu li
+> como "estranho" em vez de "a loja fechou".
+
 ### O OUTRO relatório do Teknisa (`Vendas-Realizadas-no-Perodo.xlsx`)
 
 Ela mandou em 30/11 para validar: *"vou ter que mandar outro tipo de relatório

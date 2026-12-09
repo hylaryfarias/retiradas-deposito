@@ -4819,6 +4819,82 @@ foram mandados. Reprocessar mudaria o voucher D+15 de dias que já têm previsã
 enviada e invalidaria as 15 medições de previsto × realizado. A mudança vale
 **de 08/12 em diante**.
 
+### O 08/12 É O TESTE LIMPO DE PERNA ÚNICA — e o voucher ainda fica 1,36× curto
+
+Ontem ficou escrito que o acerto de 1,40% do 07/12 era *"um ponto só, e num dia
+de três dias de venda"*, e que **o teste limpo é o próximo dia de perna única**.
+Ele chegou: 08/12 é terça, aponta só para **23/11**, e o fechamento dela saiu
+**+1,48%** no total — o 4º melhor de 16 dias.
+
+| Forma | Previsto | Realizado | |
+|---|---:|---:|---:|
+| Crédito | 43.412,26 | 43.921,90 | +1,17% |
+| Débito | 46.683,18 | 44.575,19 | −4,52% |
+| **soma do cartão** | **90.095,44** | **88.497,09** | **−1,77%** |
+| Pix | 25.773,28 | 26.449,55 | +2,62% |
+| **Voucher** | **5.459,69** | **7.441,11** | **+36,29%** |
+| A prazo | — | 479,38 | |
+| Receita não operacional | — | 252,00 | |
+| **Total** | **121.328,41** | **123.119,13** | **+1,48%** |
+
+**O cartão somado: 16º dia dentro da faixa** (−1,77%), e no acumulado
+**R$ 2.454.775,95 previstos contra R$ 2.440.677,07 realizados, −0,57%**. Quinze
+dos dezesseis dias ficam dentro de 2,9% e o único fora continua sendo a véspera
+de feriado (19/11, +8,98%).
+
+**O VOUCHER, com perna única e a perna do iFood ligada, fica 1,36× curto:**
+
+| | |
+|---|---:|
+| maquininha, 23/11 (bruto no caderno) | R$ 3.983,28 |
+| + vale dentro do iFood, 23/11 | R$ 1.680,30 |
+| = bruto apontado | R$ 5.663,58 |
+| − 3,60% | **R$ 5.459,69** |
+| **Realizado** | **R$ 7.441,11** |
+| **razão** | **1,363×** |
+
+**Sem a perna do iFood seriam 1,94×** (R$ 3.839,88) — ou seja, **ela fecha 60%
+do buraco**, exatamente o que a régua da Alelo previa (1,37×). A perna está
+certa e entra no tamanho certo; o que sobra é outra coisa.
+
+**Os três dias de perna única, com a perna do iFood aplicada:**
+
+| Dia | Aponta | Previsto líq. | Realizado | Razão |
+|---|---|---:|---:|---:|
+| 19/11 | 04/11 | 11.618,48 | 20.582,22 | 1,77× |
+| 04/12 | 19/11 | 11.784,00 | 17.817,22 | 1,51× |
+| **08/12** | **23/11** | **5.459,69** | **7.441,11** | **1,36×** |
+
+> **A RAZÃO ESTÁ CAINDO, e isso NÃO é motivo para ajustar nada.** 1,77 → 1,51 →
+> 1,36 em três pontos parece tendência, mas são três dias de meses diferentes,
+> com um deles (19/11) medido antes de a perna existir. **Três pontos colados
+> não são padrão** — é literalmente a lição do fator relatório→repasse e da
+> razão dos não liquidados. **Não varrer lag, não inventar multiplicador.**
+>
+> O que continua de pé como suspeita é a **Ticket e a Sodexo/Pluxee (~37% do
+> vale, nunca medidas)**, reaberta em 07/12 quando a perna do iFood não fechou
+> o buraco. Não voltar a pedir extrato — ela já disse que dá muito trabalho.
+
+> **No acumulado de 16 dias o voucher fica 29,23% curto** (R$ 260.841,87 ×
+> R$ 337.087,36). Era 30% antes da perna e da taxa; as duas correções de 07/12
+> ainda não aparecem no acumulado porque **13 dos 16 dias foram previstos com a
+> taxa velha e sem a perna**. A leitura honesta é pelos dois dias que saíram com
+> o modelo de hoje: **−1,39% (07/12) e +36,29% (08/12)**.
+
+**O Pix: o modelo de hoje GANHOU este dia, e a série vira 12 × 4.** O modelo de
+hoje errou **−2,56%** e o Pix vendido no próprio 08/12 (R$ 24.718,05) erra
+**−6,55%**. É o quarto dia em que o D+0 perde, e os quatro têm a mesma cara: dia
+em que a venda de Pix quase não mexeu de um dia para o outro. O D+0 continua
+ganhando no acumulado e nos dias de salto, e continua desligado pela decisão
+dela de 30/09.
+
+> **O A PRAZO ENTROU SEM ESTAR PREVISTO PELO SEGUNDO DIA SEGUIDO** — R$ 3.782,82
+> em 07/12 e R$ 479,38 em 08/12, com a tabela sem nenhum título vencendo para
+> esses dias. Pela regra dela de 19/10 cobrança não é assunto meu, mas **dois
+> dias seguidos já é padrão, não acaso**: é sinal de que a programação está
+> chegando incompleta. **Perguntar a ela quando o terceiro aparecer**, não
+> antes.
+
 # Retiradas para depósito (sangria)
 
 Ela exporta o `Relatriodesangriassuprimentos_*.xlsx` do PDV quando precisa

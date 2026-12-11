@@ -201,18 +201,36 @@ anterior** (ex.: 04-07/09 + 04-07/08). O segundo serve só para o voucher D+30.
 > no ano, e a lista só tem este. **Pedir o calendário municipal dela** em vez
 > de descobrir um por um quando a MAPOLI sumir.
 
-> **A MADRUGADA NÃO SE EMBARALHA NO BLOCO, e isso foi conferido no código.**
-> O `ler_cupons()` devolve `madrugada_fonte = madrugadas.get(ultimo)` — só a do
-> **último dia** —, e o arrasto é gravado com `origem = dias_usados[-1]`. Então
-> no bloco de 09 a 10/12 só a madrugada de **10/12** é descontada e adiada
-> (R$ 3.926,34 para 14/12), enquanto a de 09/12 continua marcada para 11/12,
-> que é onde ela tem de cair: pelo calendário ela é dia 10/12, e a adquirente
-> carimba por calendário.
+> **A MADRUGADA DO ÚLTIMO DIA SAI DO BLOCO; A DOS DIAS DE DENTRO FICA — e foi
+> aqui que eu errei em 11/12.** O `ler_cupons()` devolve
+> `madrugada_fonte = madrugadas.get(ultimo)` — só a do **último dia** —, e o
+> arrasto é gravado com `origem = dias_usados[-1]`. Então no bloco de 09 a
+> 10/12 só a madrugada de **10/12** é descontada e adiada (R$ 3.926,34 para
+> 14/12), enquanto a de 09/12 **continua dentro** do cartão + Pix do bloco — que
+> é onde ela tem de estar: pelo calendário ela é dia 10/12, a adquirente carimba
+> por calendário, e 10/12 + D+1 = 11/12, que é o dia previsto do bloco.
 >
-> **Isso também é o que torna seguro rodar o dia solto e depois o bloco:** as
-> linhas de origem 09/12 ficam intactas e as de 10/12 são regravadas, sem
-> duplicar. **Conferir o `pos_meia_noite.csv` mesmo assim** — origem diferente
-> não é regravada, e é aí que dobraria.
+> **O FURO: eu tinha rodado o 09/12 SOLTO antes**, e aquela rodada gravou
+> `11/12/2026;…;09/12/2026` no `pos_meia_noite.csv`. O bloco leu essas linhas
+> como arrasto e **somou a madrugada de 09/12 por cima dela mesma** —
+> R$ 3.929,98 líquidos contados duas vezes, e a previsão saiu R$ 288.929,59 em
+> vez de **R$ 284.999,61**. O quadrinho e o texto já tinham ido para ela; tive
+> de corrigir e remandar.
+>
+> **A REGRA, que desfaz o que estava escrito aqui: rodar o dia solto e depois o
+> bloco NÃO é seguro.** O bloco grava o arrasto dele com origem no **último**
+> dia, então as linhas de origem de um dia **de dentro** não são regravadas —
+> ficam lá e são consumidas como se fossem de outro dinheiro. **Antes de rodar
+> um bloco, apagar do `pos_meia_noite.csv` as linhas cuja `ORIGEM` seja um dia
+> de dentro do bloco**: elas foram escritas sob um modelo que o bloco
+> substitui. Depois conferir que a saída diz `depois da meia-noite  nada
+> guardado`.
+>
+> **A CONFERÊNCIA DE 30 SEGUNDOS, que é o que pegou:** somar o caderno à mão
+> contra o bruto que o bloco imprimiu. Aqui foi CRED 48.407,35 + 58.303,45 =
+> 106.710,80 contra os 105.266,38 do console — diferença de 1.444,42, que é
+> **só** a madrugada de 10/12. Se, além disso, o console mostrar uma linha de
+> `depois da meia-noite`, ela é duplicata. **Fazer essa conta em todo bloco.**
 
 > **O DEFEITO DAS VENDAS SEM FORMA PIOROU DE NOVO: 82,4% em 09 a 11/12.** A
 > série que começou com *"só a BIGG'S 07"* em 25/11 e estava em 80,3% em 03/12
@@ -1503,6 +1521,13 @@ Isso entrega os três arquivos em `saida/`:
 
 Depois: mandar o PNG e o texto no chat, com a tabela também em markdown na
 resposta, e o fechamento (soma dos dias) conferido.
+
+> **O TEXTO VAI NA CONVERSA, NÃO EM ARQUIVO** — padrão dela, 11/12:
+> *"padrão: enviar os textos de wpp na conversa, sem abrir janela"*. O
+> `texto_whatsapp.txt` continua sendo gerado e fica no `saida/`, mas o que ela
+> lê é a mensagem daqui: **colar o texto inteiro na resposta**, pronto para
+> copiar, em vez de mandar o arquivo. O PNG continua indo como imagem, que é o
+> único jeito de ele chegar. Vale para o envio 1 e para o envio 2.
 
 > **NÃO MANDAR O PNG E O TEXTO ANTES DE TER TODAS AS PEÇAS DO DIA.** Bronca dela
 > em 24/11: *"não mande a foto e o texto, antes de ter tudo! eu mandei sem o

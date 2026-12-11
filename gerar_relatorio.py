@@ -75,7 +75,20 @@ HISTORICO_PREVISAO_PADRAO = 'historico_previsao.csv'
 # (132 cupons, R$ 6.658,66 contra os ~R$ 215 mil de um domingo). Gravar aquilo
 # no historico envenenaria o voucher D+30 de um mes inteiro depois, sem ninguem
 # perceber. Abaixo disso o script avisa e NAO grava.
-FILIAIS_MINIMAS = 10
+#
+# ERA 10, E A MIGRACAO PASSOU POR BAIXO DELE -- baixado para 3 em 11/12/2026.
+# O numero foi escolhido quando o Cloudfy tinha 16 ou 17 filiais; com SETE
+# lojas no Teknisa ele tem 10 em dia util e 9 em fim de semana ou feriado, e o
+# 10/12 (9 filiais, porque a MAPOLI tambem nao veio) foi barrado sendo o dia
+# inteiro. Falso positivo aqui nao avisa: ele CALA o caderno, e o dia some do
+# voucher D+15 de 15 dias depois sem ninguem ver.
+#
+# O 3 preserva o caso que criou a trava (um arquivo com UMA loja) e nao
+# encosta em nenhum dia legitimo, mesmo que mais lojas migrem. Em troca, ele
+# ja nao serve de conferencia: **a conferencia que vale e contar as filiais
+# contra a tabela do CLAUDE.md e rodar o `conferir_lojas.py` quando o numero
+# vier diferente**. Foi assim que a saida da BIGG'S 07 apareceu, nao por aqui.
+FILIAIS_MINIMAS = 3
 
 FORMAS_CONHECIDAS = {
     'TEF - CREDITO', 'TEF - DEBITO', 'CARTAO CREDITO', 'CARTAO DEBITO',

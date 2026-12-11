@@ -200,6 +200,125 @@ anterior** (ex.: 04-07/09 + 04-07/08). O segundo serve só para o voucher D+30.
 > chegando. Ele continua tendo de ser guardado e somado na rodada do dia
 > seguinte, como está no `pendente/LEIA-ME.md`.
 
+### O `Vendas-Realizadas-Por-Caixa.xlsx` — A FONTE, desde 11/12
+
+Ela mandou em 11/12 com a pergunta certa: *"veja se esse aqui fecha por forma
+de pagamento, sem ter que olhar caixa por caixa"*. **Fecha — e ele aposenta o
+caixa a caixa.** Num arquivo só vem tudo o que a rotina precisava de três:
+
+| | `Vendas-Realizadas-no-Perodo` | caixa a caixa | **Por Caixa** |
+|---|---|---|---|
+| Forma de pagamento | **82,4% sem** | 100% | **100%** |
+| Loja | sim | **não tem** | sim |
+| Item a item (funcionário, brinde) | sim | **não** | sim |
+| Hora | sim | sim | sim |
+| Arquivos por dia | 1 | **83** | **1** |
+
+| | |
+|---|---|
+| Aba | `sheet1` |
+| Cabeçalho | linha 1: `Unidade · · · · · · Código · Produto · Qtde. · Un. · Pr. Unit. · Desc. · Acrés. · Vr. Total · Comanda Agrup. · Consum. Comanda Agrup.` |
+| Granularidade | **uma linha por ITEM** |
+
+As colunas 2 a 6 **não têm título no cabeçalho** e trazem o rótulo dentro do
+texto — por isso o parser vai por posição, não por nome:
+
+```
+Unidade       0003 BIGGS 02 - SANTOS DUMONT     <- SEM hífen depois do código
+Caixa         001 CAIXA 01
+Venda         Nr: 0000000003 -  Data Venda: 10/12/2026 18:21:56 - Cupom:
+Cliente       Cliente/Consumidor: CLIENTE PADRAO /
+Vendedor      Vendedor: 3003  /
+Recebimento   Recebimento: PLUXEE (POS) - R$: 145.24
+```
+
+**TRÊS ARMADILHAS, todas medidas em 09 a 11/12:**
+
+1. **É por ITEM, e a forma se REPETE em cada item** — igual ao geral.
+   Deduplicar por `(Unidade, Caixa, Nr, Data)`; somar as linhas conta o
+   pagamento tantas vezes quantos forem os itens.
+2. **Venda dividida vem CONCATENADA na mesma célula, sem separador:**
+   `Recebimento: MASTER CREDITO (POS) - R$: 7.7Recebimento: PIX (POS) - R$: 20`.
+   Ler a célula como uma forma só perde a segunda. Tem de ser `findall`. São
+   79 vendas em três dias.
+3. **O valor vem com PONTO decimal** (`R$: 145.24`), ao contrário do geral, que
+   vem em padrão BR (`R$ 145,24`). Usar `float()` direto, nunca o `brl()`.
+
+> **E o DINHEIRO não traz troco.** Nas 382 vendas em dinheiro de 09 a 11/12 a
+> soma dos pagamentos fecha com a soma dos itens em **zero**. É diferente do
+> caixa a caixa, onde o troco é uma `Saída` que precisa ser subtraída — aqui
+> não existe `Entrada − Saída`, o número já é o que ficou.
+
+**A VALIDAÇÃO, contra o relatório geral dos mesmos três dias:**
+
+| | |
+|---|---:|
+| Vendas no Por Caixa | 4.411 |
+| Vendas no geral | 4.411 |
+| Casadas pela chave | **4.411** — zero só de um lado |
+| Dessas, em que o geral tem a forma | 953 |
+| **Formas idênticas nessas 953** | **953, zero divergências**, 15 formas |
+| Pagamentos × itens, no arquivo todo | 224.850,75 × 224.850,70 — **5 centavos** |
+
+Os 5 centavos são cinco arredondamentos de R$ 0,01 do iFood, todos no caixa 005
+da BIGG'S 05. E o total por dia reproduz o geral exatamente, menos o
+`TAXA EXTRA` (regra dela de 01/12) e o brinde (regra dela de 09/12).
+
+> **O QUE ISSO PROVA SOBRE O CHAMADO DO TEKNISA: o dado EXISTE, quem perde é o
+> export.** Nos mesmos três dias o `Vendas-Realizadas-no-Perodo` vem com
+> **82,4% das vendas sem forma de pagamento** e este vem com **zero**. Não é
+> venda lançada sem forma no PDV — é o relatório geral que não traz o campo.
+> **Reabrir o chamado dizendo isso**, que é muito mais específico do que
+> *"sumiu a forma"*: o pedido é o geral voltar a trazer o que o Por Caixa já
+> traz.
+
+> **ELE NÃO RESOLVE O RABICHO.** A janela do export continua sendo o **dia de
+> operação** (05h às 05h), enquanto o carimbo é de **calendário** — então o
+> primeiro dia sai sem a madrugada e o último dia é só madrugada. Em 09 a
+> 11/12: o 09/12 começou às 10h51 e o 11/12 terminou às 02h. **O rabicho
+> continua obrigatório** (`pendente/`), e o que acaba com ele é o export vir
+> por dia de calendário — pedido a ela, ainda sem resposta.
+
+**O parser é o `ler_por_caixa.py`, na raiz:**
+
+```bash
+python3 ler_por_caixa.py <Vendas-Realizadas-Por-Caixa.xlsx> /tmp/outro
+```
+
+Ele deduplica, abate o brinde no maior lançamento da venda, grita prato de
+funcionário e brinde acima de R$ 0,01 (reusa o aviso do `ler_vrp.py`) e escreve
+**um xlsx por dia de calendário** no layout do tipo de recebimento, com os nomes
+de forma do próprio PDV — quem traduz é o `FORMAS_OUTRO_SISTEMA`, na hora do
+`--outro-sistema`. Somar o rabicho do dia anterior no primeiro dia antes de usar.
+
+> **O caixa a caixa não precisa mais ser pedido.** Ele continua valendo como
+> conferência independente se algum dia o Por Caixa ficar sob suspeita, mas
+> pedir 83 exports por dia para obter o que um arquivo dá é custo dela, não meu.
+> O `confere_caixa.py` e o `monta_outro.py` ficam no repositório.
+
+### O `FILIAIS_MINIMAS` VIROU FALSO POSITIVO, e isso CALA o caderno (11/12)
+
+O 10/12 veio com **9 filiais no Cloudfy** — que é o número certo (10 em dia útil
+menos a MAPOLI, que faltou) — e o script **não gravou o dia no caderno**,
+porque `FILIAIS_MINIMAS` era **10**.
+
+O número foi escolhido em 28/10, quando o Cloudfy tinha 16 ou 17 filiais. Com
+sete lojas no Teknisa ele tem 10 em dia útil e 9 em fim de semana e feriado:
+**a migração passou por baixo da trava.**
+
+> **E essa falha é pior que a que ela evita, porque é silenciosa.** A trava não
+> avisa e segue: ela **cala o caderno**, e o dia some do voucher D+15 de quinze
+> dias depois sem ninguém ver. Pegou porque eu li o console inteiro — é
+> literalmente a lição do `GOOD CARD` de 03/12.
+
+**Baixado para 3.** Preserva o caso que criou a trava (o 27/09 com uma filial
+só) e não encosta em nenhum dia legítimo, mesmo que mais lojas migrem.
+
+> **Em troca, ele já não serve de conferência.** A conferência que vale é
+> **contar as filiais contra a tabela acima e rodar o `conferir_lojas.py`
+> quando o número vier diferente** — foi assim que a saída da BIGG'S 07
+> apareceu, não pela trava.
+
 ### O OUTRO relatório do Teknisa (`Vendas-Realizadas-no-Perodo.xlsx`)
 
 Ela mandou em 30/11 para validar: *"vou ter que mandar outro tipo de relatório

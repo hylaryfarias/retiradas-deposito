@@ -1148,6 +1148,14 @@ FERIADOS = {
     datetime.date(2026, 11, 2),   # Finados
     datetime.date(2026, 11, 15),  # Proclamacao da Republica
     datetime.date(2026, 11, 20),  # Consciencia Negra
+    # FERIADO MUNICIPAL, o primeiro desta lista -- ela confirmou em 11/12:
+    # *"Dia 10 e feriado municipal"*, e no mesmo recado mandou somar 09 e
+    # 10/12 num bloco so, *"igual do fim de semana"*. E 10/12 e o aniversario
+    # de Londrina, onde esta a maior parte da rede.
+    #
+    # Ate aqui a lista so tinha nacional, com a nota de que municipal entraria
+    # *"quando ela confirmar quais param a liquidacao"*. Confirmou.
+    datetime.date(2026, 12, 10),  # Aniversario de Londrina (municipal)
     datetime.date(2026, 12, 25),  # Natal
     datetime.date(2027, 1, 1),
 }

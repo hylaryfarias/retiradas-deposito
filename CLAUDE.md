@@ -163,16 +163,56 @@ anterior** (ex.: 04-07/09 + 04-07/08). O segundo serve só para o voucher D+30.
 > | − MAPOLI, que não abre fim de semana nem feriado | 1 |
 > | = no Cloudfy em sábado, domingo e feriado | **9** |
 
-> **A MAPOLI NÃO APARECEU NA QUINTA 10/12, e isso NÃO é a regra dela.** O
-> Cloudfy de 10/12 veio com **9 filiais** quando a conta pede 10. A que falta é
-> a MAPOLI — e 10/12 é quinta-feira, não é fim de semana nem feriado nacional.
-> Ela **não** está no Teknisa, então não é migração.
+> **A MAPOLI NÃO APARECEU NA QUINTA 10/12 — RESPONDIDO: 10/12 É FERIADO
+> MUNICIPAL.** O Cloudfy de 10/12 veio com **9 filiais** quando a conta pede
+> 10, e a que falta é a MAPOLI. Eu levantei três causas possíveis (feriado
+> municipal, loja fechada, export) e perguntei; ela respondeu em 11/12:
+> ***"Dia 10 é feriado municipal"***.
 >
-> Fez R$ 2.772,03 na quarta 09/12 e R$ 4.435,64 na terça 08/12, então o buraco
-> é de uns R$ 3 mil, 1,3% do dia. **Perguntado a ela em 11/12** — pode ser
-> feriado municipal (que o `FERIADOS` ainda não tem), loja fechada, ou export.
-> É a terceira vez que uma loja some e as três causas possíveis são
-> diferentes: **não assumir nenhuma antes da resposta.**
+> **Então é a regra dela de 30/11 funcionando** — *"mapoli nao abre fim de
+> semana e feriado"* —, só que num feriado que o `FERIADOS` não tinha, porque
+> até aqui a lista só trazia os nacionais. **Nada falta no dia: 9 filiais é o
+> número certo de um feriado**, igual a sábado e domingo. **Não perguntar de
+> novo.**
+>
+> **A LIÇÃO: feriado municipal aparece primeiro como loja sumida.** A MAPOLI é
+> o detector — ela é a única que fecha —, e a contagem de filiais cai de 10
+> para 9 exatamente como num fim de semana. Quando a contagem vier em 9 num
+> dia útil, **a primeira hipótese passa a ser feriado municipal**, não export.
+
+> **E O FERIADO MUNICIPAL ENTROU NO `FERIADOS`, o primeiro da lista.** No mesmo
+> recado ela mandou somar os dois dias num bloco só — *"o quadro é somado os,
+> igual do fim de semana"* —, que é o comportamento de um dia que **não
+> liquida**. Era a confirmação que faltava: estava escrito aqui que municipal
+> entraria *"quando ela confirmar quais param a liquidação"*.
+>
+> `datetime.date(2026, 12, 10)` — aniversário de Londrina, onde está a maior
+> parte da rede.
+>
+> **O que isso mudou na previsão de 11/12**, e é o motivo de o bloco importar:
+>
+> | | Dois dias separados | **Bloco único** |
+> |---|---|---|
+> | Cartão + Pix | 09/12 → 10/12 e 10/12 → 11/12 | **os dois → 11/12** |
+> | Voucher | 25/11 em 10/12, 26/11 em 11/12 | **25/11 + 26/11 → 11/12** |
+> | Previsto de 11/12 | R$ 160.471,39 | **R$ 288.929,59** |
+>
+> **Faltam os outros feriados municipais.** Londrina e Maringá têm mais de um
+> no ano, e a lista só tem este. **Pedir o calendário municipal dela** em vez
+> de descobrir um por um quando a MAPOLI sumir.
+
+> **A MADRUGADA NÃO SE EMBARALHA NO BLOCO, e isso foi conferido no código.**
+> O `ler_cupons()` devolve `madrugada_fonte = madrugadas.get(ultimo)` — só a do
+> **último dia** —, e o arrasto é gravado com `origem = dias_usados[-1]`. Então
+> no bloco de 09 a 10/12 só a madrugada de **10/12** é descontada e adiada
+> (R$ 3.926,34 para 14/12), enquanto a de 09/12 continua marcada para 11/12,
+> que é onde ela tem de cair: pelo calendário ela é dia 10/12, e a adquirente
+> carimba por calendário.
+>
+> **Isso também é o que torna seguro rodar o dia solto e depois o bloco:** as
+> linhas de origem 09/12 ficam intactas e as de 10/12 são regravadas, sem
+> duplicar. **Conferir o `pos_meia_noite.csv` mesmo assim** — origem diferente
+> não é regravada, e é aí que dobraria.
 
 > **O DEFEITO DAS VENDAS SEM FORMA PIOROU DE NOVO: 82,4% em 09 a 11/12.** A
 > série que começou com *"só a BIGG'S 07"* em 25/11 e estava em 80,3% em 03/12

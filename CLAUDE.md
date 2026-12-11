@@ -137,6 +137,69 @@ anterior** (ex.: 04-07/09 + 04-07/08). O segundo serve só para o voucher D+30.
 > `Sangria` — ou seja, fecharam de verdade. Era o sinal certo, só que eu li
 > como "estranho" em vez de "a loja fechou".
 
+> **MAIS DUAS MIGRARAM: BIGGS 04 em 09/12 e BIGGS 02 em 10/12 — são SETE no
+> Teknisa.** O `Vendas-Realizadas-no-Perodo` de 09 a 11/12 traz as duas, e o
+> Cloudfy as perde exatamente nos mesmos dias:
+>
+> | Loja | Cloudfy 08/12 | Cloudfy 09/12 | Cloudfy 10/12 | Teknisa |
+> |---|---:|---:|---:|---|
+> | BIGGS 04 - WINSTON | 21.354,59 | **—** | — | desde **09/12** |
+> | BIGGS 02 - SANTOS DUMONT | 19.696,15 | 16.085,66 | **—** | desde **10/12** |
+>
+> **As duas viradas foram limpas, no corte das 05h** — nada de loja meia-vazia
+> como o 18/11 da BIGG'S 07. A prova está na primeira hora de venda no
+> Teknisa: a BIGGS 04 estreia às **10h51 de 09/12** e a BIGGS 02 às **11h42 de
+> 10/12**, enquanto as lojas antigas abrem o dia às 00h00. Ou seja, a madrugada
+> do primeiro dia de cada uma ficou no **Cloudfy do dia anterior**, que é onde
+> ela sempre esteve — nada se perde e nada conta duas vezes.
+>
+> A conta de referência, de 10/12 em diante:
+>
+> | | Lojas |
+> |---|---:|
+> | Rede | **17** |
+> | − no Teknisa (BIGG'S 02, 04, 05, 06, 07, 08 e 13) | 7 |
+> | = no Cloudfy em dia útil | **10** |
+> | − MAPOLI, que não abre fim de semana nem feriado | 1 |
+> | = no Cloudfy em sábado, domingo e feriado | **9** |
+
+> **A MAPOLI NÃO APARECEU NA QUINTA 10/12, e isso NÃO é a regra dela.** O
+> Cloudfy de 10/12 veio com **9 filiais** quando a conta pede 10. A que falta é
+> a MAPOLI — e 10/12 é quinta-feira, não é fim de semana nem feriado nacional.
+> Ela **não** está no Teknisa, então não é migração.
+>
+> Fez R$ 2.772,03 na quarta 09/12 e R$ 4.435,64 na terça 08/12, então o buraco
+> é de uns R$ 3 mil, 1,3% do dia. **Perguntado a ela em 11/12** — pode ser
+> feriado municipal (que o `FERIADOS` ainda não tem), loja fechada, ou export.
+> É a terceira vez que uma loja some e as três causas possíveis são
+> diferentes: **não assumir nenhuma antes da resposta.**
+
+> **O DEFEITO DAS VENDAS SEM FORMA PIOROU DE NOVO: 82,4% em 09 a 11/12.** A
+> série que começou com *"só a BIGG'S 07"* em 25/11 e estava em 80,3% em 03/12
+> agora pega as sete lojas, e duas delas quase inteiras:
+>
+> | Loja | Com forma | Sem forma | % sem |
+> |---|---:|---:|---:|
+> | BIGGS 08 - PARA | 82,71 | 10.959,47 | **99,3%** |
+> | BIGGS 07 - JAMIL | 2.725,44 | 51.977,49 | **95,0%** |
+> | BIGGS 13 - ARTHUR THOMAS | 3.095,34 | 29.627,00 | 90,5% |
+> | BIGGS 02 - SANTOS DUMONT | 3.668,20 | 15.686,62 | 81,0% |
+> | BIGGS 05 - PORTUGAL | 11.761,17 | 37.559,05 | 76,2% |
+> | BIGGS 04 - WINSTON | 11.955,68 | 31.324,69 | 72,4% |
+> | BIGGS 06 - HIGIENOPOLIS | 6.312,27 | 8.115,62 | 56,2% |
+> | **Total** | **39.600,81** | **185.249,94** | **82,4%** |
+>
+> **Consequência prática: sem o caixa a caixa não sai card nenhum.** O
+> relatório geral dá o total do dia (a soma dos itens fecha a venda sem forma),
+> mas não dá a forma de 82% dele — e a entrada prevista inteira depende da
+> forma. **O caixa a caixa deixou de ser conferência e virou a fonte.**
+
+> **O RABICHO AGORA É DE SETE LOJAS, e cresceu junto.** A madrugada de 11/12
+> que veio dentro do export de 09 a 10/12 vale **R$ 23.504,80** — contra
+> R$ 12.419,18 do rabicho anterior, porque são duas lojas a mais e um sábado
+> chegando. Ele continua tendo de ser guardado e somado na rodada do dia
+> seguinte, como está no `pendente/LEIA-ME.md`.
+
 ### O OUTRO relatório do Teknisa (`Vendas-Realizadas-no-Perodo.xlsx`)
 
 Ela mandou em 30/11 para validar: *"vou ter que mandar outro tipo de relatório

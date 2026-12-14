@@ -389,24 +389,42 @@ bloco:**
    arredondamento de centavo do iFood — a venda de 12/12 02h09 na BIGG'S 07
    tem pagamento R$ 71,50 para itens de R$ 65,00. Era o R$ 6,51 que aparecia
    todo sábado.
-3. **A venda MISTA deixou de perder a comida.** Eu tirava a *forma* ignorada;
-   o certo é tirar a *venda* quando ela é toda interna, e manter o valor
-   quando não é.
+3. **A venda MISTA deixou de inflar a forma de verdade.** O alvo do acerto
+   do item 2 passou a ser `base − ignoradas`, então a parte fechada no botão
+   de taxa extra não é mais empurrada para dentro do Pix da mesma venda.
 
 > **A VENDA MISTA É SEMPRE ERRO DE CAIXA, e agora ela GRITA.** O caso que
 > apareceu: **BIGGS 04, 11/12 23h48, caixa 003, venda 550** — R$ 98,40 de
 > itens pagos como `PIX (POS) R$ 8,50` + **`TAXA EXTRA` R$ 89,90**. O operador
-> fechou comida no botão de taxa extra. É a única das três datas, e sozinha
-> valia **R$ 87,73** de diferença entre os dois painéis.
+> fechou comida no botão de taxa extra. O aviso sai com loja, data, hora e a
+> forma, e **não muda número nenhum** — quem decide o que fazer com o
+> lançamento é ela.
 >
-> O destino `SEM FORMA DEFINIDA` segue a regra dela de 03/12 — venda
-> registrada sem meio de pagamento confiável **entra na venda bruta e fica
-> fora da previsão**. Ele entrou em `FORMAS_CONHECIDAS` e no
-> `FORMAS_OUTRO_SISTEMA` apontando para si mesmo, para não gritar como forma
-> nova; quem grita é o aviso de venda mista, com loja, hora e valor.
+> No arquivo de 30/11 a 14/12 são **15 vendas, R$ 595,38**, a maior de
+> R$ 140,00 (BIGG'S 07, 01/12 23h00).
+
+> **A PARTE IGNORADA DA VENDA MISTA FICA COM O PRÓPRIO NOME E SAI DA VENDA —
+> correção dela no mesmo 14/12.** Eu tinha mandado a parte em `TAXA EXTRA`
+> para `SEM FORMA DEFINIDA`, pela regra de 03/12 (*"a venda bruta é o
+> relatório inteiro"*), e foi assim que o 11/12 bateu com o painel dela.
+> Ela cortou: ***"taxa extra vc nao considera como faturamento"*** e, em
+> seguida, ***"a 'forma' pra registrar é 'taxa extra' mesmo"***.
+>
+> Ou seja: **taxa extra é taxa extra em qualquer venda**, pura ou mista, e
+> `FORMAS_IGNORADAS` vale para as duas. Não é exceção à regra de 03/12 — essa
+> continua valendo para forma que eu **não sei** classificar; aqui a forma é
+> conhecida e ela decidiu em 01/12 que não é recebimento.
+>
+> **Isso tirou R$ 89,90 do 11/12** (R$ 274.170,05 → **R$ 274.080,15**), e é o
+> único dia do bloco com venda mista. **O painel de faturamento precisa da
+> mesma regra**, senão os dois voltam a divergir nesse valor — avisado a ela.
+>
+> `SEM FORMA DEFINIDA` saiu de `FORMAS_CONHECIDAS` e do
+> `FORMAS_OUTRO_SISTEMA`: nada mais emite esse nome.
 
 **A entrada prevista NÃO muda** — a previsão de 14/12 saiu R$ 516.313,64
-contra R$ 516.313,65 da regra antiga, **um centavo**. Tudo o que mexeu vive
+contra R$ 516.313,65 da regra antiga, **um centavo**, e não mexeu nem com a
+correção da venda mista. Tudo o que mexeu vive
 fora de `CARTAO_E_PIX`.
 
 > **O QUE NÃO SE FAZ: regravar o caderno de 01 a 10/12.** A regra vale de

@@ -51,10 +51,6 @@ from gerar_relatorio import FORMAS_IGNORADAS, CANAL_OUTRO_SISTEMA
 # faturamento dela conta, conferido ao centavo em 11, 12 e 13/12.
 MARCA_PRODUTO_FUNCIONARIO = 'FUNC '
 
-# Destino da parte ignorada de uma venda MISTA -- ver por_dia().
-FORMA_SEM_FORMA = 'SEM FORMA DEFINIDA'
-
-
 def _ignorada(forma):
     return CANAL_OUTRO_SISTEMA.sub('', (forma or '').upper()) in FORMAS_IGNORADAS
 
@@ -151,13 +147,16 @@ def por_dia(vendas, itens, brinde, func=None):
        o brinde ja era abatido, e e o que absorve o arredondamento de centavo
        do iFood (pagamento R$ 71,50 para itens de R$ 65,00).
     3. **Venda MISTA** (parte em forma ignorada, parte em forma de verdade):
-       a comida foi vendida, entao o valor nao pode sumir da venda bruta --
-       mas nao se sabe como ele liquida. A parte ignorada vai para
-       `SEM FORMA DEFINIDA`, que entra na venda e fica FORA da entrada
-       prevista. E a regra dela de 03/12 aplicada a este caso.
+       a parte ignorada fica com o PROPRIO NOME (`TAXA EXTRA`) e sai da
+       venda bruta como qualquer outra forma ignorada -- decisao dela de
+       14/12: *"taxa extra vc nao considera como faturamento"* e *"a
+       'forma' pra registrar e 'taxa extra' mesmo"*. Ou seja: so a parte
+       paga em forma de verdade conta, e o alvo do acerto do item 2 passa
+       a ser `base - ignoradas`.
 
        A venda mista e sempre erro de caixa (o operador fechou comida no
-       botao de TAXA EXTRA), entao ela tambem GRITA no console.
+       botao de TAXA EXTRA), entao ela GRITA no console -- quem decide o
+       que fazer com o lancamento e ela.
     """
     func = func or {}
     itens = itens or {}
@@ -173,8 +172,10 @@ def por_dia(vendas, itens, brinde, func=None):
                 dias[v['data']][forma] += valor
             continue
 
+        ignoradas = [p for i, p in enumerate(pagos) if i not in reais]
         base = round(itens.get(chave, sum(val for _, val in pagos))
-                     - brinde.get(chave, 0.0) - func.get(chave, 0.0), 2)
+                     - brinde.get(chave, 0.0) - func.get(chave, 0.0)
+                     - sum(val for _, val in ignoradas), 2)
         soma = sum(pagos[i][1] for i in reais)
         resto = round(base - soma, 2)
         if resto < 0:                                   # brinde, funcionario,
@@ -183,10 +184,11 @@ def por_dia(vendas, itens, brinde, func=None):
             resto = 0.0
         for i in reais:
             dias[v['data']][pagos[i][0]] += pagos[i][1]
-        if resto > 0:                                   # venda mista
-            dias[v['data']][FORMA_SEM_FORMA] += resto
-            mistas.append((v['unidade'], v['data'], v['hora'], resto,
-                           [p for p in pagos if _ignorada(p[0])]))
+        for forma, valor in ignoradas:                  # venda mista: o que
+            dias[v['data']][forma] += valor             # foi fechado na forma
+        if ignoradas:                                   # ignorada fica nela
+            mistas.append((v['unidade'], v['data'], v['hora'],
+                           sum(val for _, val in ignoradas), ignoradas, resto))
     _avisar_mistas(mistas)
     return {d: dict(f) for d, f in dias.items()}
 
@@ -197,12 +199,11 @@ def _avisar_mistas(mistas):
     total = sum(m[3] for m in mistas)
     print(f'\nATENCAO: {len(mistas)} VENDA(S) MISTA(S) -- comida fechada em '
           f'forma que nao e recebimento, R$ {total:,.2f}')
-    for unid, data, hora, valor, ign in sorted(mistas, key=lambda m: -m[3]):
+    for unid, data, hora, valor, ign, resto in sorted(mistas, key=lambda m: -m[3]):
         nomes = ' + '.join(f'{f} R$ {v:,.2f}' for f, v in ign)
-        print(f'   {unid[:26]:<26} {data} {hora}  {nomes}  -> '
-              f'SEM FORMA DEFINIDA R$ {valor:,.2f}')
-    print('   Entra na venda bruta e fica FORA da entrada prevista. '
-          'Tem cara de erro de caixa -- LEVAR PARA ELA.')
+        print(f'   {unid[:26]:<26} {data} {hora}  {nomes}')
+    print('   FICA FORA da venda bruta, como toda forma ignorada (regra dela '
+          'de 14/12).\n   Tem cara de erro de caixa -- LEVAR PARA ELA.')
 
 
 def gravar(formas, caminho, unidade='TEKNISA'):

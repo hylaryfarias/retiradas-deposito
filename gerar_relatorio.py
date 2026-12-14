@@ -104,11 +104,6 @@ FORMAS_CONHECIDAS = {
     # paga. Entra na VENDA BRUTA e fica FORA da entrada prevista, porque sem
     # a forma nao da para dizer quando liquida nem com que taxa.
     'DELIVERY DIRETO',
-    # SEM FORMA DEFINIDA e o destino da parte ignorada de uma VENDA
-    # MISTA do Teknisa -- comida fechada no botao de TAXA EXTRA (ver
-    # por_dia() no ler_por_caixa.py). Mesmo tratamento do DELIVERY
-    # DIRETO: entra na venda bruta, fica fora da entrada prevista.
-    'SEM FORMA DEFINIDA',
 }
 
 # VOUCHER, TEF - VOUCHER e TEF - TICKET ficam separados de proposito.
@@ -804,7 +799,6 @@ FORMAS_OUTRO_SISTEMA = {
     'VISA VOUCHER':        'TEF - VOUCHER',
     'ELO VOUCHER':         'TEF - VOUCHER',
     'DELIVERY DIRETO':     'DELIVERY DIRETO',   # ver FORMAS_CONHECIDAS
-    'SEM FORMA DEFINIDA':  'SEM FORMA DEFINIDA',   # venda mista; idem
     'TICKET REFEICAO':     'TEF - TICKET',
     'TICKET ALIMENTACAO':  'TEF - TICKET',
     'IFOOD':               'PAGAMENTO ONLINE',

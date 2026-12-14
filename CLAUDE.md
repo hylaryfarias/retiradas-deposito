@@ -5283,6 +5283,88 @@ dela de 30/09.
 > chegando incompleta. **Perguntar a ela quando o terceiro aparecer**, não
 > antes.
 
+### O 11/12 (14/12): ela comparou contra a previsão ANTES da correção
+
+O fechamento chegou com `Previsto: R$ 288.929,59` — que é a **primeira** versão
+do texto de 11/12, a que saiu com a madrugada de 09/12 contada duas vezes. O
+número corrigido, que foi remandado no mesmo dia e é o que está no
+`historico_previsao.csv`, é **R$ 284.999,61**. A diferença de R$ 3.929,98 é
+exatamente a duplicata.
+
+**Então a leitura certa é mais dura que a que ela mandou**, e é essa que vale:
+
+| Forma | Previsto (corrigido) | Realizado | | *(com o enviado)* |
+|---|---:|---:|---:|---:|
+| Crédito | 102.761,04 | 105.715,57 | +2,87% | *+1,37%* |
+| Débito | 110.725,38 | 113.017,89 | +2,07% | *+0,40%* |
+| **soma do cartão** | **213.486,42** | **218.733,46** | **+2,46%** | *+0,87%* |
+| Pix | 55.232,44 | 62.158,71 | **+12,54%** | *+11,39%* |
+| Voucher | 15.687,85 | 20.993,06 | **+33,82%** | *idem* |
+| A prazo | 592,90 | 1.488,58 | +151,07% | *idem* |
+| iFood | — | 0,01 | | |
+| Receita não operacional | — | 2.808,91 | | |
+| Tarifas bancárias | — | 138,50 | | |
+| **Total** | **284.999,61** | **306.321,23** | **+7,48%** | *+6,02%* |
+
+Tirando o não operacional e as tarifas (R$ 2.947,41, que não são recebimento de
+venda), o dia fecha em **+6,45%**.
+
+**O cartão somado: 17º dia dentro da faixa** (+2,46%), e no acumulado
+**R$ 2.668.262,37 previstos contra R$ 2.659.410,53 realizados, −0,33%**.
+Dezesseis dos dezessete dias ficam dentro de 2,9% e o único fora continua sendo
+a véspera de feriado (19/11, +8,98%). Repare que **a versão enviada fazia o
+cartão parecer melhor do que o modelo é** (+0,87% contra +2,46%) — medir contra
+o que foi mandado, quando o que foi mandado tinha erro, mede o erro errado.
+
+**O PIX: 13 × 4 PARA O D+0, e este é o caso mais limpo da série.** O modelo de
+hoje errou **+12,54%**; o D+0 **com a regra do feriado** — o Pix de 10/12 não
+liquida no feriado municipal e cai em 11/12, junto com o do próprio 11/12 —
+dá R$ 63.498,61 e erra **−2,11%**:
+
+| | |
+|---|---:|
+| Pix vendido em 10/12 (feriado, não liquida) | 32.580,68 |
+| Pix vendido em 11/12 | 30.917,93 |
+| **soma** | **63.498,61** |
+| Realizado | 62.158,71 |
+
+Continua desligado pela decisão dela de 30/09.
+
+**O VOUCHER: quarta medição com a perna do iFood, e ela cai onde as outras
+caem.** O 11/12 aponta para 25 e 26/11 (25/11 + 15 = 10/12, feriado, rola para
+11/12):
+
+| | |
+|---|---:|
+| maquininha, 25 + 26/11 | R$ 13.590,38 |
+| + vale dentro do iFood | R$ 2.683,32 |
+| = bruto apontado, −3,60% | **R$ 15.687,85** |
+| **Realizado** | **R$ 20.993,06** |
+| **razão** | **1,338×** |
+
+**Sem a perna seriam 1,60×** — ela fecha 60% do buraco, igual aos 60% medidos
+em 08/12. A série de razão é 1,77 (19/11) · 1,51 (04/12) · **0,99 (07/12)** ·
+1,36 (08/12) · **1,34 (11/12)**.
+
+> **O 07/12 É O ÚNICO QUE FECHA, E NÃO É POR SER BLOCO DE VÁRIOS DIAS.** Era a
+> hipótese óbvia (bloco de três dias "pega" o dia que falta), e o 11/12 a
+> derruba: ele também é bloco, de dois dias, e saiu 1,34×. **Não varrer lag e
+> não inventar multiplicador** — quatro pontos em 1,34 a 1,77 com um 0,99 no
+> meio é ruído, não janela. A suspeita de pé continua sendo a **Ticket e a
+> Sodexo/Pluxee (~37% do vale, nunca medidas)**.
+
+> **O A PRAZO VEIO ACIMA DA PROGRAMAÇÃO PELO TERCEIRO DIA SEGUIDO**, que é o
+> gatilho que eu mesmo marquei em 08/12. Aqui a tabela tinha **só a iKI**
+> (R$ 592,90, consumo 30/11 a 06/12) e entraram R$ 1.488,58 — sobram
+> **R$ 895,68**. O candidato óbvio é a **TAON da mesma semana**, que eu cobrei
+> e não veio. **Perguntado a ela em 14/12.**
+
+> **E DE NOVO ENTRADA QUE NÃO É VENDA:** R$ 2.808,91 de receita não operacional
+> (Condipel R$ 872,91 · Fabio Ursinhos R$ 1.600,00 · Ita R$ 336,00) e R$ 138,50
+> de tarifas bancárias. Elas inflam a comparação em 1,03 ponto. Mesma lição do
+> Evento Carrinho, do Royalties de 10/11 e do estorno de fornecedores de 04/12.
+
+
 # Retiradas para depósito (sangria)
 
 Ela exporta o `Relatriodesangriassuprimentos_*.xlsx` do PDV quando precisa

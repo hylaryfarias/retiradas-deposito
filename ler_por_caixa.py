@@ -41,6 +41,22 @@ onde o troco e uma `Saida` que precisa ser subtraida.
 import re, sys, collections, openpyxl
 from ler_vrp import (FORMAS_FUNCIONARIO, VALOR_FUNCIONARIO,
                      MARCA_BRINDE, VALOR_BRINDE, avisar_funcionario)
+from gerar_relatorio import FORMAS_IGNORADAS, CANAL_OUTRO_SISTEMA
+
+# O consumo de funcionario tem produto proprio, lancado a R$ 0,01 o item
+# (`FUNC HOT DOG FRANGO DUPLO`, `FUNC PF TOSCANA`...). Ele sai da venda
+# bruta pelo PRODUTO, nao pela forma -- a forma `FUNCIONARIO DIURNO/NOTURNO`
+# so aparece quando o caixa usa aquele botao, e na maioria das vezes o item
+# de funcionario e pago numa forma normal. E assim que o painel de
+# faturamento dela conta, conferido ao centavo em 11, 12 e 13/12.
+MARCA_PRODUTO_FUNCIONARIO = 'FUNC '
+
+# Destino da parte ignorada de uma venda MISTA -- ver por_dia().
+FORMA_SEM_FORMA = 'SEM FORMA DEFINIDA'
+
+
+def _ignorada(forma):
+    return CANAL_OUTRO_SISTEMA.sub('', (forma or '').upper()) in FORMAS_IGNORADAS
 
 RE_VENDA = re.compile(r'Nr:\s*(\d+)\s*-\s*Data Venda:\s*'
                       r'(\d{2}/\d{2}/\d{4})\s+(\d{2}:\d{2}:\d{2})')
@@ -51,9 +67,10 @@ COL_RECEBIMENTO, COL_PRODUTO, COL_QTDE, COL_TOTAL = 5, 7, 8, 13
 
 
 def ler(caminho):
-    """-> (vendas, itens, brinde). `vendas` e {chave: dict}, `itens` e
+    """-> (vendas, itens, brinde, func). `vendas` e {chave: dict}, `itens` e
     {chave: valor somado dos itens}, `brinde` e {chave: valor dos itens de
-    aniversariante}. A chave e (unidade, caixa, nr, data)."""
+    aniversariante} e `func` e {chave: valor dos itens de consumo de
+    funcionario, achados pelo PRODUTO}. A chave e (unidade, caixa, nr, data)."""
     livro = openpyxl.load_workbook(caminho, read_only=True, data_only=True)
     aba = livro[livro.sheetnames[0]]
     try: aba.reset_dimensions()
@@ -64,6 +81,7 @@ def ler(caminho):
     vendas = {}
     itens = collections.defaultdict(float)
     brinde = collections.defaultdict(float)
+    func = collections.defaultdict(float)
     caros = []
     for r in it:
         if r is None or r[COL_UNIDADE] in (None, ''):
@@ -79,6 +97,10 @@ def ler(caminho):
         try: valor_item = float(r[COL_TOTAL] or 0)
         except (TypeError, ValueError): valor_item = 0.0
         itens[chave] += valor_item
+
+        produto = str(r[COL_PRODUTO] or '').upper()
+        if produto.startswith(MARCA_PRODUTO_FUNCIONARIO):
+            func[chave] += valor_item
 
         cliente = str(r[COL_CLIENTE] or '').upper()
         recebim = str(r[COL_RECEBIMENTO] or '').upper()
@@ -103,29 +125,84 @@ def ler(caminho):
                          'hora': m.group(3), 'pagamentos': pagos}
     livro.close()
     avisar_funcionario(caros)
-    return vendas, dict(itens), dict(brinde)
+    return vendas, dict(itens), dict(brinde), dict(func)
 
 
-def por_dia(vendas, brinde):
-    """Agrega por DIA DE CALENDARIO e forma, ja abatendo o brinde.
+def por_dia(vendas, itens, brinde, func=None):
+    """Agrega por DIA DE CALENDARIO e forma, no criterio da VENDA.
 
-    Calendario, nao dia de operacao -- decisao dela de 08/12 para o Teknisa
-    (`CALENDARIO_TEKNISA`). Com o carimbo de relogio a madrugada cai no dia em
-    que a adquirente a carimba, entao nao ha madrugada para separar.
+    Calendario, nao dia de operacao -- decisao dela de 08/12 para o Teknisa.
+    Com o carimbo de relogio a madrugada cai no dia em que a adquirente a
+    carimba, entao nao ha madrugada para separar.
 
-    O BRINDE SAI DA VENDA BRUTA (decisao dela de 09/12) e e abatido no MAIOR
-    lancamento positivo da venda -- sai o item, nunca a venda inteira.
+    A REGRA E "QUANTO FOI VENDIDO", NAO "QUANTO FOI PAGO" -- igualada ao
+    painel de faturamento dela em 14/12, a pedido dela (*"precisam ser
+    exatamente iguais"*), e conferida ao centavo em 11, 12 e 13/12. Por venda:
+
+        base = itens - brinde de aniversariante - itens de funcionario
+
+    e a base e distribuida nas formas assim:
+
+    1. **Venda interna** (todo o pagamento em `FORMAS_IGNORADAS`): fica como
+       esta. O gerar_relatorio a exclui depois e ainda a mostra no console,
+       que e o que da visibilidade ao TAXA EXTRA.
+    2. **Venda normal**: as formas entram com o proprio valor e a sobra ou a
+       falta em relacao a `base` e acertada no MAIOR lancamento. E assim que
+       o brinde ja era abatido, e e o que absorve o arredondamento de centavo
+       do iFood (pagamento R$ 71,50 para itens de R$ 65,00).
+    3. **Venda MISTA** (parte em forma ignorada, parte em forma de verdade):
+       a comida foi vendida, entao o valor nao pode sumir da venda bruta --
+       mas nao se sabe como ele liquida. A parte ignorada vai para
+       `SEM FORMA DEFINIDA`, que entra na venda e fica FORA da entrada
+       prevista. E a regra dela de 03/12 aplicada a este caso.
+
+       A venda mista e sempre erro de caixa (o operador fechou comida no
+       botao de TAXA EXTRA), entao ela tambem GRITA no console.
     """
+    func = func or {}
+    itens = itens or {}
     dias = collections.defaultdict(lambda: collections.defaultdict(float))
+    mistas = []
     for chave, v in vendas.items():
         pagos = list(v['pagamentos'])
-        abater = brinde.get(chave, 0.0)
-        if abater and pagos:
-            i = max(range(len(pagos)), key=lambda j: pagos[j][1])
-            pagos[i] = (pagos[i][0], round(pagos[i][1] - abater, 2))
-        for forma, valor in pagos:
-            dias[v['data']][forma] += valor
+        if not pagos:
+            continue
+        reais = [i for i, (f, _) in enumerate(pagos) if not _ignorada(f)]
+        if not reais:                                   # consumo interno
+            for forma, valor in pagos:
+                dias[v['data']][forma] += valor
+            continue
+
+        base = round(itens.get(chave, sum(val for _, val in pagos))
+                     - brinde.get(chave, 0.0) - func.get(chave, 0.0), 2)
+        soma = sum(pagos[i][1] for i in reais)
+        resto = round(base - soma, 2)
+        if resto < 0:                                   # brinde, funcionario,
+            i = max(reais, key=lambda j: pagos[j][1])   # arredondamento
+            pagos[i] = (pagos[i][0], round(pagos[i][1] + resto, 2))
+            resto = 0.0
+        for i in reais:
+            dias[v['data']][pagos[i][0]] += pagos[i][1]
+        if resto > 0:                                   # venda mista
+            dias[v['data']][FORMA_SEM_FORMA] += resto
+            mistas.append((v['unidade'], v['data'], v['hora'], resto,
+                           [p for p in pagos if _ignorada(p[0])]))
+    _avisar_mistas(mistas)
     return {d: dict(f) for d, f in dias.items()}
+
+
+def _avisar_mistas(mistas):
+    if not mistas:
+        return
+    total = sum(m[3] for m in mistas)
+    print(f'\nATENCAO: {len(mistas)} VENDA(S) MISTA(S) -- comida fechada em '
+          f'forma que nao e recebimento, R$ {total:,.2f}')
+    for unid, data, hora, valor, ign in sorted(mistas, key=lambda m: -m[3]):
+        nomes = ' + '.join(f'{f} R$ {v:,.2f}' for f, v in ign)
+        print(f'   {unid[:26]:<26} {data} {hora}  {nomes}  -> '
+              f'SEM FORMA DEFINIDA R$ {valor:,.2f}')
+    print('   Entra na venda bruta e fica FORA da entrada prevista. '
+          'Tem cara de erro de caixa -- LEVAR PARA ELA.')
 
 
 def gravar(formas, caminho, unidade='TEKNISA'):
@@ -155,7 +232,7 @@ def main(argv):
         raise SystemExit('uso: python3 ler_por_caixa.py <arquivo.xlsx> '
                          '[prefixo-de-saida]')
     caminho, prefixo = argv[1], (argv[2] if len(argv) > 2 else None)
-    vendas, itens, brinde = ler(caminho)
+    vendas, itens, brinde, func = ler(caminho)
 
     soma_pag = sum(v for ven in vendas.values()
                    for _, v in ven['pagamentos'])
@@ -173,7 +250,11 @@ def main(argv):
         print(f'brinde de aniversariante: {len(brinde)} vendas, '
               f'R$ {sum(brinde.values()):,.2f} -- abatido da venda bruta')
 
-    dias = por_dia(vendas, brinde)
+    if func:
+        print(f'consumo de funcionario: {len(func)} vendas, '
+              f'R$ {sum(func.values()):,.2f} -- fora da venda bruta')
+
+    dias = por_dia(vendas, itens, brinde, func)
     for d in sorted(dias, key=_data_br):
         total = sum(dias[d].values())
         horas = sorted({int(v['hora'][:2]) for v in vendas.values()

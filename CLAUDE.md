@@ -354,6 +354,74 @@ de forma do próprio PDV — quem traduz é o `FORMAS_OUTRO_SISTEMA`, na hora do
 > pedir 83 exports por dia para obter o que um arquivo dá é custo dela, não meu.
 > O `confere_caixa.py` e o `monta_outro.py` ficam no repositório.
 
+### A VENDA BRUTA DO TEKNISA É "QUANTO FOI VENDIDO", NÃO "QUANTO FOI PAGO" (14/12)
+
+**Pedido dela, depois de três rodadas de diferença contra o painel de
+faturamento:** *"vcs precisam chegar no mesmo numero. Eu uso as duas conversas
+pra fazer coisas diferentes, mas que os dois falam de vendas. Precisam ser
+exatamente iguais"*. O painel é tocado em **outra conversa**, e os dois números
+vão para o mesmo lugar.
+
+**A regra do painel foi reconstruída e reproduzida AO CENTAVO em 11, 12 e
+13/12.** Por venda do Teknisa:
+
+```
+base = Vr. Total dos itens - itens de aniversariante - itens de funcionario
+```
+
+e a `base` é distribuída nas formas assim:
+
+| Caso | O que se faz |
+|---|---|
+| **Venda interna** (todo o pagamento em `FORMAS_IGNORADAS`) | fica como está; o `gerar_relatorio` exclui depois **e mostra no console** |
+| **Venda normal** | as formas entram com o próprio valor; sobra ou falta contra a `base` é acertada no **maior** lançamento |
+| **Venda MISTA** (parte em forma ignorada, parte em forma de verdade) | a parte ignorada vai para **`SEM FORMA DEFINIDA`** — entra na venda, fica **fora** da previsão |
+
+**O que mudou de verdade, e são três coisas pequenas que somavam R$ 77,88 no
+bloco:**
+
+1. **O consumo de funcionário sai pelo PRODUTO, não pela forma.** Os itens
+   `FUNC *` são lançados a R$ 0,01 e quase sempre pagos numa forma **normal** —
+   a forma `FUNCIONARIO DIURNO/NOTURNO` só aparece quando o caixa usa aquele
+   botão. Vale R$ 1,44 a R$ 2,25 por dia (144 a 225 itens).
+   `MARCA_PRODUTO_FUNCIONARIO` no topo do `ler_por_caixa.py`.
+2. **A base da venda é o ITEM, não o pagamento.** Isso absorve o
+   arredondamento de centavo do iFood — a venda de 12/12 02h09 na BIGG'S 07
+   tem pagamento R$ 71,50 para itens de R$ 65,00. Era o R$ 6,51 que aparecia
+   todo sábado.
+3. **A venda MISTA deixou de perder a comida.** Eu tirava a *forma* ignorada;
+   o certo é tirar a *venda* quando ela é toda interna, e manter o valor
+   quando não é.
+
+> **A VENDA MISTA É SEMPRE ERRO DE CAIXA, e agora ela GRITA.** O caso que
+> apareceu: **BIGGS 04, 11/12 23h48, caixa 003, venda 550** — R$ 98,40 de
+> itens pagos como `PIX (POS) R$ 8,50` + **`TAXA EXTRA` R$ 89,90**. O operador
+> fechou comida no botão de taxa extra. É a única das três datas, e sozinha
+> valia **R$ 87,73** de diferença entre os dois painéis.
+>
+> O destino `SEM FORMA DEFINIDA` segue a regra dela de 03/12 — venda
+> registrada sem meio de pagamento confiável **entra na venda bruta e fica
+> fora da previsão**. Ele entrou em `FORMAS_CONHECIDAS` e no
+> `FORMAS_OUTRO_SISTEMA` apontando para si mesmo, para não gritar como forma
+> nova; quem grita é o aviso de venda mista, com loja, hora e valor.
+
+**A entrada prevista NÃO muda** — a previsão de 14/12 saiu R$ 516.313,64
+contra R$ 516.313,65 da regra antiga, **um centavo**. Tudo o que mexeu vive
+fora de `CARTAO_E_PIX`.
+
+> **O QUE NÃO SE FAZ: regravar o caderno de 01 a 10/12.** A regra vale de
+> 11/12 em diante. Mexer para trás moveria o voucher D+15 de dias cuja
+> previsão já foi enviada e invalidaria as 16 medições de previsto ×
+> realizado. Ela confirmou em 14/12 (*"nao"*) quando eu perguntei.
+
+> **A LIÇÃO: quando dois painéis discordam, reconstruir a REGRA do outro, não
+> caçar o valor.** Eu passei três rodadas explicando diferenças uma a uma
+> (madrugada, taxa extra, arredondamento) e sobrava sempre um resíduo. O que
+> resolveu foi montar quatro modelos candidatos e testar cada um contra os
+> três dias: o certo bate em **zero nos três**, os errados erram em todos.
+> Resíduo que sobra depois de explicar é sinal de que a regra ainda não foi
+> entendida — não de que o valor é pequeno.
+
 ### O `FILIAIS_MINIMAS` VIROU FALSO POSITIVO, e isso CALA o caderno (11/12)
 
 O 10/12 veio com **9 filiais no Cloudfy** — que é o número certo (10 em dia útil

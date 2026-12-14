@@ -13,7 +13,7 @@ que mora aqui.
 
 | Arquivo | O que e | Vai na rodada de |
 |---|---|---|
-| `outro_2026-12-14_madrugada.xlsx` | 00h-02h de 14/12, R$ 23.711,73, do export de 11 a 13/12 | **14/12** |
+| `outro_2026-12-14_madrugada.xlsx` | 00h-02h de 14/12, R$ 23.711,64, do export de 30/11 a 14/12 | **14/12** |
 
 > O de 11/12 (R$ 23.504,80) ja foi consumido na rodada de 14/12 e apagado.
 

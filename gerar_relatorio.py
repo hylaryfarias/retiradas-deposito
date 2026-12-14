@@ -792,6 +792,12 @@ FORMAS_OUTRO_SISTEMA = {
     'VR ALIMENTACAO':      'TEF - VOUCHER',
     'PLUXEE':              'TEF - VOUCHER',
     'GOOD CARD':           'TEF - VOUCHER',
+    # Vale na bandeira, sem a operadora no rotulo -- apareceram em 11 a 14/12
+    # (VISA VOUCHER R$ 275,80, ELO VOUCHER R$ 349,24). Mesma familia dos de
+    # cima pela regra de 26/11: o rotulo ja diz VOUCHER, e a linha de destino
+    # e a dos vales. Avisado a ela, pedindo correcao se liquidarem diferente.
+    'VISA VOUCHER':        'TEF - VOUCHER',
+    'ELO VOUCHER':         'TEF - VOUCHER',
     'DELIVERY DIRETO':     'DELIVERY DIRETO',   # ver FORMAS_CONHECIDAS
     'TICKET REFEICAO':     'TEF - TICKET',
     'TICKET ALIMENTACAO':  'TEF - TICKET',

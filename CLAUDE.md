@@ -1016,6 +1016,17 @@ liquida** antes de mapear.
 > linha da saída e eu rodei com `tail`, então não vi. O aviso só serve se for
 > lido.
 
+> **`VISA VOUCHER` e `ELO VOUCHER` → `TEF - VOUCHER`, mapeados em 14/12.**
+> Apareceram pela primeira vez no bloco de 11 a 13/12 — R$ 275,80 e R$ 349,24
+> em quatro dias — e **não existem em nenhum arquivo anterior**, então não há
+> nada retroativo para consertar.
+>
+> É vale na **bandeira**, sem a operadora no rótulo: o mesmo caso do
+> `DEBITO TEF` e do `REFEICAO TEF`, só que do lado do vale. O próprio nome já
+> diz `VOUCHER`, e a linha de destino é a dos vales, então entraram pela regra
+> de 26/11, sem perguntar. **Avisei a ela no chat e pedi correção se
+> liquidarem diferente.**
+
 > **`GOOD CARD` → `TEF - VOUCHER`, mapeado em 03/12.** Apareceu pela primeira
 > vez em 02/12, R$ 131,20, e **não existe em nenhum arquivo anterior** — nem
 > nos exports de tipo de recebimento, nem no relatório geral de 18/11 a 01/12.

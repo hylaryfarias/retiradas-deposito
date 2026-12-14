@@ -3542,8 +3542,8 @@ lá:
 
 | Forma | Taxa |
 |---|---:|
-| Crédito (`TEF - CREDITO`) | **2,38%** |
-| Débito (`TEF - DEBITO`) | **0,77%** |
+| Crédito (`TEF - CREDITO`) | **2,34%** — segunda renegociação do Sicredi, de 14/12 (era 2,38%) |
+| Débito (`TEF - DEBITO`) | **0,64%** — idem (era 0,77%) |
 | Pix maquininha | 0% |
 | Voucher | **3,60%** — o teto legal do Decreto 12.712/2025 (era 6,90% até 07/12) |
 | iFood (`PAGAMENTO ONLINE`) | **25,064% efetivos** (medido) — só na estimativa por `--ifood`; o valor de `--ifood-valor` já vem líquido |
@@ -3586,7 +3586,51 @@ Regras de uso:
 - **A venda a prazo sai bruta** — é boleto, sem adquirente no meio.
 - `--bruto` desliga tudo e devolve a entrada prevista no bruto, para comparar.
 
-#### TAXA NOVA DO SICREDI (quadro de 27/10/2026)
+#### SEGUNDA RENEGOCIAÇÃO DO SICREDI — vigente de 14/12/2026
+
+Recado que ela repassou em 14/12, da negociação da semana anterior:
+
+| | Era | **Agora** |
+|---|---:|---:|
+| Débito (Master/Visa) | 0,75% | **0,60%** |
+| Crédito à vista com antecipação (Master/Visa) | 2,40% | **2,33%** |
+
+Vigência de **12 meses**, formalização do contrato até **18/12**. Ela pediu
+para ajustar **nas previsões a partir de 15/12**, que é o dia certo: a
+previsão de 15/12 sai da venda de **14/12**, o primeiro dia com a taxa nova.
+A de 14/12, já enviada, saiu da venda de 11 a 13/12 e está certa com a taxa
+velha. **Não reprocessar nada para trás.**
+
+**O que entrou no `TAXAS`**, pela mesma ponderação de sempre (o mix medido nos
+extratos de 21 e 22/10). **ELO, AMEX e Cabal não foram citados no recado**,
+então ficaram como estavam:
+
+| | Conta | `TAXAS` |
+|---|---|---:|
+| Débito | 0,60% × 91,8% + 1,05% × 8,1% = **0,636%** | `0.0064` |
+| Crédito | MDR 0,87% (= 2,33% − 1,46% de antecipação) × 97,1% + 1,35% × 2,9% = **0,884%**, + 1,46% = **2,344%** | `0.0234` |
+
+> **O MDR de crédito é DERIVADO, não informado.** O recado dá o número
+> com a antecipação dentro (2,33%); eu tiro os 1,46% de antecipação automática
+> do quadro de 27/10 para chegar nos 0,87% de MDR. **Se a antecipação também
+> tiver mudado, essa conta erra** — é o primeiro lugar para olhar quando o
+> extrato chegar.
+>
+> E se o ELO também tiver caído, a taxa está um fio alta e a previsão sai um
+> fio baixa. Conservador na direção certa.
+
+**O que isso vale:** no cartão de dezembro (média de R$ 52,2 mil de crédito +
+R$ 58,6 mil de débito por dia) são **~R$ 97/dia, ~R$ 2.900/mês**. No bloco de
+11 a 13/12, se tivesse valido, teria devolvido R$ 343,71.
+
+> **A CONFERÊNCIA QUE ELA FOI COBRADA DE FAZER é a da conciliação, não desta
+> rotina.** O pedido no recado é validar a taxa **efetivamente descontada** em
+> todas as unidades, e isso sai do EDI / extrato do Sicredi — skill
+> `ragga-conciliacao`. **O primeiro extrato que serve é o de 15/12**, que traz
+> o débito e o crédito antecipado da venda de 14/12. Medir por bandeira e por
+> loja, porque o quadro de 27/10 foi igual nas 17 e vale confirmar que continua.
+
+#### TAXA DO SICREDI DE 27/10/2026 — superada pela de 14/12, fica a ponderação
 
 Ela mandou o quadro da renegociação, **medido venda a venda e igual nas 17
 lojas** — isso fecha a dúvida de tratar loja a loja: não precisa.

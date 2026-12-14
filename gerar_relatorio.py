@@ -205,21 +205,31 @@ SEGUNDA, TERCA, QUARTA = 0, 1, 2
 # taxa real de cada transacao -- a taxa real sai do EDI (skill ragga-conciliacao).
 # Aplicadas sobre o bruto de cada forma. Para mudar uma taxa, e aqui.
 # ---------------------------------------------------------------------------
-# Tabela nova do Sicredi (quadro que ela mandou em 27/10/2026, medido venda a
-# venda e IGUAL NAS 17 LOJAS). A tabela e por bandeira; o que entra aqui e a
-# media ponderada pelo mix medido nos extratos de 21 e 22/10:
+# SEGUNDA RENEGOCIACAO DO SICREDI, vigente de 14/12/2026 (recado que ela
+# repassou em 14/12, vigencia de 12 meses, formalizacao do contrato ate 18/12):
 #
-#   DEBITO   Master/Visa 0,75% | ELO 1,05% | Cabal 1,10%
-#            mix: Master 58,6% + Visa 33,2% + ELO 8,1%        -> 0,774%
-#   CREDITO  Master/Visa 0,91% | ELO/AMEX 1,35% | Cabal 1,40%
-#            mix: Master 63,9% + Visa 33,2% + ELO 2,8%        -> 0,923% de MDR
-#            + antecipacao automatica 1,46%                   -> 2,383%
+#   DEBITO          Master/Visa 0,75% -> 0,60%
+#   CREDITO A VISTA Master/Visa (com antecipacao) 2,40% -> 2,33%
 #
-# A renegociacao derrubou as duas: a antecipacao era 1,53-1,54% e o credito
-# com antecipacao era 2,60-2,90%.
+# A tabela e por bandeira; o que entra aqui e a media ponderada pelo mix
+# medido nos extratos de 21 e 22/10. ELO, AMEX e Cabal NAO foram citados no
+# recado, entao ficam como estavam -- se tambem cairam, esta taxa esta um fio
+# alta e a previsao sai um fio baixa.
+#
+#   DEBITO   Master/Visa 0,60% | ELO 1,05% | Cabal 1,10%
+#            mix: Master 58,6% + Visa 33,2% + ELO 8,1%        -> 0,636%
+#   CREDITO  Master/Visa 0,87% de MDR | ELO/AMEX 1,35% | Cabal 1,40%
+#            (0,87% = os 2,33% de hoje menos a antecipacao de 1,46%)
+#            mix: Master 63,9% + Visa 33,2% + ELO 2,8%        -> 0,884% de MDR
+#            + antecipacao automatica 1,46%                   -> 2,344%
+#
+# A tabela ANTERIOR, de 27/10 (quadro medido venda a venda, igual nas 17
+# lojas), era Master/Visa 0,75% de debito e 0,91% + 1,46% de credito, ou seja
+# 0,774% e 2,383% ponderados. E antes dela a antecipacao era 1,53-1,54% e o
+# credito com antecipacao 2,60-2,90%.
 TAXAS = {
-    'TEF - CREDITO': 0.0238,   # 2,38% = 0,923% de MDR + 1,46% de antecipacao
-    'TEF - DEBITO': 0.0077,    # 0,77%
+    'TEF - CREDITO': 0.0234,   # 2,34% = 0,884% de MDR + 1,46% de antecipacao
+    'TEF - DEBITO': 0.0064,    # 0,64%
     'PIX MAQUININHA': 0.0000,  # sem taxa
 }
 SICREDI_ANTECIPACAO = 0.0146   # antecipacao automatica, ja dentro do credito

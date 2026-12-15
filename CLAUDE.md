@@ -3348,6 +3348,31 @@ conferir que não depende do portal:
 > **02–08/11** para elas. Vale conferir — 02/12 pagou 23–29/11 à rede e
 > 02–08/11 ao China.
 
+> **CONFIRMADO POR ELA EM 15/12, com o print dos repasses da loja — e agora com
+> o PORQUÊ: *"China ZL, Marmitas Biggs - Santo amaro, nao tem antecipação,
+> entao as vendas dessa semana serao pagas somente em 06/01"*.** Não é um prazo
+> diferente de contrato: é o prazo **normal** do recebível, sem o iFood
+> antecipar. As outras 52 lojas recebem na quarta porque a antecipação existe
+> nelas.
+>
+> **O print tem três linhas e a regra reproduz as três** — é a primeira
+> validação com mais de dois pontos:
+>
+> | Apuração | Previsão de pagamento | Situação | Valor |
+> |---|---|---|---:|
+> | 01 a 06/12 (semana de **30/11**) | 30/12/2026 | `Agendado` | R$ 2.432,60 |
+> | 07 a 13/12 | **06/01/2027** | `Agendado` | R$ 3.549,09 |
+> | 14 a 20/12 | 13/01/2027 | `Em aberto` | R$ 546,55 |
+>
+> **E o R$ 3.549,09 é o Marmitas Santo Amaro ao centavo** no extrato da API de
+> 07 a 13/12, o que identifica de qual loja é o print sem precisar perguntar.
+>
+> **A conta é a SEGUNDA da semana de apuração + 30 dias, e ela cai sempre numa
+> quarta** — 30 = 4×7 + 2, então segunda + 30 é quarta por construção. Repare
+> que a primeira linha mostra `01 a 06/12` e mesmo assim paga em 30/12, que é
+> 30/11 + 30: **o período exibido vem recortado pelo mês, a semana é a de
+> segunda**. Usar o primeiro dia exibido erraria essa linha em um dia.
+
 **Quanto vale**, pelo relatório de pedidos de novembro:
 
 | Semana | China Z. Leste | Marmitas S. Amaro | As duas | % da semana |
@@ -3397,6 +3422,122 @@ a cadeia não precisa de nada.
 > veio do quadro do portal como diferença entre `Repasse` e `Apurado na semana`,
 > e é vinte vezes menor que a semana do China. São coisas diferentes; a de
 > R$ 389,45 continua sem explicação e não vale caçar.
+
+#### A semana 07–13/12: o extrato da API chegou JUNTO com o relatório (15/12)
+
+Primeira vez que os dois chegam na **terça**, véspera do repasse. O relatório
+de pedidos veio **inteiramente fechado** — 9.220 pedidos válidos, 138
+cancelados, **zero sem liquidar** —, então a régua dos 71% não foi usada.
+
+| | |
+|---|---:|
+| Faturamento (itens, sem cancelados) | R$ 488.555,02 |
+| Incentivo promocional da loja | −R$ 40.876,90 |
+| **Líquido do relatório** | **R$ 339.736,28** |
+| **Repasse (extrato da API)** | **R$ 340.159,20** |
+
+**A prévia saiu do extrato, não da cadeia** — com o número real na mão a régua
+vira conferência:
+
+| | | |
+|---|---:|---|
+| Repasse apurado | R$ 340.159,20 | do extrato |
+| − Retido de banco (~4,1%) | −R$ 13.946,53 | **estimado, ver abaixo** |
+| − Ajuste das lojas de 30 dias | −R$ 2.808,98 | ver abaixo |
+| **= Previsão de recebimento** | **R$ 323.403,69** | fora do total, é terça |
+
+> **O AJUSTE DAS LOJAS DE 30 DIAS, com as duas pontas explícitas.** Sem o fator
+> no caminho, a regra de 03/12 (*"não mexer na cadeia, o fator já absorve"*)
+> não se aplica — ela existia para não descontar duas vezes. Aqui o extrato dá
+> o número de cada loja, então a conta é direta:
+>
+> | | |
+> |---|---:|
+> | − China Z. Leste e Marmitas S. Amaro de 07 a 13/12 (caem em 06/01) | −7.068,30 |
+> | + China Z. Leste de 16 a 22/11 (16/11 + 30 = **16/12**) | +4.259,32 |
+> | **= ajuste** | **−2.808,98** |
+>
+> O Marmitas não tem ponta de entrada porque ainda está no **buraco da
+> transição**: a primeira semana dele em 30 dias é 23–29/11, que credita em
+> 23/12. **De 23/12 em diante as duas pontas se fecham e o ajuste volta a ser
+> quase zero.**
+>
+> **No extrato as duas aparecem com `Pago 0,00` e `A receber` cheio**, igual às
+> outras 53 — ou seja, **o arquivo não separa o que cai na quarta do que cai em
+> 06/01**. Quem separa é esta conta.
+
+> **O RETIDO VEIO SEM BANCO DE NOVO — é o mesmo export ruim de 16–22/11, e por
+> isso ele é ESTIMATIVA aqui.** R$ 34.868,92, **10,25% do repasse**, e **as 13
+> lojas estão todas em `sem banco informado`**.
+>
+> A conferência interna **passa** (`repasse − apurado = 34.868,92` = a soma da
+> aba `Retido por banco`), mas o **desenho** é o da ZOOP, não o de banco: cada
+> loja atingida leva de **33,9% a 76,7% do próprio repasse**, concentrado em
+> poucos CNPJs, e **nenhuma loja aparece com a retenção pequena de 3 a 5% que o
+> Santander e o Safra sempre tiveram**.
+>
+> | Loja | Repasse | Retido | % |
+> |---|---:|---:|---:|
+> | Biggs - Refeições - Zona Leste | 1.342,50 | 1.029,59 | **76,7%** |
+> | Biggs - Pizzaria - Gleba Palhano | 2.239,11 | 1.325,41 | 59,2% |
+> | Biggs - Marmitas - Zona Norte | 1.203,90 | 640,53 | 53,2% |
+> | … mais 10 lojas | | | 33,9% a 51,5% |
+>
+> **Então isto é o iFood Pago, que sai por decisão dela (02/12), e o retido de
+> banco provavelmente nem está no arquivo.** Por isso a linha do texto foi
+> **~4,1% estimados**, com nota de rodapé. **Pedir o export de novo antes do
+> texto de quarta** — foi exatamente o que resolveu em 25/11, quando o segundo
+> export nomeou ZOOP, Santander e Safra.
+>
+> **A conferência que vale continua sendo a de 25/11** (`repasse − apurado` × a
+> aba `Retido por banco`), mas ela **não pega este caso**: os dois batem porque
+> o arquivo é consistente consigo mesmo. **O que pega é o `sem banco informado`
+> somado ao desenho por loja.**
+
+> **A ANTECIPAÇÃO ESTÁ DENTRO DO REPASSE** — `repasse − retido = 305.290,28` é
+> exatamente o `A receber`, e o `ANTICIPATION_FEE` de −R$ 2.313,17 vem marcado
+> **`sim` entra no repasse** na aba `Composição`. Nada a descontar. É a quinta
+> leitura dessa linha e a regra de sempre resolveu em um segundo.
+
+> **NOVIDADES NA COMPOSIÇÃO:** `Reembolso de antecipação por combo contratado`
+> +R$ 1.381,95 e `Desconto antecipação por exclusividade` +R$ 913,50 (os dois
+> **dentro** do repasse — o desconto por exclusividade mudou de lugar outra
+> vez), e `Retenção de pedido cancelado recebido pela loja (via Vale
+> Alimentação ou Vale Refeição)` −R$ 52,01. A **`Cobrança Pacote Anúncios`
+> subiu para −R$ 5.228,58** (era R$ 3.275,49 em 16–22/11): é mídia, sai do
+> repasse, e **continua sem resposta se é recorrente**.
+
+> **SÉTIMA MEDIÇÃO DO FATOR RELATÓRIO→REPASSE: 1,00124**, a mais baixa da
+> série (1,01347 · 1,01573 · 1,01533 · 1,00452 · 1,01034 · 1,00198 · 1,01362 ·
+> 1,00859 · **1,00124**). A média de nove cai de 1,0104 para **1,0094**. Vale a
+> regra de sempre: **a média absorve o ponto, o estimador não muda** — mas
+> repare que **os cinco últimos pontos ficaram abaixo de 1,011**, o que já é
+> série demais para chamar de ruído. Olhar na próxima.
+
+> **O IFOOD CAIU 26% EM DUAS SEMANAS, e as duas fontes concordam.** Não é
+> arquivo faltando — o `PAGAMENTO ONLINE` do caderno, que não depende do
+> portal, mostra o mesmo:
+>
+> | Semana | Cloudfy + Teknisa | |
+> |---|---:|---:|
+> | 23–29/11 | 583.286,70 | |
+> | 30/11–06/12 | 511.979,18 | −12,2% |
+> | **07–13/12** | **433.717,13** | **−15,3%** |
+>
+> No relatório de pedidos, os **pedidos** caíram de 13.655 para 9.220 (−32%)
+> com o ticket médio parado (R$ 50,92 → R$ 52,99), e o **incentivo promocional
+> da loja caiu de 16,0% para 8,4% dos itens**. Ou seja: menos promoção, menos
+> pedido. **Avisado a ela** — é decisão comercial, não erro de dado.
+
+> **O teste de completude deu 96,88%**, abaixo dos 98,6% a 99,8% das semanas
+> anteriores, mas **nenhum dia está faltando** (o pior é 13/12 a 90,65%, e o
+> relatório tem zero pedidos sem liquidar). A contagem de filiais do Cloudfy
+> bate dia a dia com a tabela de migração (13 · 12 · 11 · 9 · 10 · 9 · 9). A
+> suspeita para a queda da razão é o **vale dentro do iFood nas 7 lojas do
+> Teknisa**: se o Por Caixa registra esse pedido com o nome da operadora em vez
+> de `IFOOD`, ele sai de `PAGAMENTO ONLINE` e encurta o lado Cloudfy — e isso
+> cresce a cada loja que migra. **Medir quando sobrar tempo**, não mexer em
+> nada antes.
 
 #### O empréstimo do iFood
 

@@ -13,9 +13,23 @@ que mora aqui.
 
 | Arquivo | O que e | Vai na rodada de |
 |---|---|---|
-| `outro_2026-12-14_madrugada.xlsx` | 00h-02h de 14/12, R$ 23.711,64, do export de 30/11 a 14/12 | **14/12** |
+| `outro_2026-12-15_madrugada.xlsx` | 00h-02h de 15/12, R$ 9.917,59, do export de 13 a 15/12 | **15/12**, SE o export daquele dia nao cobrir |
 
-> O de 11/12 (R$ 23.504,80) ja foi consumido na rodada de 14/12 e apagado.
+> **ATENCAO -- O EXPORT PODE VIR SOBREPOSTO, E AI O RABICHO NAO ENTRA (15/12).**
+> O export de 15/12 veio de **13/12 14h a 15/12 02h**, ou seja ele ja trazia o
+> dia 14/12 INTEIRO (00h as 23h58). O rabicho de 14/12 que estava guardado aqui
+> (R$ 23.711,64) teria sido contado **duas vezes**: o proprio export ja tinha
+> R$ 23.880,87 nas mesmas horas -- e com R$ 169,23 a mais, porque o export
+> velho parava as 02h e este vai ate 05h.
+>
+> **ENTAO A PRIMEIRA CONFERENCIA DE TODA RODADA E A HORA.** O `ler_por_caixa.py`
+> imprime a faixa de horas de cada dia que escreve. Se o dia que vai para o
+> `--outro-sistema` sair com `horas 00h-23h`, ele esta completo e o rabicho
+> **nao entra** -- e para ser apagado. So quando sair `horas 05h-23h` (export
+> comecando no corte) e que o rabicho do dia anterior tem de ser somado.
+
+> O de 14/12 nao foi usado, pelo motivo acima, e foi apagado. O de 11/12
+> (R$ 23.504,80) foi consumido na rodada de 14/12.
 
 ## Como usar
 

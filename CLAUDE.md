@@ -3852,6 +3852,13 @@ em padrão BR e vencimento `dd/mm/aaaa`.
 > fechou) — essas não entram, pela regra da linha zerada. O recebimento cai na
 > **sexta seguinte ao fim do consumo** (consumo 05–11/10 → Pix em 16/10).
 
+> **SEMANA SEM CONSUMO É RESPOSTA, NÃO PENDÊNCIA — 15/12: *"nao teve iki e
+> taon"*.** Os dois podem simplesmente não ter consumo numa semana, e aí não
+> existe título para lançar. **Quando ela disser isso, a cobrança daquela
+> semana está encerrada** — não insistir, não deixar como peça faltando e não
+> segurar o texto por causa deles. A cobrança volta na segunda seguinte, como
+> sempre.
+
 > **A DATA DA SEXTA É A PROGRAMAÇÃO, NÃO A CERTEZA.** Em 10/11 ela cortou o
 > título da iKI que eu tinha lançado para 19/11: *"iki ja pagou hoje, nao
 > precisa incluir"* — pagou numa terça, nove dias antes da data programada.

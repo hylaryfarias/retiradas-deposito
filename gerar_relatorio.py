@@ -228,11 +228,34 @@ SEGUNDA, TERCA, QUARTA = 0, 1, 2
 # 0,774% e 2,383% ponderados. E antes dela a antecipacao era 1,53-1,54% e o
 # credito com antecipacao 2,60-2,90%.
 TAXAS = {
-    'TEF - CREDITO': 0.0234,   # 2,34% = 0,884% de MDR + 1,46% de antecipacao
-    'TEF - DEBITO': 0.0064,    # 0,64%
+    'TEF - CREDITO': 0.0235,   # 2,35% = 0,826% de MDR + 1,52% de antecipacao
+    'TEF - DEBITO': 0.0060,    # 0,60%
     'PIX MAQUININHA': 0.0000,  # sem taxa
 }
-SICREDI_ANTECIPACAO = 0.0146   # antecipacao automatica, ja dentro do credito
+SICREDI_ANTECIPACAO = 0.0152   # antecipacao automatica, ja dentro do credito
+
+# O quadro de MDR que ela mandou em 15/12 da o MDR PURO, por bandeira -- em
+# 14/12 eu tive de derivar isso do "credito a vista com antecipacao 2,33%", e
+# errei 0,06 ponto (derivei 0,87%, e o quadro diz 0,81%).
+#
+#                       DEBITO   CREDITO   PARC 2-6   PARC 7-12   VOUCHER
+#     VISA E MASTER      0,58%    0,81%      3,05%      3,39%        -
+#     DEMAIS BANDEIRAS   0,89%    1,35%      4,05%      4,39%        -
+#
+# Ponderado pelo mix medido nos extratos de 21 e 22/10:
+#     debito   0,58 x 91,8% + 0,89 x 8,1% = 0,605%
+#     credito  0,81 x 97,1% + 1,35 x 2,9% = 0,826%, + 1,52% = 2,346%
+#
+# A antecipacao de 1,52% e DERIVADA: 2,33% (o total do recado de 14/12, para
+# Master/Visa) menos os 0,81% de MDR deste quadro. O quadro nao traz coluna de
+# antecipacao. Se ela continuar sendo 1,46%, o credito cai para 2,29%.
+#
+# O PARCELADO nao entra: medido em tres arquivos de cupons (~3.400 cupons de
+# credito), 100% vem com Nr. parc = 1. Se aparecer parcelado, o credito sobe
+# muito -- 3,05% a 4,39% contra 0,81%.
+#
+# A coluna VOUCHER vem VAZIA, o que confirma que o Sicredi nao cobra vale: a
+# TAXA_VOUCHER de 3,60% e cobrada pela operadora (medida na Alelo e na VR).
 
 # iFood: taxa EFETIVA MEDIDA sobre o faturado do Cloudfy (PAGAMENTO ONLINE).
 #

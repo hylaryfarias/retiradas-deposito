@@ -3768,8 +3768,8 @@ lá:
 
 | Forma | Taxa |
 |---|---:|
-| Crédito (`TEF - CREDITO`) | **2,34%** — segunda renegociação do Sicredi, de 14/12 (era 2,38%) |
-| Débito (`TEF - DEBITO`) | **0,64%** — idem (era 0,77%) |
+| Crédito (`TEF - CREDITO`) | **2,35%** — 0,826% de MDR + 1,52% de antecipação, do quadro de MDR de 15/12 |
+| Débito (`TEF - DEBITO`) | **0,60%** — idem (era 0,77% até 13/12 e 0,64% em 14/12) |
 | Pix maquininha | 0% |
 | Voucher | **3,60%** — o teto legal do Decreto 12.712/2025 (era 6,90% até 07/12) |
 | iFood (`PAGAMENTO ONLINE`) | **25,064% efetivos** (medido) — só na estimativa por `--ifood`; o valor de `--ifood-valor` já vem líquido |
@@ -3855,6 +3855,64 @@ R$ 58,6 mil de débito por dia) são **~R$ 97/dia, ~R$ 2.900/mês**. No bloco de
 > `ragga-conciliacao`. **O primeiro extrato que serve é o de 15/12**, que traz
 > o débito e o crédito antecipado da venda de 14/12. Medir por bandeira e por
 > loja, porque o quadro de 27/10 foi igual nas 17 e vale confirmar que continua.
+
+#### E O QUADRO DE MDR CHEGOU EM 15/12 — ele dá o que eu tive de derivar
+
+Ela mandou o print do `MDR | TAXAS NEGOCIADAS` (*"sobre as taxas ta, pra vc
+saber"*), e ele é melhor que o recado em três pontos: traz o **MDR puro** por
+bandeira, traz o **parcelado**, e tem uma coluna de **voucher vazia**.
+
+| | DÉBITO | CRÉDITO | PARCELADO 2-6 | PARCELADO 7-12 | VOUCHER |
+|---|---:|---:|---:|---:|---:|
+| **VISA E MASTER** | **0,58%** | **0,81%** | 3,05% | 3,39% | — |
+| **DEMAIS BANDEIRAS** | **0,89%** | **1,35%** | 4,05% | 4,39% | — |
+
+**O que entrou no `TAXAS`**, pela mesma ponderação do mix de 21 e 22/10:
+
+| | Conta | `TAXAS` |
+|---|---|---:|
+| Débito | 0,58% × 91,8% + 0,89% × 8,1% = **0,605%** | `0.0060` (era `0.0064`) |
+| Crédito | MDR 0,81% × 97,1% + 1,35% × 2,9% = **0,826%**, + 1,52% = **2,346%** | `0.0235` (era `0.0234`) |
+
+> **O AVISO QUE EU DEIXEI EM 14/12 DISPAROU, e do jeito que estava escrito.**
+> Eu tinha anotado que o MDR de crédito era **derivado** (2,33% do recado menos
+> 1,46% de antecipação do quadro de 27/10 = 0,87%) e que *"se a antecipação
+> também tiver mudado, essa conta erra"*. Erra mesmo: o MDR real é **0,81%**,
+> 0,06 ponto abaixo. **E o que mudou foi a antecipação**, que subiu de 1,46%
+> para **1,52%** — derivada agora ao contrário, 2,33% − 0,81%.
+>
+> Como os dois erros são de sinais opostos, o crédito quase não mexeu (2,344% →
+> 2,346%). Quem mexe é o **débito**, que não tem antecipação no meio e cai de
+> 0,636% para 0,605%.
+>
+> **A antecipação de 1,52% continua sendo DERIVADA** — o quadro não tem coluna
+> para ela. Se ela for 1,46% mesmo, o crédito cai para **2,29%**. É o primeiro
+> número a conferir no extrato.
+
+> **DUAS DIVERGÊNCIAS PEQUENAS ENTRE O RECADO E O QUADRO, e eu fiquei com o
+> quadro.** O recado de 14/12 diz débito 0,60% e o quadro diz **0,58%**; o
+> recado diz crédito com antecipação 2,33% e o quadro só dá o MDR. Fiquei com o
+> quadro por ser o documento da adquirente, por bandeira, e por ser o mais
+> recente — mas **vale confirmar com ela qual é o contratado**, porque o
+> contrato ia ser formalizado até 18/12.
+
+> **O PARCELADO NÃO ENTRA, e isso é MEDIDO.** Varri `Nr. parc` em três arquivos
+> de cupons (~3.400 cupons de crédito, 09 a 14/12): **100% vem com `1`**, em
+> todas as formas. A rede não parcela. Se um dia aparecer, o efeito é grande —
+> 3,05% a 4,39% contra 0,81% —, então **o `Nr. parc` vira conferência**: ele já
+> está no xlsx de cupons, é uma linha de código, e hoje o `TAXAS` assume à
+> vista para tudo.
+
+> **A COLUNA DE VOUCHER VEM VAZIA, e isso fecha com o que já estava medido.** O
+> Sicredi não cobra vale — a taxa do voucher é da **operadora**, e os 3,60% de
+> `TAXA_VOUCHER` saíram de duas medições independentes (Alelo 3,6001% em 2.137
+> transações, VR 3,5991% em 10 dias), que é o teto do Decreto 12.712/2025.
+> **Três fontes dizendo a mesma coisa.**
+
+> **O QUE ISSO VALE:** no bloco de 14/12 seriam **+R$ 13,98** (débito +R$ 18,87,
+> crédito −R$ 4,89). Em dezembro, uns **R$ 420/mês**. É pouco, e é de graça.
+> **A previsão de 15/12 já foi enviada com a taxa de 14/12 e NÃO se reprocessa**
+> — a taxa nova vale **da previsão de 16/12 em diante**.
 
 #### TAXA DO SICREDI DE 27/10/2026 — superada pela de 14/12, fica a ponderação
 

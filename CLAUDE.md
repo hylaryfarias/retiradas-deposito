@@ -137,6 +137,47 @@ anterior** (ex.: 04-07/09 + 04-07/08). O segundo serve só para o voucher D+30.
 > `Sangria` — ou seja, fecharam de verdade. Era o sinal certo, só que eu li
 > como "estranho" em vez de "a loja fechou".
 
+> **A ISAIAS 02 - ALPHAVILLE SÓ ABRE NO ALMOÇO NA SEGUNDA — terceira loja com
+> calendário próprio, e eu levantei falso alarme em 15/12.** O Cloudfy de
+> segunda 14/12 trouxe a loja com **R$ 2.071,42 e venda só às 13h e 14h**,
+> contra R$ 8,6 a 17,6 mil nos três dias anteriores. Eu comparei com sexta,
+> sábado e domingo, estimei ~R$ 7,9 mil de venda faltando e levei a ela como
+> loja que parou de registrar.
+>
+> Ela respondeu com a pergunta certa — ***"mas o alphaville abre na segunda?
+> confere"*** — e puxou a loja sozinha de 14/11 a 14/12. **As cinco segundas
+> têm a mesma cara:**
+>
+> | Segunda | Cupons | Horas | Total |
+> |---|---:|---|---:|
+> | 16/11 | 59 | 15h | 2.522,66 |
+> | 23/11 | 74 | 12h–15h | 2.966,15 |
+> | 30/11 | 81 | 11h–14h | 2.947,02 |
+> | 07/12 | 59 | 12h–14h | 2.671,62 |
+> | **14/12** | **50** | **13h–14h** | **2.071,42** |
+> | *terça 08/12, para comparar* | *167* | *12h–23h* | *12.303,61* |
+> | *sexta 11/12, para comparar* | *188* | *00h · 12h–23h* | *13.847,92* |
+>
+> **O 14/12 é uma segunda normal** — a mais fraca das cinco (−25% da média das
+> outras quatro), mas o mesmo formato. **Nada falta. Não perguntar de novo.**
+>
+> **A LIÇÃO, que já estava escrita aqui desde 09/12 e eu não apliquei:** antes
+> de acusar o export, **conferir se aquele dia da semana é dia de funcionamento
+> daquela loja**. Eu não tinha nenhuma segunda daquela loja no disco e comparei
+> contra sexta/sábado/domingo assim mesmo — ou seja, **usei a régua errada em
+> vez de dizer que não tinha régua**. Quando faltar o mesmo dia da semana da
+> loja, o certo é **pedir a loja isolada**, que é o que ela fez e custa dois
+> cliques, e não derivar o buraco de um dia de semana diferente.
+>
+> São três lojas com horário próprio, e todas aparecem do mesmo jeito (loja
+> pequena ou ausente, sem ser problema de arquivo):
+>
+> | Loja | Regra | Desde |
+> |---|---|---|
+> | MAPOLI | não abre fim de semana nem feriado | 30/11 |
+> | BIGGS 13 | só até as 15h na terça | 09/12 |
+> | **ISAIAS 02 - ALPHAVILLE** | **na segunda só o almoço** | **15/12** |
+
 > **MAIS DUAS MIGRARAM: BIGGS 04 em 09/12 e BIGGS 02 em 10/12 — são SETE no
 > Teknisa.** O `Vendas-Realizadas-no-Perodo` de 09 a 11/12 traz as duas, e o
 > Cloudfy as perde exatamente nos mesmos dias:

@@ -3442,9 +3442,26 @@ vira conferência:
 | | | |
 |---|---:|---|
 | Repasse apurado | R$ 340.159,20 | do extrato |
-| − Retido de banco (~4,1%) | −R$ 13.946,53 | **estimado, ver abaixo** |
-| − Ajuste das lojas de 30 dias | −R$ 2.808,98 | ver abaixo |
-| **= Previsão de recebimento** | **R$ 323.403,69** | fora do total, é terça |
+| − Retido | −R$ 34.868,92 | **o do arquivo, por decisão dela** |
+| − China Z. Leste e Marmitas S. Amaro de 07 a 13/12 | −R$ 7.068,30 | caem em 06/01 |
+| + China Z. Leste de 16 a 22/11 | +R$ 4.259,32 | completa os 30 dias em 16/12 |
+| **= Previsão de recebimento** | **R$ 302.481,30** | fora do total, é terça |
+
+> **DECISÃO DELA, 15/12: O RETIDO VAI CHEIO — *"pode considerar os 30k de
+> retido. Semana passada foi isso tb"*.** Eu tinha montado a linha com **~4,1%
+> estimados** (R$ 13.946,53), argumentando que o desenho por loja era de iFood
+> Pago e que a regra dela de 02/12 manda tirar essa parte. Ela decidiu o
+> contrário, com a semana anterior na mão — **quem apura é ela**.
+>
+> Isso tira **R$ 20.922,39** da linha: de R$ 323.403,69 para **R$ 302.481,30**.
+>
+> E repare que `repasse − retido = R$ 305.290,28` é **exatamente o `A receber`
+> do extrato** — ou seja, usar o retido cheio é usar o número que o próprio
+> arquivo fecha, e o ajuste das duas lojas entra depois dele.
+>
+> **O que isso NÃO desfaz:** o `sem banco informado` continua sendo efeito de
+> o extrato ser anterior ao pagamento, e o quadro do portal de quarta continua
+> sendo o número que vale. Se ele vier diferente, é ele que manda.
 
 > **O AJUSTE DAS LOJAS DE 30 DIAS, com as duas pontas explícitas.** Sem o fator
 > no caminho, a regra de 03/12 (*"não mexer na cadeia, o fator já absorve"*)
@@ -3456,6 +3473,17 @@ vira conferência:
 > | − China Z. Leste e Marmitas S. Amaro de 07 a 13/12 (caem em 06/01) | −7.068,30 |
 > | + China Z. Leste de 16 a 22/11 (16/11 + 30 = **16/12**) | +4.259,32 |
 > | **= ajuste** | **−2.808,98** |
+>
+> **AS DUAS PONTAS SAEM EM LINHAS SEPARADAS NO TEXTO — pergunta dela, 15/12:
+> *"so 2808,98 das DUAS plataformas?"***. Eu tinha posto o líquido numa linha
+> só, rotulada *"Ajuste das lojas de 30 dias"*, e ela leu o R$ 2.808,98 como se
+> fosse o tamanho das duas lojas (que é R$ 7.068,30). **Líquido de duas pontas
+> não cabe numa linha só** — quem lê não tem como desfazer a conta.
+>
+> Para isso, **valor NEGATIVO em `--ifood-desconto` agora sai como crédito**,
+> com `+` no texto e `(+)` no console, em vez de um menos na frente de um
+> número negativo. Serve para qualquer ponta que **entra**: esta, e o
+> `SUBSÍDIO IFOOD` que já tinha aparecido em 21–27/09 e foi tratado na mão.
 >
 > O Marmitas não tem ponta de entrada porque ainda está no **buraco da
 > transição**: a primeira semana dele em 30 dias é 23–29/11, que credita em

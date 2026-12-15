@@ -1760,7 +1760,11 @@ def montar_texto(dias_usados, total, entrada, dia_previsto, notas=()):
                 rotulo, valor = linha[0], linha[1]
                 # valor com ~ no comando sai com ~ no texto: e estimativa
                 til = '~' if len(linha) > 2 and linha[2] else ''
-                partes.append(f'· {rotulo}: −{til}R$ {brl(valor)}')
+                # valor NEGATIVO e credito: ele soma, e o texto tem de dizer
+                # isso. Serve para a ponta que ENTRA (loja de 30 dias que
+                # completa o prazo hoje, subsidio do iFood).
+                sinal, mostrar = ('−', valor) if valor >= 0 else ('+', -valor)
+                partes.append(f'· {rotulo}: {sinal}{til}R$ {brl(mostrar)}')
         # na quarta o numero ja e o liquido que sobra; na segunda ainda e previa
         rotulo_sobra = ('Líquido de recebimento' if ja_no_total
                         else 'Previsão de recebimento')
@@ -2323,12 +2327,17 @@ def main():
         print(f'  {"= voucher " + rotulo_voucher:<28} {brl(bruto_voucher):>14} '
               f'{brl(entrada["taxa_voucher"] * 100)+"%":>7} {brl(entrada["voucher"]):>14}')
 
+    def _det(rotulo, valor):
+        # negativo e credito: aparece com (+) e valor positivo
+        marca = '(-)' if valor >= 0 else '(+)'
+        return f'    {marca} {rotulo:<22} {"":>14} {"":>7} {brl(abs(valor)):>14}'
+
     if entrada['ifood_previa'] is not None:
         print(f'  PREVIA iFood (NAO entra hoje)    {brl(entrada["ifood_bruto"] or 0):>10} '
               f'{brl(entrada["taxa_ifood"] * 100)+"%":>7} {brl(entrada["ifood_previa"]):>14}')
         for linha in (list(entrada.get('ifood_retidos') or [])
                       + list(entrada.get('ifood_descontos') or [])):
-            print(f'    (-) {linha[0]:<22} {"":>14} {"":>7} {brl(-linha[1]):>14}')
+            print(_det(linha[0], linha[1]))
         print(f'    semana {janela[0]:%d/%m} a {janela[1]:%d/%m}, '
               f'cai na quarta {entrada["data_repasse"]:%d/%m}')
     elif entrada['ifood'] is None:
@@ -2350,12 +2359,12 @@ def main():
             print(f'  {"= repasse iFood":<28} {"":>14} {"":>7} '
                   f'{brl(entrada["ifood_repasse_bruto"]):>14}')
         for linha in retidos:
-            print(f'    (-) {linha[0]:<22} {"":>14} {"":>7} {brl(-linha[1]):>14}')
+            print(_det(linha[0], linha[1]))
         if retidos and descontos:
             print(f'  {"= entra na conta":<28} {"":>14} {"":>7} '
                   f'{brl(entrada["ifood_na_conta"]):>14}')
         for desconto in descontos:
-            print(f'    (-) {desconto[0]:<22} {"":>14} {"":>7} {brl(-desconto[1]):>14}')
+            print(_det(desconto[0], desconto[1]))
         rotulo_total = ('= liquido do iFood (vai no total)' if retidos or descontos
                         else '= repasse iFood (vai no total)')
         print(f'  {rotulo_total:<28} {"":>14} {"":>7} {brl(entrada["ifood"]):>14}')

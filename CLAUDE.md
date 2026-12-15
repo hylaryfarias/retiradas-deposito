@@ -3466,9 +3466,22 @@ vira conferência:
 > outras 53 — ou seja, **o arquivo não separa o que cai na quarta do que cai em
 > 06/01**. Quem separa é esta conta.
 
-> **O RETIDO VEIO SEM BANCO DE NOVO — é o mesmo export ruim de 16–22/11, e por
-> isso ele é ESTIMATIVA aqui.** R$ 34.868,92, **10,25% do repasse**, e **as 13
-> lojas estão todas em `sem banco informado`**.
+> **O RETIDO VEIO SEM BANCO, E ISSO É NORMAL: *"o banco so vem depois que eles
+> pagam"* (ela, 15/12).** R$ 34.868,92, **10,25% do repasse**, e **as 13 lojas
+> estão todas em `sem banco informado`** — porque o repasse é amanhã e o
+> arquivo traz `Pago deste repasse 0,00` em **todas as 55 lojas**.
+>
+> **ISSO DESFAZ O QUE EU TINHA ESCRITO AQUI HÁ POUCO** (*"é o mesmo export ruim
+> de 16–22/11"*) **e relê o caso de novembro.** Lá o primeiro export saiu em
+> **24/11, véspera** do repasse, e o segundo em **25/11, no dia** — então a
+> diferença entre os dois não era arquivo quebrado, era **antes × depois do
+> pagamento**. A instituição só é escrita quando a retenção é efetivada.
+>
+> **A REGRA DE LEITURA QUE FICA:** `sem banco informado` **num extrato tirado
+> antes do repasse não é defeito e não justifica pedir o arquivo de novo** —
+> ele vai voltar igual. O arquivo com os bancos nomeados é o de **depois** do
+> crédito. Pedir o repuxe só continua valendo quando o extrato é **posterior ao
+> pagamento** e mesmo assim vem sem banco.
 >
 > A conferência interna **passa** (`repasse − apurado = 34.868,92` = a soma da
 > aba `Retido por banco`), mas o **desenho** é o da ZOOP, não o de banco: cada
@@ -3483,16 +3496,19 @@ vira conferência:
 > | Biggs - Marmitas - Zona Norte | 1.203,90 | 640,53 | 53,2% |
 > | … mais 10 lojas | | | 33,9% a 51,5% |
 >
-> **Então isto é o iFood Pago, que sai por decisão dela (02/12), e o retido de
-> banco provavelmente nem está no arquivo.** Por isso a linha do texto foi
-> **~4,1% estimados**, com nota de rodapé. **Pedir o export de novo antes do
-> texto de quarta** — foi exatamente o que resolveu em 25/11, quando o segundo
-> export nomeou ZOOP, Santander e Safra.
+> **O desenho continua dizendo que a maior parte é iFood Pago**, que sai por
+> decisão dela (02/12) — e **só 13 lojas têm retenção**, quando o Santander
+> sozinho costuma pegar 19. Ou seja, o retido de banco deste arquivo está
+> incompleto, o que é a mesma coisa que ela disse por outro caminho: ele ainda
+> não foi efetivado. Por isso a linha do texto foi **~4,1% estimados**.
 >
-> **A conferência que vale continua sendo a de 25/11** (`repasse − apurado` × a
-> aba `Retido por banco`), mas ela **não pega este caso**: os dois batem porque
-> o arquivo é consistente consigo mesmo. **O que pega é o `sem banco informado`
-> somado ao desenho por loja.**
+> **O número real sai do quadro do portal na quarta**, como sempre, e o extrato
+> com os bancos nomeados pode ser pedido **depois do crédito** — aí ele mede o
+> ponto da série em vez de servir para o texto.
+>
+> **A conferência de 25/11** (`repasse − apurado` × a aba `Retido por banco`)
+> **passa aqui**, e agora dá para dizer por quê: ela testa se o arquivo é
+> consistente consigo mesmo, não se a retenção já foi aplicada.
 
 > **A ANTECIPAÇÃO ESTÁ DENTRO DO REPASSE** — `repasse − retido = 305.290,28` é
 > exatamente o `A receber`, e o `ANTICIPATION_FEE` de −R$ 2.313,17 vem marcado

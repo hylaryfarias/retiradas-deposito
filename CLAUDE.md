@@ -3645,8 +3645,8 @@ foi para a prévia de ontem**:
 >
 > Ela veio em **1,001% do repasse**, a mais alta da série (0,865 · 0,702 ·
 > 0,863 · 0,879 · 0,560 · 0,799 · 0,613 · 0,345 · **1,001%**). A média de nove
-> sobe de 0,77% para **0,75%**... na verdade **0,74%**; vale a regra de sempre,
-> **a média absorve o ponto e o estimador não muda**.
+> fica em **0,74%**; vale a regra de sempre, **a média absorve o ponto e o
+> estimador não muda**.
 
 > **O "88" NÃO É LOJA DE 30 DIAS — e isso é para não perguntar de novo.** Ela
 > escreveu *"dai o china e o 88 la vc tira ta"*, e eu fui conferir antes de

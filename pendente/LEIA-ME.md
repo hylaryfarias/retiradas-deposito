@@ -13,7 +13,14 @@ que mora aqui.
 
 | Arquivo | O que e | Vai na rodada de |
 |---|---|---|
-| `outro_2026-12-15_madrugada.xlsx` | 00h-02h de 15/12, R$ 9.917,59, do export de 13 a 15/12 | **15/12**, SE o export daquele dia nao cobrir |
+| `outro_2026-12-16_madrugada.xlsx` | 00h-02h de 16/12, R$ 15.927,26, do export de 14 a 16/12 | **16/12**, SE o export daquele dia nao cobrir |
+
+> **O de 15/12 (R$ 9.917,59) NAO foi usado e foi apagado, pelo mesmo motivo do
+> de 14/12:** o export de 16/12 veio de **14/12 10h a 16/12 02h**, entao o
+> 15/12 saiu com `horas 00h-23h` -- completo, com a madrugada dentro. Somar o
+> rabicho teria contado aquelas horas duas vezes. **Dois exports seguidos
+> vieram sobrepostos**, mas isso nao vira regra: a conferencia continua sendo
+> a faixa de horas, nao a expectativa.
 
 > **ATENCAO -- O EXPORT PODE VIR SOBREPOSTO, E AI O RABICHO NAO ENTRA (15/12).**
 > O export de 15/12 veio de **13/12 14h a 15/12 02h**, ou seja ele ja trazia o

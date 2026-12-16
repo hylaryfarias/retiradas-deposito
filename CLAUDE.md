@@ -3583,6 +3583,101 @@ vira conferência:
 > cresce a cada loja que migra. **Medir quando sobrar tempo**, não mexer em
 > nada antes.
 
+#### A semana 07–13/12 FECHOU: o retido de banco era 3,76%, e os outros R$ 22 mil eram iFood Pago (16/12)
+
+O quadro do portal chegou na quarta, no dia do crédito, e **desfaz o número que
+foi para a prévia de ontem**:
+
+| | | |
+|---|---:|---|
+| Repasse total | R$ 340.159,20 | **igual ao extrato de ontem, ao centavo** |
+| − Retido | −R$ 12.780,59 | **3,76%**; R$ 10.920,50 Santander + R$ 1.860,09 Safra |
+| = Base bruta a receber | R$ 327.378,61 | |
+| − Antecipação automática | −R$ 3.404,44 | **1,001% do repasse**, debitada à parte |
+| **= Valor líquido a receber** | **R$ 323.974,17** | R$ 219.304,03 já caiu, R$ 104.670,14 a receber |
+| *(a antecipação dentro do repasse)* | *R$ 2.313,17* | não se desconta |
+| *(desconto por exclusividade, dentro)* | *R$ 913,50* | não se soma |
+
+**A cadeia que foi para o texto:**
+
+| | | |
+|---|---:|---|
+| Repasse | R$ 340.159,20 | |
+| − Retido Santander + Safra | −R$ 12.780,59 | |
+| − Antecipação automática | −R$ 3.404,44 | |
+| − China Z. Leste e Marmitas S. Amaro de 07 a 13/12 | −R$ 7.068,30 | caem em 06/01 |
+| + China Z. Leste de 16 a 22/11 | +R$ 4.259,32 | completou os 30 dias em 16/12 |
+| **= Líquido de recebimento** | **R$ 321.165,19** | entrou no total de 16/12 |
+
+> **A PRÉVIA DE ONTEM SAIU R$ 18.683,89 BAIXA (−5,8%), e a causa tem nome.** Eu
+> montei a linha com ~4,1% estimados (R$ 13.946,53), ela mandou usar o retido
+> cheio do arquivo (R$ 34.868,92), e o quadro diz **R$ 12.780,59**. Ou seja,
+> **os 4,1% erraram por R$ 1.165,94 e o retido cheio errou por R$ 22.088,33.**
+>
+> **E os R$ 22.088,33 são exatamente o iFood Pago**, que pela regra dela de
+> 02/12 sai da linha. Não é número errado do arquivo — é o retido **cheio**,
+> com o iFood Pago somado por cima do de banco.
+>
+> **A regra de leitura, agora completa e verificável dentro do próprio arquivo:**
+>
+> | | |
+> |---|---|
+> | `repasse − apurado no período` | o retido **CHEIO** (banco + iFood Pago) |
+> | soma da aba `Retido por banco` | só o de **BANCO** |
+> | a diferença entre os dois | **o iFood Pago** |
+>
+> Aqui: 340.159,20 − 305.290,28 = 34.868,92 de cheio, contra 12.780,59 de banco
+> — e a diferença de R$ 22.088,33 é o iFood Pago. **Isso corrige o que ficou
+> escrito em 25/11**, onde eu tratei a divergência entre os dois como "a coluna
+> `Retido` veio incompleta, pedir o export de novo". Às vezes é isso; mas
+> quando a aba de banco traz instituição nomeada e o `apurado` traz mais,
+> **a diferença é iFood Pago e o arquivo está certo**.
+>
+> **O QUE FICA PARA A PRÓXIMA QUARTA: os ~4,1% são a melhor linha de prévia que
+> existe**, e o retido do extrato pré-pagamento **não** serve para o texto —
+> ele é o cheio. Quando os dois discordarem, é o de banco que entra.
+
+> **A ANTECIPAÇÃO ESTAVA FORA DESTA VEZ, e a conferência de sempre resolveu.**
+> `repasse − retido = 327.378,61` **não** bate com o `a receber` de
+> R$ 323.974,17 — a diferença é exatamente a automática de R$ 3.404,44. Pela
+> regra: **não fechou, então a automática está fora e se desconta.** É a sexta
+> leitura dessa linha, e é a terceira forma diferente em três semanas.
+>
+> Ela veio em **1,001% do repasse**, a mais alta da série (0,865 · 0,702 ·
+> 0,863 · 0,879 · 0,560 · 0,799 · 0,613 · 0,345 · **1,001%**). A média de nove
+> sobe de 0,77% para **0,75%**... na verdade **0,74%**; vale a regra de sempre,
+> **a média absorve o ponto e o estimador não muda**.
+
+> **O "88" NÃO É LOJA DE 30 DIAS — e isso é para não perguntar de novo.** Ela
+> escreveu *"dai o china e o 88 la vc tira ta"*, e eu fui conferir antes de
+> aplicar. **As quatro Biggs 88 (Lanches, Pizza, Marmitas e Refeições, todas
+> Biggs 10) receberam normalmente** nesta semana:
+>
+> | Loja | Repasse | Pago | A receber |
+> |---|---:|---:|---:|
+> | Lanches Biggs 88 | 6.014,59 | 5.930,99 | **0,00** |
+> | Pizza Biggs 88 | 3.373,00 | 3.326,12 | **0,00** |
+> | Refeições Biggs 88 | 648,53 | 639,51 | **0,00** |
+> | Marmitas Biggs 88 | 420,84 | 414,99 | **0,00** |
+>
+> As que estão com `Pago 0,00` e `A receber` cheio são a **China Zona Leste**
+> (R$ 3.519,21) e a **Marmitas Santo Amaro** (R$ 3.549,09) — o par de sempre.
+> Perguntei e ela confirmou: ***"é a marmitas santo amaro mesmo"***. Tirar as
+> 88 teria tirado **R$ 10.456,96 que caíram na conta**.
+>
+> **A LIÇÃO: `Pago` × `A receber` identifica a loja diferida, o nome não.** A
+> Marmitas Santo Amaro é a **Biggs 11** e as 88 são a **Biggs 10** — dois
+> números perto um do outro, e no apelido isso se mistura. Antes de tirar loja
+> da linha, **olhar as duas colunas**, que resolvem em um segundo.
+
+**As réguas, com o ponto novo:**
+
+| Fator | Série | Média |
+|---|---|---:|
+| Retido de **banco** / repasse | … 4,23% · 4,68% · **3,76%** | faixa de 3,76% a 4,68%, **~4,1% segue valendo** |
+| Antecipação automática / repasse | … 0,613% · 0,345% · **1,001%** | **0,74%** |
+| iFood Pago / repasse | 12,66% · 12,12% · **6,49%** | oscila muito, e sai da linha por decisão dela |
+
 #### O empréstimo do iFood
 
 Separado do retido: é empréstimo do **próprio iFood**, abatido do crédito. Na

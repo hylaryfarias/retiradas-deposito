@@ -1154,6 +1154,19 @@ liquida** antes de mapear.
 > de 26/11, sem perguntar. **Avisei a ela no chat e pedi correção se
 > liquidarem diferente.**
 
+> **E `VOUCHER MASTER` → `TEF - VOUCHER`, mapeado em 17/12 — com a ordem das
+> palavras INVERTIDA.** R$ 192,97 em três vendas da **BIGGS 04 - WINSTON**,
+> caixa 001, entre 21h35 e 21h58 de 17/12 — tem cara de um operador estreando
+> um botão novo. Mesma família e mesma regra de 26/11, então entrou sem
+> perguntar. **Avisei a ela no chat.**
+>
+> **O que isso ensina sobre o rótulo: o PDV não é consistente na ordem.** São
+> `VISA VOUCHER` e `ELO VOUCHER` de um lado e `VOUCHER MASTER` do outro, a
+> mesma coisa escrita de dois jeitos. Ou seja, **não dá para derivar a chave
+> da bandeira** com uma regra do tipo "`<bandeira> VOUCHER`" — cada grafia
+> nova tem de entrar na mão, e o aviso de forma nova é o que as pega. Foi ele
+> que pegou esta.
+
 > **`GOOD CARD` → `TEF - VOUCHER`, mapeado em 03/12.** Apareceu pela primeira
 > vez em 02/12, R$ 131,20, e **não existe em nenhum arquivo anterior** — nem
 > nos exports de tipo de recebimento, nem no relatório geral de 18/11 a 01/12.

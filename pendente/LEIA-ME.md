@@ -13,17 +13,19 @@ que mora aqui.
 
 | Arquivo | O que e | Vai na rodada de |
 |---|---|---|
-| `outro_2026-12-17_madrugada.xlsx` | 00h-01h de 17/12, R$ 13.231,69, do export de 15 a 17/12 | **17/12**, SE o export daquele dia nao cobrir |
+| `outro_2026-12-18_madrugada.xlsx` | 00h-02h de 18/12, R$ 16.424,01, do export de 15 a 18/12 | **18/12**, SE o export daquele dia nao cobrir |
 
-> **O de 16/12 (R$ 15.927,26) NAO foi usado e foi apagado -- TERCEIRO export
-> sobreposto seguido.** O de 17/12 veio de **15/12 10h a 17/12 01h**, entao o
-> 16/12 saiu com `horas 00h-23h`, completo. Somar o rabicho teria contado
-> aquelas horas duas vezes.
+> **O de 17/12 (R$ 13.231,69) NAO foi usado e foi apagado -- QUARTO export
+> sobreposto seguido.** O de 18/12 veio de **15/12 10h a 18/12 02h** (quatro
+> dias), entao o 17/12 saiu com `horas 00h-23h`, completo.
 >
-> **Tres vezes seguidas, e mesmo assim nao vira regra.** A tentacao agora e
-> parar de guardar o rabicho -- e e justamente ai que o dia que vier cortado as
+> **Quatro vezes seguidas, e continua sem virar regra.** A tentacao de parar de
+> guardar cresce a cada dia -- e e justamente ai que o dia que vier cortado as
 > 05h sai ~R$ 15 mil curto, calado. **Guardar sempre, conferir a faixa de horas
 > sempre, apagar quando nao entrar.** Custa dez segundos.
+
+> **O de 16/12 (R$ 15.927,26) NAO foi usado e foi apagado:** o export de 17/12
+> veio de **15/12 10h a 17/12 01h**, entao o 16/12 saiu com `horas 00h-23h`.
 
 > **O de 15/12 (R$ 9.917,59) NAO foi usado e foi apagado, pelo mesmo motivo do
 > de 14/12:** o export de 16/12 veio de **14/12 10h a 16/12 02h**, entao o

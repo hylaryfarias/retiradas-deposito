@@ -831,6 +831,11 @@ FORMAS_OUTRO_SISTEMA = {
     # e a dos vales. Avisado a ela, pedindo correcao se liquidarem diferente.
     'VISA VOUCHER':        'TEF - VOUCHER',
     'ELO VOUCHER':         'TEF - VOUCHER',
+    # O mesmo caso em 17/12 (R$ 192,97), so que com a ordem das palavras
+    # INVERTIDA: 'VOUCHER MASTER' em vez de 'MASTER VOUCHER'. O PDV nao e
+    # consistente no rotulo, entao nao da para derivar a chave da bandeira --
+    # cada grafia nova tem de entrar na mao.
+    'VOUCHER MASTER':      'TEF - VOUCHER',
     'DELIVERY DIRETO':     'DELIVERY DIRETO',   # ver FORMAS_CONHECIDAS
     'TICKET REFEICAO':     'TEF - TICKET',
     'TICKET ALIMENTACAO':  'TEF - TICKET',

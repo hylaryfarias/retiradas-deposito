@@ -13,16 +13,20 @@ que mora aqui.
 
 | Arquivo | O que e | Vai na rodada de |
 |---|---|---|
-| `outro_2026-12-18_madrugada.xlsx` | 00h-02h de 18/12, R$ 16.424,01, do export de 15 a 18/12 | **18/12**, SE o export daquele dia nao cobrir |
+| `outro_2026-12-21_madrugada.xlsx` | 00h-04h de 21/12, R$ 25.336,09, do export de 17 a 21/12 | **21/12**, SE o export daquele dia nao cobrir |
 
-> **O de 17/12 (R$ 13.231,69) NAO foi usado e foi apagado -- QUARTO export
-> sobreposto seguido.** O de 18/12 veio de **15/12 10h a 18/12 02h** (quatro
-> dias), entao o 17/12 saiu com `horas 00h-23h`, completo.
+> **O de 18/12 (R$ 16.424,01) NAO foi usado e foi apagado -- QUINTO export
+> sobreposto seguido.** O de 21/12 veio de **17/12 10h a 21/12 04h** (cinco
+> dias), entao 18, 19 e 20/12 sairam todos com `horas 00h-23h`.
 >
-> **Quatro vezes seguidas, e continua sem virar regra.** A tentacao de parar de
+> **Cinco vezes seguidas, e continua sem virar regra.** A tentacao de parar de
 > guardar cresce a cada dia -- e e justamente ai que o dia que vier cortado as
-> 05h sai ~R$ 15 mil curto, calado. **Guardar sempre, conferir a faixa de horas
+> 05h sai ~R$ 16 mil curto, calado. **Guardar sempre, conferir a faixa de horas
 > sempre, apagar quando nao entrar.** Custa dez segundos.
+>
+> **E o rabicho de 21/12 vai ate as 04h, nao as 02h** como os anteriores. A
+> faixa de horas do export varia; e mais uma razao para ler o que o parser
+> imprime em vez de supor.
 
 > **O de 16/12 (R$ 15.927,26) NAO foi usado e foi apagado:** o export de 17/12
 > veio de **15/12 10h a 17/12 01h**, entao o 16/12 saiu com `horas 00h-23h`.

@@ -1693,7 +1693,6 @@ resposta, e o fechamento (soma dos dias) conferido.
 > |---|---|
 > | **terça** | a prévia do iFood — relatório de pedidos da semana seg–dom |
 > | **quarta** | o repasse real — quadro do portal e/ou extrato financeiro |
-> | **segunda** | iKI e TAON da semana |
 > | **dia 16** | os três `CONSUMO COLABORADORES` do ciclo 16→15 |
 > | qualquer dia | o export do PDV novo da BIGG'S 07 |
 >
@@ -4237,25 +4236,33 @@ em padrão BR e vencimento `dd/mm/aaaa`.
 > `vendas_a_prazo_pagos.csv`, nada de listar o que está em aberto, nada de
 > perguntar status.
 
-> **iKI e TAON são SEMANAIS, e ela tira o valor na SEGUNDA.**
-> Decisão dela, 13/10. **Cobrar os dois valores toda segunda** para entrar na
-> programação da semana — é tarefa recorrente minha, não dela lembrar.
+> **NÃO PEDIR MAIS iKI E TAON — decisão dela, 21/12: *"nao precisa me pedir
+> iki e taon mais ok"*.** Isso **desfaz a decisão de 13/10**, que me punha para
+> cobrar os dois valores toda segunda. A cobrança semanal acabou: **não pedir,
+> não lembrar, não listar como peça faltando** e não segurar o texto por causa
+> deles.
+>
+> **O que NÃO mudou:** quando ela mandar título de iKI ou de TAON, ele entra na
+> tabela como qualquer outro. Os dados dos dois continuam aqui para quando isso
+> acontecer:
 >
 > | Cliente | CNPJ | Loja | Forma |
 > |---|---|---|---|
 > | IKI PRODUTOS ALIMENTICIOS LTDA | 51.757.765/0001-01 | BIGGS 07 | Pix |
 > | TAON DELIVERY TECNOLOGIA LTDA | 33.292.501/0001-48 | TODAS | Pix |
 >
-> A planilha dela já traz as semanas futuras **zeradas** (consumo que ainda não
-> fechou) — essas não entram, pela regra da linha zerada. O recebimento cai na
-> **sexta seguinte ao fim do consumo** (consumo 05–11/10 → Pix em 16/10).
-
-> **SEMANA SEM CONSUMO É RESPOSTA, NÃO PENDÊNCIA — 15/12: *"nao teve iki e
-> taon"*.** Os dois podem simplesmente não ter consumo numa semana, e aí não
-> existe título para lançar. **Quando ela disser isso, a cobrança daquela
-> semana está encerrada** — não insistir, não deixar como peça faltando e não
-> segurar o texto por causa deles. A cobrança volta na segunda seguinte, como
-> sempre.
+> O consumo é semanal e o recebimento cai na **sexta seguinte ao fim do
+> consumo** (consumo 05–11/10 → Pix em 16/10). A planilha dela traz as semanas
+> futuras **zeradas**, e essas não entram, pela regra da linha zerada.
+>
+> **E isso explica o a prazo que vinha "acima da programação".** Em 07, 08, 11
+> e 18/12 entrou a prazo sem nada previsto, e em 11/12 sobraram R$ 895,68 que
+> eu atribuí à TAON não cobrada. Com a cobrança encerrada, **a tabela passa a
+> ser só o que ela manda** — a prazo chegando sem previsão deixa de ser sinal
+> de peça faltando e vira o normal. Não levantar isso de novo.
+>
+> O histórico da regra antiga: ela era decisão dela de 13/10, e em 15/12 ela já
+> tinha respondido *"nao teve iki e taon"* para uma semana sem consumo.
 
 > **A DATA DA SEXTA É A PROGRAMAÇÃO, NÃO A CERTEZA.** Em 10/11 ela cortou o
 > título da iKI que eu tinha lançado para 19/11: *"iki ja pagou hoje, nao

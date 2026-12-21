@@ -5811,6 +5811,101 @@ em 08/12. A série de razão é 1,77 (19/11) · 1,51 (04/12) · **0,99 (07/12)**
 > Evento Carrinho, do Royalties de 10/11 e do estorno de fornecedores de 04/12.
 
 
+### O 18/12 (21/12): O VOUCHER NÃO CABE EM UM DIA — e isso deixou de ser hipótese
+
+Fechamento de sexta 18/12: previsto R$ 175.727,97 × realizado R$ 196.373,43,
+**+11,75%**. Tirando os R$ 224,00 de receita não operacional, **+11,62%**.
+
+| Forma | Previsto | Realizado | |
+|---|---:|---:|---:|
+| Crédito | 60.796,23 | 62.425,64 | +2,68% |
+| Débito | 69.509,40 | 68.790,53 | −1,03% |
+| **soma do cartão** | **130.305,63** | **131.216,17** | **−0,69%** |
+| Pix | 30.374,77 | 42.725,88 | **+40,66%** |
+| **Voucher** | **15.047,58** | **22.085,01** | **+46,77%** |
+| A prazo | — | 122,37 | |
+| Receita não operacional | — | 224,00 | |
+
+**O cartão somado: 18º dia dentro da faixa** (−0,69%), e no acumulado
+**R$ 2.798.568,00 previstos × R$ 2.790.626,70 realizados, +0,28%**. Dezessete
+dos dezoito dias ficam dentro de 2,9%, e o único fora continua sendo a véspera
+de feriado (19/11).
+
+**O VOUCHER, agora com QUATRO dias sob o modelo de hoje** (taxa 3,60% + perna
+do vale do iFood):
+
+| Dia | | Previsto | Realizado | Razão |
+|---|---|---:|---:|---:|
+| 07/12 | seg | 24.521,58 | 24.181,94 | **0,986×** |
+| 08/12 | ter | 5.459,69 | 7.441,11 | 1,363× |
+| 11/12 | sex | 15.687,85 | 20.993,06 | 1,338× |
+| **18/12** | **sex** | **15.047,58** | **22.085,01** | **1,468×** |
+| **SOMA** | | **60.716,70** | **74.701,12** | **1,230×** |
+
+**O modelo está 18,7% curto no acumulado dos quatro dias.** Já não é um dia
+fora da curva: é viés de um lado só.
+
+> **O FATO DURO, e ele NÃO é ajuste circular: R$ 22.085,01 não cabe em um dia
+> de venda.** O 18/12 é perna única (03/12 + 15 = 18/12, sexta útil), e o maior
+> dia de vale desde 01/11 — maquininha **mais** a perna do iFood, já líquido de
+> 3,60% — é **R$ 18.017,56** (06/11). O 03/12 vale R$ 15.047,58.
+>
+> | | |
+> |---|---:|
+> | maior dia possível desde 01/11 | R$ 18.017,56 |
+> | **realizado em 18/12** | **R$ 22.085,01** |
+>
+> Ou seja: **mais de um dia de venda caiu em 18/12, necessariamente.** Isso vale
+> sem escolher lag nenhum, sem varrer combinação e sem mexer em taxa — é
+> aritmética sobre o teto da série. A janela de liquidação está errada, não só
+> o tamanho.
+
+> **E A CULPA NÃO É DO CADERNO: o 03/12 está completo.** A fatia do vale
+> naquele dia foi **5,57% da venda bruta**, acima da mediana de dezembro
+> (~4,2%) e na faixa alta do mês. Se o caderno estivesse perdendo vale, o dia
+> apareceria pequeno — apareceu grande. **Não procurar loja faltando.**
+
+> **A CONTA QUE ESTREITA A SUSPEITA.** Alelo e VR são **~63% do vale** e estão
+> **provados** em D+15 útil a 3,60% (2.137 transações + 10 dias de corte, 07/12).
+> Se esses 63% estão certos, o resto tem de entregar:
+>
+> | Dia | Razão | O que os ~37% teriam de pagar |
+> |---|---:|---:|
+> | 08/12 | 1,363× | 1,98× a própria fatia |
+> | 11/12 | 1,338× | 1,91× |
+> | 18/12 | 1,468× | **2,27×** |
+> | acumulado | 1,230× | 1,62× |
+>
+> **Ticket e Sodexo/Pluxee pagando ~2× a própria fatia todo dia só fecha se
+> elas liquidarem em LOTE de vários dias.** E aqui tem um detalhe que corta
+> uma hipótese: se fosse lote semanal, haveria dias **baixos** (só Alelo + VR,
+> ou seja ~0,63×) alternando com dias altos. **Não há nenhum dia baixo nos
+> quatro** — o excedente aparece em todos. Então ou elas pagam em lote curto e
+> rolante (2 a 3 dias), ou **há na linha `Voucher` do fechamento dinheiro que
+> não é vale de maquininha**.
+
+> **O QUE RESOLVE, e é de graça: os fechamentos que FALTAM.** O que destravou o
+> voucher em novembro foi a janela de **13 dias contíguos** — somar o acumulado
+> mata o ruído de um dia que nenhuma varredura de lag resolve. Hoje dezembro
+> tem buracos: só 04, 07, 08, 11 e 18/12. **Pedir 09, 10, 14, 15, 16 e 17/12**,
+> e com isso 07 a 18/12 fica contíguo em dia útil. Aí o teste é direto: o
+> acumulado do realizado tem de bater com o acumulado do vale vendido na janela
+> correspondente, e o lag sai do dado em vez de ser escolhido.
+>
+> **NÃO pedir extrato de operadora** — decisão dela em 07/12 (*"da mto trabalho
+> puxar todas da vr"*), e Alelo e VR já deram taxa e prazo.
+
+**O PIX: 14 × 4 PARA O D+0.** O modelo de hoje (Pix de 17/12, R$ 30.841,61)
+errou **+40,66%**; o Pix vendido no próprio 18/12 é **R$ 43.869,58** e erra
+**−2,61%**. É o terceiro maior erro do modelo de hoje na série, e de novo num
+dia de salto — o Pix pulou 42% de quinta para sexta. Continua desligado pela
+decisão dela de 30/09.
+
+> **O A PRAZO VEIO R$ 122,37 SEM NADA PREVISTO** — quarto dia assim. Pela regra
+> dela de 19/10 cobrança não é assunto meu, e o valor é pequeno; fica anotado
+> junto com os de 07, 08 e 11/12.
+
+
 # Retiradas para depósito (sangria)
 
 Ela exporta o `Relatriodesangriassuprimentos_*.xlsx` do PDV quando precisa

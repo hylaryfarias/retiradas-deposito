@@ -6240,9 +6240,28 @@ mexe neles**. Eles medem o nível puro:
 
 **Não é a taxa.** Com taxa zero o modelo ainda ficaria ~9,6% abaixo do bruto
 vendido — chega mais dinheiro do que o caderno tem nas fontes apontadas.
-Candidatos: a **Ticket e a Sodexo/Pluxee** (~37% do vale, nunca medidas)
-pagando sobre uma base maior, ou vale que o caderno não enxerga. **Não caçar
-por varredura** — é o que vem errando desde novembro.
+**Não caçar por varredura** — é o que vem errando desde novembro.
+
+> **E NÃO É "OPERADORA QUE FICOU DE FORA" — correção dela, 21/12.** Eu escrevi
+> aqui, várias vezes desde 07/12, que *"a Ticket e a Sodexo/Pluxee (~37% do
+> vale, nunca medidas)"* eram a suspeita. Ela cortou: ***"como assim nunca
+> medidas? vc nao ta considerando essas vendas? o parametro é exatamente o
+> mesmo, taxa 3,60%, recebimento em 15 dias"***.
+>
+> **Ela está certa, e a frase era ambígua do jeito errado.** O caderno soma
+> `VOUCHER` + `TEF - VOUCHER` + `TEF - TICKET`, que é **o vale inteiro, sem
+> separar operadora** — conferido no caderno de dezembro, onde não existe
+> nenhuma outra forma com cara de vale, e nas 12 formas do Teknisa que caem
+> em `TEF - VOUCHER` (ALELO, VR, TICKET, PLUXEE, GOOD CARD, VISA/ELO/MASTER
+> VOUCHER…). **Nenhuma venda de vale está de fora.** O que nunca foi medido é
+> a **liquidação** — extrato com data da venda ao lado da data do crédito —, e
+> disso eu só tenho Alelo e VR.
+>
+> **E isso FECHA a hipótese em vez de deixá-la aberta:** se as quatro têm o
+> mesmo parâmetro, como ela afirma, então prazo de operadora não explica o
+> resíduo de nível. O que sobra como candidato é vale que **o caderno não
+> enxerga** — e o maior deles já tem nome e já foi ligado, que é o vale gasto
+> dentro do iFood. **Não voltar a escrever "nunca medidas".**
 
 #### Os dois juntos
 
@@ -6263,6 +6282,62 @@ por varredura** — é o que vem errando desde novembro.
 > o melhor k cai para 1,19 e o erro só vai de 34,9% para 22,9%. **Um dia
 > abaixo do modelo desmonta a ideia de "é só somar mais"** — e é exatamente
 > por isso que a janela fechada valia mais que mais um dia solto.
+
+#### O QUE ENTROU NO SCRIPT (21/12)
+
+Pedido dela, depois de ver o estudo: ***"quero que ajuste o voucher por
+enquanto. Os demais eu vou vendo conforme os dias. Esse é o maior furo quando
+a gente olha o dia a dia de previsao, mesmo que o dinheiro esteja em outro
+dia. Eu preciso saber que naquele dia vai cair x e cair"***.
+
+Duas constantes no topo do `gerar_relatorio.py`, ao lado do `VOUCHER_CORTE`:
+
+```python
+VOUCHER_ANTECIPA = 0.20   # beta: a fatia que vai para o dia util ANTERIOR
+VOUCHER_CALIBRA  = 1.07   # k: a calibracao de nivel, medida na janela fechada
+```
+
+| O que mudou | Onde |
+|---|---|
+| `util_anterior()` | o espelho do `proximo_util()` |
+| `pesos_do_voucher()` | devolve `{dia de venda: peso}` em vez de só a lista |
+| `vendas_do_voucher()` | virou as chaves disso — mesma assinatura, nada quebra |
+| a soma do caderno e a perna do iFood | passam a ser **ponderadas** |
+| `calcular_entrada()` | aplica o `k` **uma vez**, no fim |
+| `--voucher-antecipa` · `--voucher-calibra` | mexer sem editar o arquivo; `0` e `1` voltam ao modelo de ontem |
+
+O `--voucher-espelho` **desliga os dois** — ele é o modelo antigo inteiro e
+não faz sentido calibrar um modelo que já foi substituído.
+
+**O console mostra a conta aberta**, para ninguém ter de adivinhar:
+
+```
+voucher D+30/D+15 do historico: 04/12/2026 (80%), 05/12/2026 (80%), 06/12/2026
+  ...
+    calibracao de nivel                x 1,07   (de 30.972,54 para 33.140,62)
+```
+
+**Conferido replicando os 11 dias medidos**, com o caderno e a perna reais:
+
+| | Antes | **Agora** |
+|---|---:|---:|
+| Erro médio por dia | 28,6% | **8,8%** |
+| Pior dia | 77,2% | **27,4%** |
+| Acumulado (R$ 189 mil) | +17,0% | **+0,08%** |
+
+E a rodada completa de um dia real muda **só a linha do voucher** — crédito,
+débito, Pix, arrasto, iFood e a prazo saem idênticos com e sem as flags.
+
+> **VALE DA PREVISÃO DE 22/12 EM DIANTE. Nada foi reprocessado para trás.** O
+> `historico_previsao.csv` guarda o que foi mandado, e reescrever invalidaria
+> as 23 medições de previsto × realizado — é a mesma regra de 14/12 sobre o
+> caderno de 01 a 10/12.
+
+> **QUANDO MEXER DE NOVO, e só então:** quando houver mais uma janela
+> **fechada** de dias úteis contíguos (não dia solto), refazer as duas
+> varreduras e **somar o ponto à medição, sem trocar o estimador** — a regra
+> de sempre. O β tem mecanismo e tende a ficar; o **k é o primeiro a sair** se
+> o resíduo de nível ganhar explicação, porque ele existe só enquanto não tem.
 
 #### O resto do que os cinco fechamentos mostraram
 

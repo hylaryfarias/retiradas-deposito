@@ -1217,6 +1217,13 @@ def proximo_util(data):
     return data
 
 
+def util_anterior(data):
+    """O dia util imediatamente ANTES de `data` (ou ela mesma, se for util)."""
+    while dia_parado(data):
+        data -= datetime.timedelta(days=1)
+    return data
+
+
 # ---------------------------------------------------------------------------
 # O VOUCHER: DE D+30 PARA D+15, COM DATA DE CORTE
 #
@@ -1262,6 +1269,55 @@ VOUCHER_PRAZO = 30
 VOUCHER_PRAZO_NOVO = 15
 VOUCHER_CORTE = datetime.date(2026, 10, 19)
 
+# A VESPERA DE DIA PARADO ANTECIPA (21/12) -- pedido dela: *"quero que ajuste o
+# voucher por enquanto. [...] Esse e o maior furo quando a gente olha o dia a
+# dia de previsao, mesmo que o dinheiro esteja em outro dia. Eu preciso saber
+# que naquele dia vai cair x e cair"*.
+#
+# Com a janela 07 a 18/12 fechada inteira (nove dias uteis medidos), o erro do
+# voucher se separa em dois:
+#
+#   1. DISTRIBUICAO. Parte do vale cujo D+15 cai em sabado, domingo ou feriado
+#      e paga no dia util ANTERIOR, nao no seguinte. O mecanismo ja estava
+#      escrito aqui em 23/11 (*"a sexta e o dia que vaza, e a segunda e onde
+#      ele deveria estar"*) -- veio antes do dado que o confirma, entao nao e
+#      ajuste circular. Em 23/11 testei antecipar TUDO (beta = 1, erra 82,8%) e
+#      so o sabado; o parcial nunca tinha sido testado, e nem podia, porque
+#      faltavam a perna do vale do iFood e a taxa de 3,60%.
+#
+#      beta  erro medio/dia   pior dia   vies na soma
+#      0,00      28,6%          77,2%       +17,0%
+#      0,10      17,7%          36,3%       +11,8%
+#      0,20      12,2%          36,3%        +7,1%
+#      0,30      14,0%          36,3%        +2,8%
+#      1,00      82,8%         305,6%       -19,9%
+#
+#      Leave-one-out: o beta otimo fica em 0,20 ou 0,25 tirando qualquer um dos
+#      11 dias medidos. Nao e um ponto segurando o ajuste.
+#
+#   2. NIVEL. Os quatro dias da janela SEM nenhum dia parado no caminho (08,
+#      15, 16 e 17/12) -- onde o beta nao mexe em nada -- dao 1,1395. Nao e a
+#      taxa: com taxa ZERO o modelo ainda ficaria ~9,6% abaixo do bruto
+#      vendido. Chega mais dinheiro do que o caderno tem nas fontes apontadas,
+#      e a causa NAO tem nome ainda.
+#
+# VOUCHER_CALIBRA e calibracao declarada, nao taxa -- por isso ele e constante
+# propria e NUNCA entra em TAXA_VOUCHER, que esta provada em duas operadoras
+# (Alelo 3,6001% em 2.137 transacoes, VR 3,5991% em 10 dias). E a mesma regra
+# de 04/12 sobre nao enfiar residuo em parametro que se sabe certo.
+#
+# Os dois juntos levam o erro medio por dia de 28,6% para 8,8%, e o pior dia de
+# 77,2% para 27,3%. Valem da previsao de 22/12 em diante -- NADA e reprocessado
+# para tras: o historico_previsao.csv guarda o que foi mandado.
+#
+# QUANDO MEXER: so com janela fechada nova (uma sequencia de dias uteis
+# contiguos de realizado), refazendo a medida inteira. Nao reajustar por um dia
+# solto -- em 21/12 de manha, com 6 dias, o melhor multiplicador sozinho era
+# 1,3445; o 14/12 (o primeiro dia da serie a vir ABAIXO do modelo) derrubou
+# para 1,19 e mostrou que multiplicador sozinho nao resolve.
+VOUCHER_ANTECIPA = 0.20
+VOUCHER_CALIBRA = 1.07
+
 
 def liquida_voucher_em(venda, corte=VOUCHER_CORTE):
     """Quando cai o voucher vendido em `venda`. Dia parado acumula."""
@@ -1269,19 +1325,40 @@ def liquida_voucher_em(venda, corte=VOUCHER_CORTE):
     return proximo_util(venda + datetime.timedelta(days=prazo))
 
 
-def vendas_do_voucher(dia_previsto, corte=VOUCHER_CORTE):
-    """Os dias de venda cujo voucher liquida em `dia_previsto` ('dd/mm/aaaa').
+def pesos_do_voucher(dia_previsto, corte=VOUCHER_CORTE,
+                     antecipa=None):
+    """Os dias de venda que liquidam em `dia_previsto`, e COM QUE PESO.
+
+    Sem `antecipa` (ou com 0) cada dia entra inteiro, como antes. Com
+    `antecipa` = beta, o vale cujo D+15 cai em dia parado se divide: beta no
+    dia util ANTERIOR e (1 - beta) no proximo util. Ver o bloco de
+    VOUCHER_ANTECIPA.
 
     Varre o calendario, nao o caderno: assim os dias que FALTAM no caderno
     aparecem como aviso em vez de sumirem calados da previsao.
     """
+    beta = VOUCHER_ANTECIPA if antecipa is None else antecipa
     alvo = datetime.datetime.strptime(dia_previsto, '%d/%m/%Y').date()
-    dias = []
-    for atras in range(VOUCHER_PRAZO_NOVO - 5, VOUCHER_PRAZO + 11):
+    pesos = {}
+    for atras in range(VOUCHER_PRAZO_NOVO - 10, VOUCHER_PRAZO + 11):
         venda = alvo - datetime.timedelta(days=atras)
-        if liquida_voucher_em(venda, corte) == alvo:
-            dias.append(venda)
-    return [d.strftime('%d/%m/%Y') for d in sorted(dias)]
+        prazo = VOUCHER_PRAZO if venda <= corte else VOUCHER_PRAZO_NOVO
+        bruto = venda + datetime.timedelta(days=prazo)
+        if not dia_parado(bruto):
+            if bruto == alvo:
+                pesos[venda] = 1.0
+            continue
+        if beta and util_anterior(bruto) == alvo:
+            pesos[venda] = pesos.get(venda, 0.0) + beta
+        if proximo_util(bruto) == alvo:
+            pesos[venda] = pesos.get(venda, 0.0) + (1.0 - beta)
+    return OrderedDict((d.strftime('%d/%m/%Y'), p)
+                       for d, p in sorted(pesos.items()) if p > 0)
+
+
+def vendas_do_voucher(dia_previsto, corte=VOUCHER_CORTE, antecipa=None):
+    """So os dias, sem o peso -- ver pesos_do_voucher()."""
+    return list(pesos_do_voucher(dia_previsto, corte, antecipa))
 
 
 def entrada_do_titulo(vencimento, forma='BOLETO'):
@@ -1525,7 +1602,7 @@ def calcular_entrada(agrupado, agrupado_anterior, titulos, dia_previsto,
                      ifood=None, override=None, liquido=True,
                      ifood_manual=None, ifood_entra=True, arrasto=None,
                      pix=None, ifood_descontos=None, ifood_retidos=None,
-                     voucher_ifood=0.0):
+                     voucher_ifood=0.0, calibra_voucher=VOUCHER_CALIBRA):
     """Monta as parcelas da entrada prevista.
 
     vendas   -> credito + debito do periodo atual (cartao, D+1)
@@ -1616,10 +1693,13 @@ def calcular_entrada(agrupado, agrupado_anterior, titulos, dia_previsto,
         'voucher': ((sum(agrupado_anterior.get(f, 0.0) for f in FORMAS_VOUCHER)
                      + voucher_ifood)
                     * (1 - (TAXA_VOUCHER if liquido else 0.0))
+                    * calibra_voucher
                     if agrupado_anterior is not None else None),
         'voucher_ifood': (voucher_ifood * (1 - (TAXA_VOUCHER if liquido else 0.0))
+                          * calibra_voucher
                           if agrupado_anterior is not None else None),
         'taxa_voucher': TAXA_VOUCHER if liquido else 0.0,
+        'calibra_voucher': calibra_voucher,
         # DECISAO DELA, 05/11: no total do dia entra o LIQUIDO do iFood, nao o
         # que entra na conta. *"para o ifood, nos proximos vc coloca o ifood
         # liquido na linha das entradas tabom. Dai embaixo vc faz o bloco do
@@ -1845,6 +1925,15 @@ def main():
     parser.add_argument('--voucher-corte', dest='voucher_corte',
                         help='dd/mm/aaaa: venda ate essa data liquida em D+30, depois '
                              f'em D+15 (padrao: {VOUCHER_CORTE:%d/%m/%Y})')
+    parser.add_argument('--voucher-antecipa', dest='voucher_antecipa', type=float,
+                        help='fracao do vale cujo D+15 cai em dia parado que e paga '
+                             'no dia util ANTERIOR em vez de rolar para o proximo '
+                             f'(padrao: {VOUCHER_ANTECIPA:.2f}; 0 volta ao modelo '
+                             'que so rolava para a frente)')
+    parser.add_argument('--voucher-calibra', dest='voucher_calibra', type=float,
+                        help='multiplicador de nivel do voucher, medido na janela '
+                             f'fechada de 07 a 18/12 (padrao: {VOUCHER_CALIBRA:.2f}; '
+                             '1 desliga)')
     parser.add_argument('--historico-vendas', dest='historico_vendas',
                         default=HISTORICO_VENDAS_PADRAO,
                         help='caderno dos dias ja vistos, de onde sai o voucher D+30 '
@@ -1998,6 +2087,12 @@ def main():
     # apontar para os dias certos. `--voucher-espelho` volta ao modelo antigo.
     corte_voucher = (datetime.datetime.strptime(args.voucher_corte, '%d/%m/%Y').date()
                      if args.voucher_corte else VOUCHER_CORTE)
+    antecipa_voucher = (VOUCHER_ANTECIPA if args.voucher_antecipa is None
+                        else args.voucher_antecipa)
+    calibra_voucher = (VOUCHER_CALIBRA if args.voucher_calibra is None
+                       else args.voucher_calibra)
+    if args.voucher_espelho:
+        antecipa_voucher, calibra_voucher = 0.0, 1.0
     agrupado_anterior = None
     dias_ant_usados = []
     rotulo_voucher = 'D+30' if args.voucher_espelho else 'D+30/D+15'
@@ -2024,17 +2119,26 @@ def main():
     if agrupado_anterior is None and not args.sem_historico_vendas:
         historico = ler_historico_vendas(args.historico_vendas)
         if args.voucher_espelho:
-            alvos = alvos_do_voucher(dias_usados)
+            pesos_voucher = OrderedDict(
+                (d, 1.0) for d in alvos_do_voucher(dias_usados))
         else:
-            alvos = vendas_do_voucher(dia_previsto, corte_voucher)
+            pesos_voucher = pesos_do_voucher(dia_previsto, corte_voucher,
+                                             antecipa_voucher)
+        alvos = list(pesos_voucher)
         achados = [d for d in alvos if d in historico]
         if achados:
             agrupado_anterior = OrderedDict()
             for data in achados:
+                peso = pesos_voucher[data]
                 for forma, valor in historico[data].items():
-                    agrupado_anterior[forma] = agrupado_anterior.get(forma, 0.0) + valor
+                    agrupado_anterior[forma] = (agrupado_anterior.get(forma, 0.0)
+                                                + valor * peso)
             dias_ant_usados = achados
-            print(f'voucher {rotulo_voucher} do historico: {", ".join(achados)}')
+            print('voucher {} do historico: {}'.format(
+                rotulo_voucher,
+                ', '.join(d if pesos_voucher[d] == 1.0
+                          else f'{d} ({pesos_voucher[d]:.0%})'
+                          for d in achados)))
             faltam = [d for d in alvos if d not in historico]
             if faltam:
                 print(f'AVISO: nao tenho no historico {", ".join(faltam)} -- o voucher '
@@ -2052,9 +2156,12 @@ def main():
     if not args.sem_voucher_ifood and not args.voucher_espelho:
         caderno_ifood = ler_voucher_ifood(args.voucher_ifood)
         if caderno_ifood:
-            alvos_ifood = vendas_do_voucher(dia_previsto, corte_voucher)
+            pesos_ifood = pesos_do_voucher(dia_previsto, corte_voucher,
+                                           antecipa_voucher)
+            alvos_ifood = list(pesos_ifood)
             dias_voucher_ifood = [d for d in alvos_ifood if d in caderno_ifood]
-            voucher_ifood = sum(caderno_ifood[d] for d in dias_voucher_ifood)
+            voucher_ifood = sum(caderno_ifood[d] * pesos_ifood[d]
+                                for d in dias_voucher_ifood)
             faltam_ifood = [d for d in alvos_ifood if d not in caderno_ifood]
             if faltam_ifood:
                 print(f'AVISO: o vale do iFood nao tem {", ".join(faltam_ifood)} '
@@ -2264,7 +2371,8 @@ def main():
                                pix=pix,
                                ifood_descontos=ler_ifood_descontos(args.ifood_descontos),
                                ifood_retidos=ler_ifood_descontos(args.ifood_retidos),
-                               voucher_ifood=voucher_ifood)
+                               voucher_ifood=voucher_ifood,
+                               calibra_voucher=calibra_voucher)
     entrada['origem_arrasto'] = origem_arrasto
     entrada['janela_ifood'] = janela
     entrada['antecipacao_aplicada'] = bool(antecipado)
@@ -2353,6 +2461,11 @@ def main():
             print(f'    {"VALE DENTRO DO IFOOD":<26} {brl(voucher_ifood):>14}   '
                   f'({", ".join(dias_voucher_ifood)})')
             bruto_voucher += voucher_ifood
+        calibra = entrada.get('calibra_voucher', 1.0)
+        if calibra != 1.0:
+            sem = bruto_voucher * (1 - entrada['taxa_voucher'])
+            print(f'    {"calibracao de nivel":<26} {"x " + brl(calibra):>14}   '
+                  f'(de {brl(sem)} para {brl(entrada["voucher"])})')
         print(f'  {"= voucher " + rotulo_voucher:<28} {brl(bruto_voucher):>14} '
               f'{brl(entrada["taxa_voucher"] * 100)+"%":>7} {brl(entrada["voucher"]):>14}')
 

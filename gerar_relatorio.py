@@ -1292,19 +1292,20 @@ def entrada_do_titulo(vencimento, forma='BOLETO'):
     calendario de outubro em 06/10 com as tres formas misturadas, e tratar
     tudo como boleto jogava 42% do valor um dia para a frente.
 
-    FERIADO SEGURA O PIX. O trilho do Pix nao para, mas quem manda o Pix e o
-    financeiro da empresa que paga -- e em feriado nacional ele esta fechado.
-    Ela apontou isso em 19/11, com os titulos das empresas do grupo vencendo
-    na sexta 20/11 (Consciencia Negra): "se vence dia 20 ela vai pagar na
-    segunda". Entao Pix vencendo em feriado anda para o proximo dia util.
-    Fim de semana continua caindo no proprio dia, que e a decisao dela de
-    06/10 e nao foi mexida aqui.
+    DIA PARADO SEGURA O PIX -- FERIADO E FIM DE SEMANA. O trilho do Pix nao
+    para, mas quem manda o Pix e o financeiro da empresa que paga, e nesses
+    dias ele esta fechado. Ela apontou o feriado em 19/11, com os titulos das
+    empresas do grupo vencendo na sexta 20/11 (Consciencia Negra): "se vence
+    dia 20 ela vai pagar na segunda". Ficou escrito aqui que o mesmo argumento
+    valia igual para o sabado e que era para perguntar antes de assumir --
+    perguntei em 21/12, com o MEL de R$ 17.280,85 vencendo no sabado 20/12, e
+    a resposta foi "dia 20, vai pro proximo dia util". Entao Pix e TED passam
+    a ser a mesma regra: cai no proprio dia se for util, senao no proximo.
+    Isso desfaz a parte de fim de semana da decisao dela de 06/10.
     """
     forma = (forma or 'BOLETO').strip().upper()
     venc = datetime.datetime.strptime(vencimento, '%d/%m/%Y').date()
-    if forma == 'PIX':
-        return proximo_util(venc) if venc in FERIADOS else venc
-    if forma == 'TED':
+    if forma in ('PIX', 'TED'):
         return proximo_util(venc)
     return entrada_do_boleto(vencimento)
 

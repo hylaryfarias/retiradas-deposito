@@ -4151,9 +4151,56 @@ em padrão BR e vencimento `dd/mm/aaaa`.
 > quando o vencimento do Pix cai em feriado, e os quatro títulos de 20/11
 > (as três empresas do grupo + TAON) entram em **segunda 23/11**.
 >
-> **O fim de semana ficou como estava**, que é a decisão dela de 06/10 — mas
-> repare que o argumento dela vale igual para um sábado. Se aparecer um Pix
-> vencendo no fim de semana, **perguntar** antes de assumir que cai no dia.
+> **E O FIM DE SEMANA FOI JUNTO — ela confirmou em 21/12: *"dia 20, vai pro
+> proximo dia util né porra"*, e em seguida *"pix de fim de semana nao cai no
+> mesmo dia, cai no proximo dia util"*.** Ficou escrito aqui, em 19/11, que o
+> argumento dela valia igual para um sábado e que era para **perguntar** antes
+> de assumir. Perguntei, e a resposta fecha a regra:
+>
+> | FORMA | Quando o dinheiro entra |
+> |---|---|
+> | `PIX` e `TED` | no próprio dia **se for útil**; senão, no próximo dia útil |
+> | `BOLETO` | próximo dia útil do vencimento **+ D+1**, pulando fim de semana |
+>
+> Ou seja, **Pix e TED viraram a mesma regra** (`proximo_util(venc)` nos dois),
+> e a parte de fim de semana da decisão dela de 06/10 está desfeita. O que
+> sobra daquela decisão é o que importava: **boleto não é Pix**, e tratar tudo
+> como boleto jogava 42% do valor de outubro um dia para a frente.
+>
+> **O QUE DISPAROU A PERGUNTA, e é o caso que mostra o custo:** o
+> `MEL - AGENCIA MKT` de **R$ 17.280,85** venceu no **sábado 20/12**. Pela
+> regra velha ele caía no próprio sábado — só que **não existe previsão de
+> sábado nem de domingo**, então ele não saiu em texto nenhum: a previsão de
+> 21/12 foi enviada R$ 17.280,85 curta e teve de ser remandada
+> (R$ 587.790,86 → **R$ 605.071,71**).
+>
+> **A LIÇÃO: título de fim de semana não é só "um dia deslocado" — ele SOME.**
+> Com o Pix caindo no próprio sábado ou domingo, a parcela aponta para um dia
+> que nunca é previsto, e nenhum aviso dispara. O boleto nunca teve esse furo
+> porque o `proximo_util()` já o tirava do fim de semana. **Agora nenhuma forma
+> tem.**
+>
+> **O mesmo vale para o consumo de colaboradores de 27/12** (domingo,
+> R$ 31.412,45): entra na previsão de **segunda 28/12**. Era a pergunta que
+> estava aberta desde 17/12, e esta regra a responde — **não perguntar de
+> novo.**
+>
+> **Nada foi reprocessado para trás.** O `historico_previsao.csv` guarda o que
+> foi mandado, e o que foi mandado com a regra velha fica como está.
+>
+> **E O MESMO 20/12 TINHA UM SEGUNDO TÍTULO QUE EU NÃO TINHA LANÇADO.** Ela
+> mandou o print — *"tem DOIS DIA 20"* — e `EMPRESAS DO GRUPO · 2 empresas ·
+> R$ 20.304,89` é o MEL de R$ 17.280,85 **mais o `INSTITUTO MESA VIVA`
+> (59.472.218/0001-91) de R$ 3.024,04**, os dois em Pix. A previsão foi para
+> **R$ 608.095,75**.
+>
+> **O MESA VIVA vem junto com o MEL todo dia 20**, e já estava na tabela em
+> 20/10 e 20/11 — eu lancei o de dezembro pela metade. **Quando entrar título
+> de `empresas do grupo`, conferir a linha de total do print contra a soma do
+> que foi lançado**: ela é a única coisa ali que pega título faltando, e aqui
+> fechava em R$ 20.304,89 na unha. Em 20/11 o grupo tinha **três** (MEL, MESA
+> VIVA e HOLDING), então o número de empresas muda de mês para mês — é o total
+> que confere, não a lista de cabeça.
 
 > **A COLUNA `OBS` É A TAG QUE SAI NO TEXTO** (criada em 17/11, a pedido dela:
 > *"Coloca na previsao e uma tag de 'reagendado de terça'"*). É uma nota curta

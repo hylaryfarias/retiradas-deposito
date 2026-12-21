@@ -6158,3 +6158,136 @@ Duas coisas que mordem nessa hora:
 
 Pergunta sobre **por que** o dinheiro entra assim (taxas, prazos, EDI, vales,
 Sicredi/Fiserv) não é este relatório — usar a skill `ragga-conciliacao`.
+
+### A JANELA 07 A 18/12 FECHOU INTEIRA (21/12) — e o voucher tem DOIS defeitos, não um
+
+Ela mandou de uma vez os fechamentos de **09, 14, 15, 16 e 17/12** (mais o de
+10–11/12, que já estava gravado). Com eles os **nove dias úteis de 07 a 18/12**
+estão todos medidos, e a venda de **20/11 a 03/12** fecha contra eles. É o
+mesmo método da janela de 13 dias contíguos que resolveu o voucher em
+novembro, e ele responde a pergunta dela de 21/12 (*"da uma olhada se da pra
+parametrizar os vouchers"*).
+
+| Dia | | Modelo | Realizado | Diferença |
+|---|---|---:|---:|---:|
+| 07/12 | seg | 24.521,58 | 24.181,94 | −339,64 |
+| 08/12 | ter | 5.459,69 | 7.441,11 | +1.981,42 |
+| 09/12 | qua | 4.994,18 | 5.573,09 | +578,91 |
+| 11/12 | sex | 15.687,85 | 20.993,06 | +5.305,21 |
+| **14/12** | **seg** | **31.919,91** | **25.341,19** | **−6.578,72** |
+| 15/12 | ter | 10.251,20 | 12.241,73 | +1.990,53 |
+| 16/12 | qua | 16.464,21 | 17.571,39 | +1.107,18 |
+| 17/12 | qui | 14.290,57 | 15.693,10 | +1.402,53 |
+| 18/12 | sex | 15.047,58 | 22.085,01 | +7.037,43 |
+| **TOTAL** | | **138.636,75** | **151.121,62** | **+12.484,87 (+9,01%)** |
+
+**Então não é "um ou outro": são os dois.** O erro diário de 28,6% em média é
+quase todo **distribuição**; sobra um resíduo de **nível** de 9% na janela
+fechada. O 14/12 é o primeiro dia da série inteira a vir **abaixo** do modelo
+(−20,61%), e é ele que prova que o dinheiro está sendo realocado, não criado.
+
+#### Defeito 1 — a víspera de dia parado ANTECIPA (mecanismo, e já estava previsto aqui)
+
+Em 23/11 ficou escrito que *"a sexta é o dia que vaza, e a segunda é onde ele
+deveria estar"*, com duas sextas +24.406 e duas segundas −25.402 quase se
+anulando. **Com a perna do vale do iFood ligada e a taxa a 3,60%, isso agora
+mede.** O parâmetro é um só:
+
+> **β = a fração do vale cujo D+15 cai em dia parado que é paga no dia útil
+> ANTERIOR, em vez de rolar para o seguinte.** O resto segue como hoje.
+
+| β | Erro médio/dia | Pior dia | Viés na soma |
+|---:|---:|---:|---:|
+| **0,00 (hoje)** | **28,6%** | 77,2% | +17,0% |
+| 0,10 | 17,7% | 36,3% | +11,8% |
+| **0,20** | **12,2%** | 36,3% | +7,1% |
+| 0,30 | 14,0% | 36,3% | +2,8% |
+| 1,00 | 82,8% | 305,6% | −19,9% |
+
+**Leave-one-out: o β ótimo fica em 0,20 ou 0,25 tirando qualquer um dos 11
+dias.** Não é um ponto segurando o ajuste.
+
+E ele conserta exatamente os dias que deveria:
+
+| Dia | | Hoje | Com β = 0,20 |
+|---|---|---:|---:|
+| 19/11 | qui, véspera do feriado de 20/11 | 1,772 | **0,999** |
+| 04/12 | sex | 1,512 | 1,150 |
+| 11/12 | sex | 1,338 | 1,081 |
+| 18/12 | sex | 1,468 | 1,051 |
+| 14/12 | seg (3 dias de venda) | 0,794 | 0,944 |
+| 07/12 | seg (3 dias de venda) | 0,986 | 1,162 |
+
+> **ISSO DESFAZ O "duas mecânicas testadas, as duas falham" DE 23/11.** O que
+> falhou lá foi **antecipar tudo** (β = 1, que aqui erra 82,8%) e **só o
+> sábado antecipar**. A antecipação **parcial** nunca tinha sido testada — e
+> ela nem podia ser, porque naquela janela faltavam a perna do iFood e a taxa
+> certa. **Não é ajuste circular:** o mecanismo foi escrito aqui um mês antes
+> do dado que o confirma.
+
+#### Defeito 2 — sobra um resíduo de NÍVEL de ~14%, e ele não tem nome
+
+Quatro dias da janela não têm nenhum dia parado no caminho, então **o β não
+mexe neles**. Eles medem o nível puro:
+
+| Dia | Modelo | Realizado | Razão |
+|---|---:|---:|---:|
+| 08/12 ter | 5.459,69 | 7.441,11 | 1,363 |
+| 15/12 ter | 10.251,20 | 12.241,73 | 1,194 |
+| 16/12 qua | 16.464,21 | 17.571,39 | 1,067 |
+| 17/12 qui | 14.290,57 | 15.693,10 | 1,098 |
+| **SOMA** | **46.465,67** | **52.947,33** | **1,1395** |
+
+**Não é a taxa.** Com taxa zero o modelo ainda ficaria ~9,6% abaixo do bruto
+vendido — chega mais dinheiro do que o caderno tem nas fontes apontadas.
+Candidatos: a **Ticket e a Sodexo/Pluxee** (~37% do vale, nunca medidas)
+pagando sobre uma base maior, ou vale que o caderno não enxerga. **Não caçar
+por varredura** — é o que vem errando desde novembro.
+
+#### Os dois juntos
+
+| | Erro médio/dia | Pior dia |
+|---|---:|---:|
+| Hoje | 28,6% | 77,2% |
+| β = 0,20 | 12,2% | 36,3% |
+| **β = 0,20 + k = 1,07** | **8,8%** | 27,3% |
+| β = 0,15 + k = 1,094 | 8,4% | 24,6% |
+
+> **O β tem mecanismo; o k NÃO tem.** O k é calibração declarada, não taxa —
+> e por isso ele entra como constante própria, nunca dentro de
+> `TAXA_VOUCHER`, que está provada em duas operadoras. É a mesma regra de
+> 04/12 sobre não enfiar resíduo em parâmetro que se sabe certo.
+
+> **O multiplicador sozinho MORREU com o 14/12.** Em 21/12 de manhã, com 6
+> dias, um k de 1,3445 baixava o erro de 41% para 13,6%; com o 14/12 dentro,
+> o melhor k cai para 1,19 e o erro só vai de 34,9% para 22,9%. **Um dia
+> abaixo do modelo desmonta a ideia de "é só somar mais"** — e é exatamente
+> por isso que a janela fechada valia mais que mais um dia solto.
+
+#### O resto do que os cinco fechamentos mostraram
+
+**O cartão somado segue sendo a linha que presta: 23 dias, acumulado
+−0,31%**, 21 deles dentro de 2,9%. O **09/12 (+3,66%)** é o segundo fora da
+faixa, depois do 19/11 (+8,98%).
+
+**O iFood com o número do quadro do portal fechou abaixo de 2% pela quinta
+vez:** +0,12% (04/11) · +0,66% (11/11) · −0,40% (18/11) · **−0,51% (09/12)** ·
+**+1,90% (16/12)**.
+
+**O Pix: a série vira 17 × 6 para o D+0.** Dos cinco dias novos, o D+0 ganha
+em 14, 15 e 16/12 e o modelo de hoje em 09 e 17/12. O **16/12** é o caso
+limpo: modelo de hoje +23,94%, D+0 **−0,03%**. Continua desligado pela decisão
+dela de 30/09.
+
+> **ENTRADA QUE NÃO É VENDA, de novo e grande.** 09/12 trouxe
+> `Estorno de bloqueio judicial R$ 20.186,61` (*"saldo retido iFood recuperado
+> da conta Santander"*) e 17/12 trouxe `Vendas no dinheiro - depósito
+> R$ 23.650,00`. Sem elas os dias fecham em **+0,36%** e **−0,11%** em vez de
+> +5,51% e +16,78%. **Sempre tirar antes de comparar** — Evento Carrinho,
+> Royalties de 10/11, fornecedores de 04/12, e agora estas duas.
+
+> **O 09/12 VEIO EM DUAS VERSÕES, e a segunda é a boa.** A primeira trazia
+> iFood R$ 326.042,85 e desconto de antecipação R$ 22.679,67; a corrigida traz
+> **R$ 348.011,31** e **R$ 1.208,11**, com total de R$ 499.650,71. O crédito,
+> o débito, o Pix, o voucher e o a prazo são idênticos nas duas, então nada do
+> estudo do voucher dependeu disso. **Gravar sempre a segunda.**

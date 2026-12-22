@@ -13,20 +13,21 @@ que mora aqui.
 
 | Arquivo | O que e | Vai na rodada de |
 |---|---|---|
-| `outro_2026-12-21_madrugada.xlsx` | 00h-04h de 21/12, R$ 25.336,09, do export de 17 a 21/12 | **21/12**, SE o export daquele dia nao cobrir |
+| `outro_2026-12-22_madrugada.xlsx` | 00h-01h de 22/12, R$ 20.732,47, do export de 19 a 21/12 | **22/12**, SE o export daquele dia nao cobrir |
 
-> **O de 18/12 (R$ 16.424,01) NAO foi usado e foi apagado -- QUINTO export
-> sobreposto seguido.** O de 21/12 veio de **17/12 10h a 21/12 04h** (cinco
-> dias), entao 18, 19 e 20/12 sairam todos com `horas 00h-23h`.
+> **O de 21/12 (R$ 25.336,09) NAO foi usado e foi apagado -- SEXTO export
+> sobreposto seguido.** O de 22/12 veio de **19/12 10h a 22/12 01h**, entao 20 e
+> 21/12 sairam com `horas 00h-23h`. O 21/12 que foi para o `--outro-sistema`
+> estava completo, com a madrugada dentro -- somar o rabicho teria contado
+> R$ 25 mil duas vezes.
 >
-> **Cinco vezes seguidas, e continua sem virar regra.** A tentacao de parar de
+> **Seis vezes seguidas, e continua sem virar regra.** A tentacao de parar de
 > guardar cresce a cada dia -- e e justamente ai que o dia que vier cortado as
-> 05h sai ~R$ 16 mil curto, calado. **Guardar sempre, conferir a faixa de horas
+> 05h sai ~R$ 20 mil curto, calado. **Guardar sempre, conferir a faixa de horas
 > sempre, apagar quando nao entrar.** Custa dez segundos.
 >
-> **E o rabicho de 21/12 vai ate as 04h, nao as 02h** como os anteriores. A
-> faixa de horas do export varia; e mais uma razao para ler o que o parser
-> imprime em vez de supor.
+> **E a faixa de horas do rabicho VARIA:** 02h, depois 04h, agora 01h. E mais
+> uma razao para ler o que o parser imprime em vez de supor.
 
 > **O de 16/12 (R$ 15.927,26) NAO foi usado e foi apagado:** o export de 17/12
 > veio de **15/12 10h a 17/12 01h**, entao o 16/12 saiu com `horas 00h-23h`.

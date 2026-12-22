@@ -5913,6 +5913,70 @@ decisão dela de 30/09.
 > junto com os de 07, 08 e 11/12.
 
 
+### O 21/12 (22/12): O AJUSTE DO VOUCHER PASSOU NO PRIMEIRO TESTE FORA DA AMOSTRA
+
+A previsão de 21/12 **saiu com o modelo velho** — ela foi enviada de manhã e o
+β/k entrou de tarde, depois do estudo. Isso deu de graça a conferência que
+nenhuma calibração consegue sobre si mesma: **o dia não estava na amostra que
+escolheu os parâmetros**, e dá para rodar os dois modelos contra o mesmo
+realizado.
+
+| | Voucher | Erro |
+|---|---:|---:|
+| modelo velho (o que foi enviado) | 36.931,71 | **+7,24%** |
+| **modelo novo (β 0,20 + k 1,07)** | **33.140,62** | **−3,77%** |
+| realizado | 34.439,62 | |
+
+**O erro caiu pela metade, e o sinal virou** — o modelo deixou de ser alto e
+passou a ser um pouco baixo, que é o esperado de uma calibração que corrige
+viés de um lado só. O 21/12 é segunda, então é dia de β: o modelo novo puxa
+04 e 05/12 a 80% e deixa 20% deles na sexta 18/12.
+
+> **UM PONTO SÓ, e ele não vira régua.** É a primeira medição fora da amostra e
+> não autoriza mexer em β nem em k. Vale a regra de 21/12: **só com mais uma
+> janela fechada de dias úteis contíguos**, somando o ponto à medição sem
+> trocar o estimador.
+
+**O A PRAZO DE R$ 20.304,89 NÃO ENTROU, e é o maior desvio do dia — não o Pix.**
+O fechamento aponta *"Principal desvio: Pix, R$ 14.845,03 abaixo"*, mas ele só
+consegue listar **o que entrou**: a linha de a prazo simplesmente não existe no
+texto dela, então o buraco de R$ 20 mil fica invisível ali. A decomposição
+inteira:
+
+| Forma | Previsto | Realizado | |
+|---|---:|---:|---:|
+| Crédito | 191.466,42 | 189.963,39 | −0,79% |
+| Débito | 247.540,33 | 247.358,10 | −0,07% |
+| **soma do cartão** | **439.006,75** | **437.321,49** | **−0,38%** |
+| Pix | 111.852,40 | 97.007,37 | −13,27% |
+| Voucher | 36.931,71 | 34.439,62 | −6,75% |
+| **A prazo** | **20.304,89** | **0,00** | **−100%** |
+| Não operacional | — | 672,00 | |
+| **Total** | **608.095,75** | **569.440,48** | **−6,36%** |
+
+São o MEL (R$ 17.280,85) e o INSTITUTO MESA VIVA (R$ 3.024,04), os dois em Pix,
+vencidos no **sábado 20/12** e lançados para 21/12 pela regra nova de fim de
+semana — a que ela confirmou no dia anterior. **Não entraram.** Pela regra dela
+de 19/10 isso é cobrança e não é assunto meu, e **um ponto não derruba a regra
+de calendário**: o título pode simplesmente não ter sido pago. Fica anotado
+porque é o primeiro título que a regra nova moveu.
+
+> **A LIÇÃO DE LEITURA: o "principal desvio" do fechamento só enxerga o que
+> entrou.** Uma parcela prevista que vem **zerada** não aparece em lugar nenhum
+> daquele texto — nem como linha, nem no desvio. **Conferir sempre o previsto
+> do `historico_previsao.csv` contra as formas listadas**, parcela a parcela, em
+> vez de ler o diagnóstico dele. Aqui ele nomeou o Pix (R$ 14,8 mil) quando o
+> maior buraco era o a prazo (R$ 20,3 mil).
+
+**O cartão somado: 24º dia, acumulado −0,32%** (R$ 4.037.355,84 previstos ×
+R$ 4.024.479,66 realizados), 22 dos 24 dentro de ±2,9%. Os dois fora continuam
+sendo 19/11 (+8,98%, véspera de feriado) e 09/12 (+3,66%).
+
+**O Pix: 18 × 6 para o D+0.** O modelo de hoje errou **+15,30%** e o Pix vendido
+em 19, 20 e 21/12 (R$ 94.687,92, com sábado e domingo acumulando na segunda)
+erra **−2,39%**. Continua desligado pela decisão dela de 30/09.
+
+
 # Retiradas para depósito (sangria)
 
 Ela exporta o `Relatriodesangriassuprimentos_*.xlsx` do PDV quando precisa

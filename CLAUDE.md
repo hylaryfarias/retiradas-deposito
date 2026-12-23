@@ -1167,6 +1167,19 @@ liquida** antes de mapear.
 > nova tem de entrar na mão, e o aviso de forma nova é o que as pega. Foi ele
 > que pegou esta.
 
+> **`ALIMENTACAO TEF` → `TEF - VOUCHER`, mapeado em 23/12.** R$ 14,66 em
+> 22/12, e **não existe em nenhum arquivo anterior** — nada retroativo.
+>
+> É o **par exato do `REFEICAO TEF`** (04/12), do lado da alimentação: vale no
+> TEF sem a operadora no rótulo, mesma família da `ALELO ALIMENTACAO` e da
+> `VR ALIMENTACAO`, que já estavam no mapa. Entrou pela regra de 26/11, sem
+> perguntar. **Avisei a ela no chat.**
+>
+> A venda bruta de 22/12 **não mudou** (R$ 257.184,34): a forma já entrava no
+> card com o próprio nome pela regra de 03/12, e só saiu de linha solta para
+> dentro do `TEF - VOUCHER`. O que muda é que agora ela entra na **entrada
+> prevista**, no voucher D+15 de 06/01.
+
 > **`GOOD CARD` → `TEF - VOUCHER`, mapeado em 03/12.** Apareceu pela primeira
 > vez em 02/12, R$ 131,20, e **não existe em nenhum arquivo anterior** — nem
 > nos exports de tipo de recebimento, nem no relatório geral de 18/11 a 01/12.

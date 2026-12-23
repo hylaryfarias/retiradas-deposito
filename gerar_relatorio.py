@@ -823,6 +823,11 @@ FORMAS_OUTRO_SISTEMA = {
     # 'DEBITO TEF' e do 'CREDITO TEF' acima. Apareceu em 04/12 (R$ 41,90).
     'REFEICAO TEF':        'TEF - VOUCHER',
     'VR ALIMENTACAO':      'TEF - VOUCHER',
+    # O par do 'REFEICAO TEF', do lado da alimentacao: vale-alimentacao no TEF
+    # sem a operadora no rotulo. Apareceu em 22/12 (R$ 14,66), e nao existe em
+    # nenhum arquivo anterior. Entrou pela regra de 26/11, sem perguntar --
+    # mesma familia da ALELO ALIMENTACAO e da VR ALIMENTACAO, que ja estavam.
+    'ALIMENTACAO TEF':     'TEF - VOUCHER',
     'PLUXEE':              'TEF - VOUCHER',
     'GOOD CARD':           'TEF - VOUCHER',
     # Vale na bandeira, sem a operadora no rotulo -- apareceram em 11 a 14/12

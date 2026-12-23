@@ -6056,6 +6056,57 @@ prazo daquele dia.
 > empréstimo do iFood (R$ 40.758,73, as três contas na mesma quarta, porque 28
 > é segunda e 29 é terça) e o repasse da semana 21 a 27/12.
 
+### O 23/12 VEIO COM DOIS DIAS DE VENDA — a véspera de Natal não liquida (23/12)
+
+Aviso dela no fim do dia: *"o voucher de hoje ja zuou... veio 23154,60"*. O
+modelo mandou **R$ 12.701,49** (perna única, 08/12 + 15 = 23/12), então são
+**+82,3%** — o pior erro da linha desde que o β/k entrou.
+
+**E de novo o número NÃO CABE EM UM DIA.** É a mesma aritmética do 18/12, sobre
+o teto da própria série:
+
+| | |
+|---|---:|
+| maior dia de vale desde 01/11, líquido × k (06/11) | R$ 19.278,78 |
+| **realizado em 23/12** | **R$ 23.154,60** |
+
+**O que cabe é 08/12 + 09/12**, e cabe quase na unha:
+
+| Pernas | Previsto | Erro |
+|---|---:|---:|
+| 08/12 só (o modelo) | 12.701,49 | **+82,3%** |
+| 08/12 + 20% de 09/12 (o que o β daria se 24/12 fosse parada) | 15.124,43 | +53,1% |
+| **08/12 + 80% de 09/12** | **22.393,23** | **+3,4%** |
+| 08/12 + 09/12 inteiro | 24.816,17 | −6,7% |
+
+Ou seja: **o dinheiro que o modelo aponta para 24/12 chegou em 23/12.**
+
+> **O MECANISMO CANDIDATO TEM NOME: a véspera de Natal não liquida.** 24/12 não
+> é feriado nacional e não está no `FERIADOS`, mas o banco fecha ao meio-dia, e
+> a operadora paga **no dia anterior**. Não é lag escolhido por varredura — é um
+> dia do calendário que se comporta como feriado.
+>
+> **E ele é FALSIFICÁVEL de graça: amanhã, 24/12, o voucher tem de vir perto de
+> zero.** Se vier, a mecânica está certa; se vier normal, o 23/12 é outra coisa
+> e a hipótese cai. **Esperar o fechamento de amanhã antes de mexer em
+> qualquer coisa.**
+>
+> **NADA FOI MUDADO NO SCRIPT.** Um dia não move β nem k — a regra de 21/12
+> continua: só com mais uma janela **fechada** de dias úteis contíguos. E 24/12
+> entrar no `FERIADOS` seria errado de duas formas: ele não é feriado para o
+> cartão nem para o boleto, e o β de 0,20 mandaria só 20% para cá quando o dado
+> diz ~100%.
+
+**A CONSEQUÊNCIA PRÁTICA, e ela é de amanhã:** o modelo manda
+**R$ 19.107,89** para 24/12 (09/12 inteiro + 20% de 10, 11 e 12/12). Se o
+09/12 já caiu hoje, essa linha está **R$ 12.114,68 alta** e o certo é sair em
+torno de **R$ 6.993,21**, com nota de rodapé. Levado a ela.
+
+> **E 31/12 É O MESMO CASO** — quinta-feira, véspera de Ano Novo, banco
+> fechando ao meio-dia, com o `FERIADOS` trazendo só 01/01. Se a mecânica se
+> confirmar amanhã, o D+15 de 16/12 (R$ 17.571,39 realizados na ponta de lá)
+> cai em **30/12**, não em 31/12.
+
 # Retiradas para depósito (sangria)
 
 Ela exporta o `Relatriodesangriassuprimentos_*.xlsx` do PDV quando precisa

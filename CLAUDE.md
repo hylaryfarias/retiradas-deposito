@@ -5990,6 +5990,72 @@ em 19, 20 e 21/12 (R$ 94.687,92, com sábado e domingo acumulando na segunda)
 erra **−2,39%**. Continua desligado pela decisão dela de 30/09.
 
 
+### O 22/12 (23/12): o β/k no PRIMEIRO dia previsto com ele ligado
+
+O 21/12 foi medido fora da amostra, com o texto já enviado pelo modelo velho. O
+**22/12 é o primeiro dia cuja previsão SAIU com o β/k** — e ele é perna única
+limpa: aponta só para 07/12, que é terça e não passa por dia parado, então o
+único efeito aqui é o **k**.
+
+| | Voucher | Erro |
+|---|---:|---:|
+| modelo velho (sem k) | 11.754,47 | **+17,79%** |
+| **modelo novo (k 1,07)** | **12.577,28** | **+10,08%** |
+| realizado | 13.845,13 | |
+
+**Segundo dia seguido em que o ajuste melhora o número**, e de novo a razão cai
+(1,18 → 1,10). **Dois pontos não movem β nem k** — vale a regra de 21/12: só
+com mais uma janela **fechada** de dias úteis contíguos.
+
+| Forma | Previsto | Realizado | |
+|---|---:|---:|---:|
+| Crédito | 53.263,79 | 54.137,06 | +1,64% |
+| Débito | 68.713,94 | 66.628,78 | −3,03% |
+| **soma do cartão** | **121.977,73** | **120.765,84** | **−0,99%** |
+| Pix | 26.648,89 | 30.472,52 | +14,35% |
+| Voucher | 12.577,28 | 13.845,13 | +10,08% |
+| Vendas no dinheiro - depósito | — | 395,00 | |
+| Receita não operacional | — | 84,00 | |
+| **Total** | **161.203,90** | **165.562,49** | **+2,70%** |
+
+Sem o depósito e o não operacional (R$ 479,00, que não são recebimento de
+venda), o dia fecha em **+2,41%**.
+
+**O cartão somado: 25º dia, acumulado −0,34%** (R$ 4.159.333,57 previstos ×
+R$ 4.145.245,50 realizados), 23 dos 25 dentro de ±2,9%. Os dois fora continuam
+sendo 19/11 (+8,98%) e 09/12 (+3,66%).
+
+**O Pix: 19 × 6 para o D+0.** O modelo de hoje errou +14,35% e o Pix vendido no
+próprio 22/12 (R$ 29.714,85) erra **+2,55%**. Continua desligado pela decisão
+dela de 30/09.
+
+> **E o a prazo veio zerado nas duas pontas pela primeira vez em cinco dias** —
+> nada previsto e nada entrando. A sequência de 07, 08, 11 e 18/12, em que
+> entrou a prazo sem programação, não se repetiu.
+
+### A MEL E O INSTITUTO MESA VIVA FORAM REPROGRAMADOS PARA 30/12 (23/12)
+
+Recado dela: *"A PROGRAMAÇÃO DA MEL E INSTITUTO MUDOU PRA DIA 30 OK"*. Os dois
+títulos de `empresas do grupo` que venceriam no sábado 20/12 — MEL
+R$ 17.280,85 e INSTITUTO MESA VIVA R$ 3.024,04, **R$ 20.304,89** — foram para
+**30/12**, que é quarta e dia útil, então o Pix cai no próprio dia.
+
+Reprogramação se faz **mudando o `VENCIMENTO`**, como em 17/11, e os dois
+ficaram com `reprogramado de 30/12`… não: com a `OBS` **`reprogramado de
+20/12`**, que sai como tag na linha de a prazo daquele dia.
+
+> **ISSO EXPLICA O A PRAZO ZERADO DE 21/12, e NÃO desfaz a regra de fim de
+> semana.** Eu tinha lançado os R$ 20.304,89 para segunda 21/12 pela regra nova
+> (Pix de fim de semana vai para o próximo dia útil), eles não entraram, e
+> ficou escrito aqui que era o primeiro título que a regra nova movia. **O que
+> mudou não foi o dia de pagamento, foi a programação** — a regra de calendário
+> continua de pé, e a previsão de 21/12 saiu R$ 20.304,89 alta por causa da
+> reprogramação, não por causa dela.
+
+> **30/12 É DIA CHEIO.** Além destes dois, cai ali a parcela de 12/2026 do
+> empréstimo do iFood (R$ 40.758,73, as três contas na mesma quarta, porque 28
+> é segunda e 29 é terça) e o repasse da semana 21 a 27/12.
+
 # Retiradas para depósito (sangria)
 
 Ela exporta o `Relatriodesangriassuprimentos_*.xlsx` do PDV quando precisa

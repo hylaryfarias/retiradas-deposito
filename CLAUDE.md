@@ -6041,8 +6041,8 @@ R$ 17.280,85 e INSTITUTO MESA VIVA R$ 3.024,04, **R$ 20.304,89** — foram para
 **30/12**, que é quarta e dia útil, então o Pix cai no próprio dia.
 
 Reprogramação se faz **mudando o `VENCIMENTO`**, como em 17/11, e os dois
-ficaram com `reprogramado de 30/12`… não: com a `OBS` **`reprogramado de
-20/12`**, que sai como tag na linha de a prazo daquele dia.
+ficaram com a `OBS` **`reprogramado de 20/12`**, que sai como tag na linha de a
+prazo daquele dia.
 
 > **ISSO EXPLICA O A PRAZO ZERADO DE 21/12, e NÃO desfaz a regra de fim de
 > semana.** Eu tinha lançado os R$ 20.304,89 para segunda 21/12 pela regra nova

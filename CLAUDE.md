@@ -6664,3 +6664,38 @@ tag de OBS de um título parecia valer para a linha toda. Hoje isso sairia como
 R$ 31.412,45 daquilo é o **consumo de colaboradores vencendo 27/12**, que não
 foi reagendado de nada. É a queixa dela de 15/12 (*"so 2808,98 das DUAS
 plataformas?"*) no outro lugar. Agora lista todas as datas.
+
+### A LINHA DAS LOJAS VAI ABERTA POR LOJA, NUNCA AGREGADA (28/12)
+
+Os 16 boletos `BG 05 · lojas` de 23/12 entraram na previsão de 28/12 como
+**uma linha só de R$ 23.878,00**, e entraram R$ 20.518,00. Ela perguntou quais
+não pagaram e **eu não tinha como responder** — a tabela guardava só o total.
+
+**Foram três: FUSI (BIGGS 02) R$ 2.148,00 + LUAMA (ROBS) R$ 744,00 +
+NEMAOM (CASARIA) R$ 468,00 = R$ 3.360,00.**
+
+Pelo valor sozinho não dava: nenhuma loja e nenhum par fecham R$ 3.360,00, e
+**duas combinações diferentes fechavam exato** (esta e BRUTI + LANA + PANTI +
+VERI). Ou seja, somar não resolve — quem resolveu foi o print dela.
+
+**Então as 16 linhas estão gravadas abertas, com CNPJ e valor**, e é assim que
+elas ficam daqui para a frente. Quando ela mandar o lote do mês, **lançar loja
+a loja**, nunca o total.
+
+> **O EXTRATO NÃO SEPARA, e isso é para não tentar de novo:** o crédito da
+> cobrança cai **em lote**, com tudo aparecendo como liquidado. Quem separa é
+> a **carteira** (Sicredi → Cobrança → títulos em aberto da carteira BG 05
+> naquele vencimento) ou o **arquivo retorno CNAB**. Foi o que eu indiquei e
+> foi por ali que ela achou.
+
+> **E O VALOR CONTA UMA COISA BOA: entraram R$ 20.518,00 exatos, valor de
+> face, sem multa nem juros.** Os 13 pagaram **em dia, 23/12** — o crédito só
+> apareceu em 28/12 porque 24 a 27/12 não compensam. É uma confirmação
+> independente da decisão de pôr 24/12 no `FERIADOS`, vinda do boleto e não do
+> vale. O `vencido · 5 dias de atraso` que aparece no sistema dela é só a baixa
+> que não foi dada.
+
+> **As três em aberto NÃO voltam para a previsão** enquanto ela não der data
+> nova — regra dela de 19/10. Ficam na tabela com `23/12/2026` e a `OBS`
+> `EM ABERTO em 28/12`, que é data passada e nunca mais casa com um dia
+> previsto. **Não cobrar, não perguntar se pagaram.**

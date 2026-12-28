@@ -13,7 +13,17 @@ que mora aqui.
 
 | Arquivo | O que e | Vai na rodada de |
 |---|---|---|
-| `outro_2026-12-23_madrugada.xlsx` | 00h-02h de 23/12, R$ 20.304,70, do export de 20 a 22/12 | **23/12**, SE o export daquele dia nao cobrir |
+| `outro_2026-12-28_madrugada.xlsx` | 00h-02h de 28/12, R$ 21.953,04, do export de 22 a 27/12 | **28/12**, SE o export daquele dia nao cobrir |
+
+> **O de 23/12 (R$ 20.304,70) NAO foi usado e foi apagado -- OITAVO export
+> sobreposto seguido.** O export de 28/12 veio de **22/12 10h a 28/12 02h**, e
+> o 23/12 saiu com `horas 00h-23h`.
+>
+> **E ele trouxe um dia que o Cloudfy nao tem: 24/12, so 00h-03h
+> (R$ 34.479,76).** Nenhuma loja abriu no dia 24 -- o que existe e a madrugada
+> da noite de operacao de 23/12, que pelo calendario e 24/12. Esse dia entra
+> no `--outro-sistema` como os outros; o script agora cria o dia quando o
+> Cloudfy nao o tem.
 
 > **O de 22/12 (R$ 20.732,47) NAO foi usado e foi apagado -- SETIMO export
 > sobreposto seguido.** O de 23/12 veio de **20/12 14h a 23/12 02h**, entao 21 e

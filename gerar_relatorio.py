@@ -746,10 +746,11 @@ def ler_voucher_ifood(caminho):
                 continue
     return guardado
 
-def gravar_historico_vendas(caminho, dias, filiais=None):
+def gravar_historico_vendas(caminho, dias, filiais=None, minimas=None):
     """Grava (ou regrava) cada dia do periodo no caderno, ja agrupado."""
     historico = ler_historico_vendas(caminho)
     filiais = filiais or {}
+    minimas = FILIAIS_MINIMAS if minimas is None else minimas
     quantas = {}
     if os.path.exists(caminho):
         with open(caminho, encoding='utf-8') as arquivo:
@@ -760,7 +761,7 @@ def gravar_historico_vendas(caminho, dias, filiais=None):
     novos = []
     for data, formas in dias.items():
         n = filiais.get(data)
-        if n is not None and n < FILIAIS_MINIMAS:
+        if n is not None and n < minimas:
             print(f'ATENCAO: {data} veio com {n} filial(is) -- parece relatorio '
                   f'FILTRADO POR LOJA, nao o dia inteiro. Nao gravei no historico.',
                   file=sys.stderr)
@@ -974,9 +975,23 @@ def juntar_outro_sistema(dias, pedidos):
                   file=sys.stderr)
         if data:
             if data not in dias:
-                raise SystemExit(
-                    f'ERRO: --outro-sistema aponta {data}, que nao esta no '
-                    f'relatorio. Dias disponiveis: {", ".join(dias)}')
+                # 24/12/2026: as 10 lojas do Cloudfy ficaram fechadas e so as 7
+                # do Teknisa venderam (madrugada). Antes isso era ERRO, porque
+                # o script foi escrito quando todo dia tinha Cloudfy. Hoje o
+                # dia pode existir so no PDV novo -- entao ele e CRIADO, com
+                # aviso alto, para nao mascarar uma data digitada errada.
+                print(f'ATENCAO: {data} nao esta no relatorio de cupons -- o '
+                      f'dia entra SO com a venda do PDV novo. Confira se a '
+                      f'data esta certa.', file=sys.stderr)
+                dias[data] = {}
+                # O dia criado entra no fim do dict, e varias coisas leem o
+                # ULTIMO dia do bloco (a data prevista, a madrugada do
+                # arrasto). Sem reordenar, um dia criado no meio do periodo
+                # vira o ultimo e a previsao sai no dia errado.
+                def _chave(d):
+                    return datetime.datetime.strptime(d, '%d/%m/%Y').date()
+                for _d in sorted(dias, key=_chave):
+                    dias[_d] = dias.pop(_d)
             alvo = data
         else:
             alvo = list(dias)[-1]
@@ -1206,6 +1221,21 @@ FERIADOS = {
     # *"quando ela confirmar quais param a liquidacao"*. Confirmou.
     datetime.date(2026, 12, 10),  # Aniversario de Londrina (municipal)
     datetime.date(2026, 12, 25),  # Natal
+    # 24 e 31/12 NAO SAO FERIADO, mas nao liquidam -- entraram em 28/12.
+    #
+    # 24/12: medido no proprio dado dela. O voucher de 23/12 veio
+    # R$ 23.154,60 contra R$ 12.701,49 do modelo (-45,14%); com 24/12 parado,
+    # e SO com isso (beta e k intactos), o modelo da R$ 22.117,63, erro de
+    # -4,48%. Ou seja, o D+15 que caia em 24/12 nao esperou: a operadora pagou
+    # na vespera, que e o que `util_anterior()` ja faz em dia parado.
+    # Ela confirmou o lado da operacao em 28/12: *"dia 24 nao teve
+    # expediente"*, e o Cloudyf daquele dia vem com zero cupom.
+    #
+    # 31/12: Febraban -- nao ha atendimento nem compensacao bancaria, nem TED.
+    # O ultimo dia de expediente completo de 2026 e 30/12. Isso joga o cartao
+    # de 30/12 para 04/01, porque 01/01 e feriado e 02 e 03 sao fim de semana.
+    datetime.date(2026, 12, 24),
+    datetime.date(2026, 12, 31),
     datetime.date(2027, 1, 1),
 }
 
@@ -1843,10 +1873,15 @@ def montar_texto(dias_usados, total, entrada, dia_previsto, notas=()):
     if entrada['a_prazo'] is not None:
         quantos = len(entrada['titulos_a_prazo'])
         venc = entrada.get('vencimento_a_prazo', dia_previsto)
+        # `venc` pode trazer VARIAS datas separadas por virgula. Cortar em
+        # [:5] mostrava so a primeira, e o dia inteiro saia rotulado com um
+        # vencimento que nao era de todos os titulos -- e a tag de OBS de um
+        # deles parecia valer para a linha toda (a queixa dela de 15/12).
+        datas = ', '.join(d.strip()[:5] for d in venc.split(',') if d.strip())
         obs = entrada.get('obs_a_prazo') or ''
         nota = f' — {obs}' if obs else ''
         partes.append(f'· R$ {brl(entrada["a_prazo"])} de vendas a prazo com '
-                      f'vencimento em {venc[:5]} ({quantos} títulos){nota};')
+                      f'vencimento em {datas or venc[:5]} ({quantos} títulos){nota};')
 
     partes[-1] = partes[-1].rstrip(';') + '.'  # a ultima linha fecha com ponto
 
@@ -1951,6 +1986,11 @@ def main():
     parser.add_argument('--sem-voucher-ifood', dest='sem_voucher_ifood',
                         action='store_true',
                         help='deixa a perna do vale do iFood de fora do voucher')
+    parser.add_argument('--filiais-minimas', dest='filiais_minimas', type=int,
+                        default=FILIAIS_MINIMAS,
+                        help='abaixo disso o dia nao e gravado no caderno '
+                             '(padrao %(default)s). Baixar so em dia de '
+                             'fechamento legitimo, como 25/12')
     parser.add_argument('--sem-historico-vendas', dest='sem_historico_vendas',
                         action='store_true',
                         help='nao grava nem le o historico_vendas.csv nesta rodada')
@@ -2077,7 +2117,8 @@ def main():
     # o voucher D+30 deixa de depender de reenviar o relatorio de um mes atras.
     if not args.sem_historico_vendas:
         filiais = contar_filiais(args.pdf)
-        novos = gravar_historico_vendas(args.historico_vendas, dias_do_arquivo, filiais)
+        novos = gravar_historico_vendas(args.historico_vendas, dias_do_arquivo,
+                                        filiais, args.filiais_minimas)
         if novos:
             print(f'historico_vendas.csv: gravado(s) {", ".join(novos)}')
 
@@ -2111,7 +2152,8 @@ def main():
         # caderno perde justamente os dias que ela manda como par do voucher
         if not args.sem_historico_vendas:
             novos_ant = gravar_historico_vendas(
-                args.historico_vendas, dias_ant, contar_filiais(args.mes_anterior))
+                args.historico_vendas, dias_ant, contar_filiais(args.mes_anterior),
+                args.filiais_minimas)
             if novos_ant:
                 print(f'historico_vendas.csv: gravado(s) {", ".join(novos_ant)} '
                       f'(do --mes-anterior)')

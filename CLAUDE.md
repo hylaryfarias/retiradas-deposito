@@ -6567,3 +6567,100 @@ dela de 30/09.
 > **R$ 348.011,31** e **R$ 1.208,11**, com total de R$ 499.650,71. O crédito,
 > o débito, o Pix, o voucher e o a prazo são idênticos nas duas, então nada do
 > estudo do voucher dependeu disso. **Gravar sempre a segunda.**
+
+# COMO ELA QUER AS RESPOSTAS: SÓ O RESULTADO (28/12)
+
+Pedido dela, e é **padrão permanente de todas as conversas**: *"eu fico vendo
+suas anotações enquanto ta rodando e o texto fica enorme de coisas que eu nao
+preciso ler. Isso me estimula demais, leio coisas desnecessarias e nao consigo
+focar no que preciso. Gostaria de ver apenas os resultados e de forma clara e
+objetiva."*
+
+| Vai para o chat | Fica no repositório / no console |
+|---|---|
+| o quadrinho e o texto pronto para copiar | a memória de cálculo |
+| o que ela precisa **decidir** | as conferências que passaram |
+| o que está **errado** e ela tem de ver | o caminho até o número |
+
+Duas ou três linhas depois do texto, no máximo. **Não narrar o que estou
+fazendo enquanto faço** — ela lê tudo o que aparece e isso atrapalha. O
+detalhe continua sendo gravado aqui, que é onde ele serve; se ela quiser, pede.
+
+# 24/12 E 31/12 NÃO LIQUIDAM — entraram no `FERIADOS` (28/12)
+
+Ela avisou em 28/12: *"dia 24 nao teve expediente ok. Dia 25 foram apenas
+algumas lojas abertas"*. O Cloudfy de 24/12 vem com **zero cupom** e o Teknisa
+só com a madrugada (00h-03h) — nenhuma loja abriu.
+
+**E o dado dela já tinha dito isso antes, no voucher.** Em 23/12 eu registrei a
+hipótese *"a véspera de Natal não liquida"* e deixei o teste marcado. Com
+24/12 parado, e **só com isso** (β e k intactos):
+
+| Modelo do voucher de 23/12 | Previsto | Realizado | Erro |
+|---|---:|---:|---:|
+| 24/12 como dia útil | 12.701,49 | 23.154,60 | **−45,14%** |
+| **24/12 parado** | **22.117,63** | 23.154,60 | **−4,48%** |
+
+Não é ajuste circular: o mecanismo foi escrito cinco dias antes, a correção é
+uma data no calendário, e nenhum parâmetro foi tocado. Com 24, 25, 26 e 27/12
+todos parados, o `util_anterior()` manda 20% de cada um para 23/12 — que é
+exatamente o que chegou.
+
+**31/12 entrou junto, pela Febraban:** não há atendimento nem compensação
+bancária em 25/12, 31/12 e 01/01, e o último dia de expediente completo de 2026
+é **30/12**. Consequência a dizer a ela: **o cartão de 30/12 só cai em 04/01**
+(31/12 parado → 01/01 feriado → fim de semana), então a previsão de 31/12 sai
+praticamente sem cartão e 04/01 vem com um bloco grande.
+
+> **O QUE FICOU EM ABERTO, e é a única coisa que pode derrubar isto: a
+> compensação bancária de 24/12 EXISTIU** (os bancos abriram duas horas; só
+> 25, 31 e 01/01 têm compensação suspensa). Ou seja, **o vale não pagou em
+> 24/12 — isso está medido — mas o cartão pode ter pago.** Se tiver pago, o
+> cartão de 23/12 caiu em 24/12, um dia sem previsão e sem fechamento, e a
+> previsão de 28/12 saiu ~R$ 85 mil alta (cartão de 23/12 + o boleto das lojas
+> de R$ 23.878,00). **Perguntado a ela em 28/12: entrou cartão no Sicredi no
+> dia 24?** Se entrou, o certo passa a ser `FERIADOS` só para o voucher, e aí
+> é preciso separar o calendário do vale do calendário do cartão.
+
+> **E O ARRASTO FICOU PARADO EM CIMA DO 24/12, igual ao feriado de 12/10.** A
+> madrugada de 22/12 (R$ 4.648,55 brutos) tinha sido datada para 24/12 pela
+> rodada de 23/12, quando 24/12 ainda era útil. Como nada foi previsto naquele
+> dia e **o script nunca olha para trás**, a linha ficaria parada para sempre.
+> Redatada na mão para 28/12 (R$ 4.596,67 líquidos). Com 24/12 no `FERIADOS`
+> isso não se repete.
+
+# TRÊS CORREÇÕES NO SCRIPT QUE ESTE BLOCO EXIGIU (28/12)
+
+### 1. `--outro-sistema` para um dia que o Cloudfy não tem
+
+Em 24/12 as 10 lojas do Cloudfy ficaram fechadas e só as 7 do Teknisa
+venderam. O `juntar_outro_sistema()` **dava `SystemExit`** nesse caso, porque
+foi escrito quando todo dia tinha Cloudfy. Agora ele **cria o dia**, com aviso
+alto no console para não mascarar data digitada errada.
+
+> **E a criação quebrou a ORDEM, que é o que quase estragou a rodada.** O dia
+> novo entra no fim do `dict`, e várias coisas leem o **último** dia do bloco:
+> a data prevista e a madrugada do arrasto. Com 24/12 no fim, a previsão saiu
+> para **25/12** e o arrasto foi tirado do dia errado. **Reordenar por data
+> depois de criar** — está no código agora. Pegou porque eu li o cabeçalho
+> `ENTRADA PREVISTA PARA 25/12/2026` em vez de olhar só o total.
+
+### 2. `--filiais-minimas N`
+
+25/12 veio com **uma filial só** no Cloudfy (BIGG'S 01 - MARINGA, R$ 29.032,00
+em 478 cupons) — legítimo, é Natal. O `FILIAIS_MINIMAS = 3` barraria o dia e
+**calaria o caderno**, que é a falha silenciosa de 11/12: o dia sumiria do
+voucher D+15 de 09/01 sem ninguém ver.
+
+A flag baixa a trava só naquela rodada. **Usar apenas em dia de fechamento
+legítimo** (25/12, 01/01), nunca para forçar um arquivo suspeito. 01/01/2027
+vai pedir a mesma coisa.
+
+### 3. A linha de a prazo mostrava UM vencimento quando havia dois
+
+`venc[:5]` cortava a string `"23/12/2026, 27/12/2026"` na primeira data, e a
+tag de OBS de um título parecia valer para a linha toda. Hoje isso sairia como
+*"R$ 55.290,45 ... vencimento em 23/12 — reagendado de 16/12"*, quando
+R$ 31.412,45 daquilo é o **consumo de colaboradores vencendo 27/12**, que não
+foi reagendado de nada. É a queixa dela de 15/12 (*"so 2808,98 das DUAS
+plataformas?"*) no outro lugar. Agora lista todas as datas.

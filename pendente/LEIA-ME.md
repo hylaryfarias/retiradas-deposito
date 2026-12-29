@@ -13,7 +13,14 @@ que mora aqui.
 
 | Arquivo | O que e | Vai na rodada de |
 |---|---|---|
-| `outro_2026-12-28_madrugada.xlsx` | 00h-02h de 28/12, R$ 21.953,04, do export de 22 a 27/12 | **28/12**, SE o export daquele dia nao cobrir |
+| `outro_2026-12-29_madrugada.xlsx` | 00h-01h de 29/12, R$ 9.176,84, do export de 26 a 28/12 | **29/12**, SE o export daquele dia nao cobrir |
+
+> **O de 28/12 (R$ 21.953,04) NAO foi usado e foi apagado -- NONO export
+> sobreposto seguido.** O export de 29/12 veio de **26/12 10h a 29/12 01h**, e
+> o 28/12 saiu com `horas 00h-23h`.
+>
+> **E o 27/12 saiu em R$ 114.561,01 nos DOIS exports, ao centavo** -- conferencia
+> de graca, dia completo em dois exports diferentes da o mesmo numero.
 
 > **O de 23/12 (R$ 20.304,70) NAO foi usado e foi apagado -- OITAVO export
 > sobreposto seguido.** O export de 28/12 veio de **22/12 10h a 28/12 02h**, e

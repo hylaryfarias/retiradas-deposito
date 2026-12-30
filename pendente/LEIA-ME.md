@@ -13,7 +13,40 @@ que mora aqui.
 
 | Arquivo | O que e | Vai na rodada de |
 |---|---|---|
-| `outro_2026-12-29_madrugada.xlsx` | 00h-01h de 29/12, R$ 9.176,84, do export de 26 a 28/12 | **29/12**, SE o export daquele dia nao cobrir |
+| `outro_2026-12-30_madrugada.xlsx` | 00h-01h de 30/12, R$ 16.778,90, do export de 28 a 29/12 | **30/12**, SE o export daquele dia nao cobrir |
+
+> **O de 29/12 (R$ 9.176,84) NAO foi usado e foi apagado -- DECIMO export
+> sobreposto seguido.** O export de 30/12 traz o 29/12 inteiro, madrugada
+> inclusa (00h R$ 6.174,94 + 01h R$ 3.741,35), ate as 23h.
+
+> **E AQUI O TESTE DE `horas 00h-23h` FALHOU PELA PRIMEIRA VEZ -- NAO CONFIAR
+> SO NELE (30/12).** O export de 30/12 trouxe o **28/12 tambem marcado
+> `horas 00h-23h`**, e mesmo assim ele esta **R$ 22.058,01 CURTO**: a janela
+> comecou as 05h e a madrugada inteira (00h R$ 17.921,09 + 01h R$ 3.275,04 +
+> 02h R$ 908,86) ficou de fora. O que fez a faixa dizer `00h` foi **uma venda
+> solta de R$ 46,84**.
+>
+> As 414 vendas que faltam estao espalhadas em 6 das 7 lojas (BIGGS 02
+> −5.490,47 · BIGGS 07 −4.275,55 · BIGGS 13 −4.475,08 · BIGGS 05 −4.221,82 ·
+> BIGGS 04 −3.469,63 · BIGGS 06 −125,60), ou seja **nao e loja faltando, e
+> hora**. Nao teve efeito nenhum: o 28/12 ja tinha sido processado na vespera
+> com o numero cheio, e a rodada de hoje usa o 29/12.
+>
+> **O TESTE QUE PRESTA, e ele e de um segundo: comparar o RABICHO GUARDADO com
+> a madrugada do mesmo dia no export novo.**
+>
+> | | |
+> |---|---|
+> | madrugada do export novo **>=** o rabicho guardado | o dia esta completo -- **apagar** o rabicho |
+> | madrugada do export novo **muito menor** | o dia veio cortado -- **somar** o rabicho |
+>
+> Aqui: 29/12 guardado R$ 9.176,84 contra R$ 9.916,29 no export novo (ele vai
+> ate as 05h, o velho parava as 01h) -> dentro, apagar. E o 28/12 guardado
+> R$ 21.953,04 contra R$ 46,84 -> cortado, entraria.
+>
+> **A faixa de horas continua valendo como primeira olhada**, mas ela so pega
+> o corte quando NENHUMA venda cai na primeira hora. Uma venda de R$ 46,84
+> basta para ela mentir.
 
 > **O de 28/12 (R$ 21.953,04) NAO foi usado e foi apagado -- NONO export
 > sobreposto seguido.** O export de 29/12 veio de **26/12 10h a 29/12 01h**, e
